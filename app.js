@@ -104,6 +104,8 @@
   const ALERTAS = typeof ALERTAS_FD !== "undefined" && Array.isArray(ALERTAS_FD) ? ALERTAS_FD.filter(a => a && a.texto) : [];
   const REF_T = typeof REFERENCIAS !== "undefined" && REFERENCIAS ? REFERENCIAS : {};
   const DATA_REVISAO = typeof REVISAO_CONTEUDO !== "undefined" ? REVISAO_CONTEUDO : "";
+  // A tabela de vigilância (estrutura.js) entra como 1.ª secção quando o tema não tem a sua: desloca os índices
+  const deslocVig = t => !(t.seccoes || []).some(s => /^Vigilância: o que/.test(s.t)) && VIGIL_T[t.id] && VIGIL_T[t.id].length ? 1 : 0;
   const alertasDoFarmaco = id => ALERTAS.filter(a => (a.farmacos || []).includes(id));
   const alertasDoTema = id => ALERTAS.filter(a => (a.temas || []).includes(id));
   // Data de revisão: «A rever» passados 24 meses
@@ -438,7 +440,7 @@
     if (FARM.length) rapidos.push(linha("#farmacos", "Guia farmacológico", `${FARM.length} ${FARM.length === 1 ? "fármaco" : "fármacos"}${TERAP.length ? ` · ${TERAP.length} ${TERAP.length === 1 ? "tema" : "temas"}` : ""}`, { icone: ic("capsula", "ic-linha"), cls: "linha-farmacos" }));
     // «Estado de mal» abre a epilepsia já na secção de alarme
     const epi = TEMAS.find(t => t.id === "epilepsia");
-    const kMal = epi ? (epi.seccoes || []).findIndex(s => s.alarme) : -1;
+    const kMal0 = epi ? (epi.seccoes || []).findIndex(s => s.alarme) : -1, kMal = kMal0 < 0 ? -1 : kMal0 + deslocVig(epi);
     [["epilepsia", "onda", "Estado de mal", "Epilepsia · sinais de alarme", kMal], ["urgencias", "sirene", "Urgências neurológicas", "", -1]].forEach(([id, i, txt, sub, k]) => {
       if (existeTema(id)) rapidos.push(linha(`#tema-${id}`, txt, sub, { icone: ic(i, "ic-linha"), attrs: k >= 0 ? ` data-seccao="${k}"` : "" }));
     });
@@ -969,7 +971,7 @@
         if (sub) c += `<h3>${esc(sub)}</h3>`;
         c += corpoSeccao(s, t);
       });
-      return c + `<p class="rec-abrir"><a href="#tema-${esc(t.id)}" data-seccao="${lista[0][1]}">Abrir o tema ${ic("seta", "ic-seta")}</a></p></div></details>`;
+      return c + `<p class="rec-abrir"><a href="#tema-${esc(t.id)}" data-seccao="${lista[0][1] + deslocVig(t)}">Abrir o tema ${ic("seta", "ic-seta")}</a></p></div></details>`;
     };
     // As Patologias A–Z não se repetem aqui: os sinais de alarme estão em cada patologia (menu «Patologias A–Z»)
     const grupos = PARTES.filter(p => p.id !== "p4").map(p => ({ p, itens: temasParteAlfa(p.id).map(t => [t, secs(t, s => s.alarme)]).filter(([, l]) => l.length) }))

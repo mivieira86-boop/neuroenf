@@ -1,5 +1,9 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 37 — 30/11/2026
+- Corrigido: na página «Sinais de alarme», «Abrir o tema» e o mosaico «Estado de mal» do início abriam a secção anterior
+  ao alarme (em 58 temas), por causa do quadro de vigilância acrescentado no topo. Agora abrem a secção de alarme certa.
+
 ## Versão 36 — 30/11/2026
 - **Nova secção «Guidelines»** no lugar de «Protocolos do serviço» (menu e início): 117 guidelines, normas e consensos
   nacionais e internacionais em 14 áreas, com entidade, ano e ligação ao documento oficial; filtros «Nacionais» e
