@@ -1,8 +1,8 @@
 // NeuroEnf — service worker: funciona sem rede e atualiza-se em segundo plano.
 // Aumentar VERSAO a cada publicação para os telemóveis receberem a nova versão.
-const VERSAO = "neuroenf-v51";
+const VERSAO = "neuroenf-v52";
 const FICHEIROS = [
-  "./", "index.html", "estilos.css", "instalar.css", "conteudo.js", "farmacos.js", "marchas.js", "protocolos.js", "esquemas.js", "glossario.js", "listas.js", "cipe.js", "estrutura.js", "app.js", "instalar.js",
+  "./", "index.html", "estilos.css", "instalar.css", "conteudo.js", "farmacos.js", "marchas.js", "esquemas.js", "guidelines.js", "glossario.js", "listas.js", "cipe.js", "estrutura.js", "app.js", "instalar.js",
   "manifest.webmanifest", "fonts/InterVariable.woff2", "imagens/iddsi-diagrama.webp",
   "icons/icone-192.png", "icons/icone-512.png", "icons/icone-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"
 ];
@@ -23,6 +23,8 @@ self.addEventListener("activate", ev => {
 self.addEventListener("fetch", ev => {
   const pedido = ev.request;
   if (pedido.method !== "GET" || new URL(pedido.url).origin !== location.origin) return;
+  // A lista de guidelines vai sempre à rede (a app guarda a última cópia; sem rede usa a lista de base)
+  if (new URL(pedido.url).pathname.endsWith("/guidelines.json")) return;
   ev.respondWith(
     caches.open(VERSAO).then(async cache => {
       const guardado = await cache.match(pedido, { ignoreSearch: true });

@@ -10,7 +10,7 @@ ou duplo clique no `index.html` no Explorador do Windows.
 - `fonts/` — letra Inter (licença SIL OFL, em `Inter-LICENSE.txt`); tem de ficar sempre ao lado do `index.html`
 - `conteudo.js` — TODO o conteúdo clínico (PARTES, TEMAS, ESCALAS, MRC). É aqui que se acrescenta ou corrige texto.
 - `farmacos.js` — guia farmacológico (FARMACOS e TERAPEUTICA por tema)
-- `protocolos.js` — protocolos do serviço (área em construção; modelo para acrescentar no início do ficheiro)
+- `guidelines.json` — lista de guidelines (a app vai buscá-la sempre que tem rede); `guidelines.js` é a cópia de base para funcionar sem rede (gerada a partir do JSON: `const GUIDELINES_BASE = …`). Cada item: `grupo`, `ambito` (nacional/internacional), `entidade`, `titulo`, `ano`, `url`, `temas` (ids), `nota` e, se for novo, `novo` (data AAAA-MM-DD). Ao mudar a lista, atualizar `atualizado`.
 - `marchas.js` — marchas: textos (MARCHAS), em que temas aparecem (MARCHAS_DO_TEMA) e o motor das animações (NeuroMarcha)
 - `glossario.js`, `listas.js`, `cipe.js` — glossário, listas de verificação e focos CIPE
 - `estrutura.js` — «Em 30 segundos», quadros de vigilância, alertas doença–fármaco e referências por tema

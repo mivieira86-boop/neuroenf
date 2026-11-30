@@ -1438,3 +1438,29 @@ details.grupo-gl > dl.glossario .termo:first-child { border-top: 0; }
 .iddsi-como { margin: 0; color: var(--secundario); font-size: .94em; line-height: 1.45; }
 .iddsi-legenda { margin: 4px 0 0; font-size: .86em; font-weight: 600; }
 @media print { .iddsi-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* Guidelines */
+.gl-estado { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: .88em; color: var(--secundario); }
+.gl-estado .ic { width: 16px; height: 16px; }
+.gl-estado-atualizada { color: var(--acento); }
+.gl-filtros { display: grid; gap: 10px; }
+.gl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gl-chip { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--superficie); color: var(--texto); font: inherit; font-weight: 600; cursor: pointer; }
+.gl-chip[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+.gl-procurar { width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); font: inherit; box-sizing: border-box; }
+.gl-lista, .sec-corpo .gl-lista { list-style: none; margin: 0; padding: 0; }
+.sec-corpo .gl-item { margin: 0; }
+.gl-item { padding: 12px 0; border-top: 1px solid var(--linha); margin: 0; }
+.gl-item:first-child { border-top: 0; padding-top: 4px; }
+.gl-titulo { font-weight: 600; line-height: 1.4; text-decoration: none; color: var(--texto); }
+.gl-titulo:hover, .gl-titulo:focus-visible { text-decoration: underline; color: var(--acento); }
+.gl-titulo .ic-ref { margin-left: 4px; color: var(--acento); }
+.gl-meta { margin: 4px 0 0; font-size: .88em; color: var(--secundario); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gl-amb { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .82em; font-weight: 700; }
+.gl-nac { background: var(--acento-suave); color: var(--acento); }
+.gl-int { background: var(--afundado); color: var(--secundario); }
+.gl-novo { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--atencao-suave); color: var(--atencao); font-size: .82em; font-weight: 700; }
+.gl-nota { margin: 4px 0 0; font-size: .92em; line-height: 1.45; }
+.gl-temas { margin: 4px 0 0; font-size: .86em; color: var(--secundario); }
+.gl-temas a { font-weight: 600; }
+.gl-mais { margin: 8px 0 0; font-weight: 600; }

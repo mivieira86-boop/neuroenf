@@ -1,6 +1,6 @@
 // NeuroEnf — lógica da app (navegação por #hash, pesquisa e escalas)
 // Rotas: #inicio, #alarmes, #tema-<id>, #escalas, #escalas-<id>,
-// #farmacos, #farmacos-az, #farmaco-<id>, #terapeutica-<temaId>, #protocolos, #protocolo-<id>
+// #farmacos, #farmacos-az, #farmaco-<id>, #terapeutica-<temaId>, #guidelines
 (function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -317,7 +317,7 @@
     h += item("#escalas", "escalas", ic("escalas"), "Escalas e avaliação");
     h += item("#alarmes", "alarmes", ic("alarme", "ic-alerta"), "Sinais de alarme");
     if (FARM.length) h += item("#farmacos", "farmacos", ic("capsula"), "Guia farmacológico");
-    h += item("#protocolos", "protocolos", ic("protocolo"), "Protocolos do serviço");
+    h += item("#guidelines", "guidelines", ic("protocolo"), "Guidelines");
     if (LV.length) h += item("#listas", "listas", ic("verificar"), "Listas de verificação");
     const subMenu = (chave, titulo, n, corpo) =>
       `<details class="sub-menu" ${chave}><summary><span class="rot">${titulo}</span><span class="cont">${n}<span class="so-leitor"> ${n === 1 ? "doença" : "doenças"}</span></span>${ic("seta", "ic-sum")}</summary><div class="sub-itens">${corpo}</div></details>`;
@@ -434,7 +434,7 @@
         + ESCALAS.map(e => { const [tit, sub] = nomeEsc(e); return linha(`#escalas-${esc(e.id)}`, esc(tit), esc(sub), { cls: "linha-subitem" }); }).join("")
         + `</div></details>`);
     }
-    // Mosaicos: fármacos, estado de mal, urgências, protocolos
+    // Mosaicos: fármacos, estado de mal, urgências, guidelines
     if (FARM.length) rapidos.push(linha("#farmacos", "Guia farmacológico", `${FARM.length} ${FARM.length === 1 ? "fármaco" : "fármacos"}${TERAP.length ? ` · ${TERAP.length} ${TERAP.length === 1 ? "tema" : "temas"}` : ""}`, { icone: ic("capsula", "ic-linha"), cls: "linha-farmacos" }));
     // «Estado de mal» abre a epilepsia já na secção de alarme
     const epi = TEMAS.find(t => t.id === "epilepsia");
@@ -442,7 +442,7 @@
     [["epilepsia", "onda", "Estado de mal", "Epilepsia · sinais de alarme", kMal], ["urgencias", "sirene", "Urgências neurológicas", "", -1]].forEach(([id, i, txt, sub, k]) => {
       if (existeTema(id)) rapidos.push(linha(`#tema-${id}`, txt, sub, { icone: ic(i, "ic-linha"), attrs: k >= 0 ? ` data-seccao="${k}"` : "" }));
     });
-    rapidos.push(linha("#protocolos", "Protocolos do serviço", PROT.length ? `${PROT.length} ${PROT.length === 1 ? "protocolo" : "protocolos"}` : "Em construção", { icone: ic("protocolo", "ic-linha"), cls: "linha-protocolos" }));
+    rapidos.push(linha("#guidelines", "Guidelines", "Nacionais e internacionais", { icone: ic("protocolo", "ic-linha"), cls: "linha-protocolos" }));
     h += `<div class="lista-grelha">${rapidos.join("")}</div></div>
       <p class="nota-aviso">${ic("info")}<span>Apoio à prática: não substitui os protocolos do serviço nem a prescrição médica.</span></p></section>`;
     // As Patologias A–Z e a Clínica neurológica estão só no menu lateral (evita repetir a lista no início)
@@ -492,7 +492,7 @@
   function blocoSeccao(s, k, t, recolher) {
     const prec = ePrecaucao(s);
     if (recolher) {
-      const n = (s.itens || []).length + ((s.tabela && s.tabela.lin) || []).length;
+      const n = (s.itens || []).length + ((s.tabela && s.tabela.lin) || []).length + (s.gl || []).length;
       return `<details class="cartao seccao-rec${s.alarme ? " alarme" : prec ? " precaucao" : ""}" id="sec-${k}">
       <summary>${s.alarme ? ic("alarme", "ic-sec") : prec ? ic("precaucao", "ic-sec") : ""}<h2 id="sec-${k}-t" tabindex="-1">${esc(s.t)}</h2>${n ? `<span class="rec-cont">${n}</span>` : ""}${ic("seta", "ic-seta")}</summary>
       <div class="sec-corpo">${corpoSeccao(s, t)}</div></details>`;
@@ -520,6 +520,7 @@
     if (s.aviso) h += `<p class="nota-terap aviso-seccao">${ic("info")}<span>${textoComRefs(s.aviso, t)}</span></p>`;
     if (s.itens) h += `<ul>${s.itens.map(i => `<li>${textoComRefs(i, t)}</li>`).join("")}</ul>`;
     if (s.iddsi) h += iddsiHTML();
+    if (s.gl) h += `<ul class="gl-lista">${s.gl.map(x => linhaGL(x, true)).join("")}</ul><p class="gl-mais"><a href="#guidelines">Ver todas as guidelines${ic("seta", "ic-ref")}</a></p>`;
     if (s.tabela) {
       const cab = s.tabela.cab || [];
       // Quadros comparativos (3+ colunas de texto): no telemóvel, cada linha passa a cartão com o nome de cada coluna
@@ -578,71 +579,102 @@
     </article>`;
   }
 
-  // ── Protocolos do serviço (protocolos.js é opcional) ──
-  const PROT = (typeof PROTOCOLOS !== "undefined" && Array.isArray(PROTOCOLOS) ? PROTOCOLOS : []).filter(x => x && x.id && x.titulo);
-  const CONTACTO_PROT = typeof PROTOCOLOS_CONTACTO === "string" ? PROTOCOLOS_CONTACTO.trim() : "";
-  const EM_CONSTRUCAO = `<span class="etq-construcao">Em construção</span>`;
+  // ── Guidelines nacionais e internacionais ──
+  // guidelines.js traz a lista de base (funciona sem rede). Com rede, a app vai buscar guidelines.json
+  // (sempre ao servidor) e guarda a versão mais recente neste dispositivo.
   const dataPT = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || ""); };
-  const aprovacaoProt = x => x.aprovacao || x.data || "";
-  // «A rever»: passou a data de revisão
-  const aRever = x => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x.revisao || ""); return !!m && new Date(+m[1], m[2] - 1, +m[3], 23, 59) < new Date(); };
   const ETQ_REVER = `<span class="etq-rever">A rever</span>`;
-  const blocoRegras = () => `<section class="cartao regras-protocolos" aria-labelledby="t-regras">
-      <h2 id="t-regras">Como entram os protocolos</h2>
-      <ul class="lista-regras">
-        <li><strong>Só protocolos aprovados pela instituição</strong>, com autorização para serem divulgados nesta app.</li>
-        <li><strong>Ficha de bolso validada</strong> pelo responsável do protocolo, com código, versão e data de aprovação.</li>
-        <li><strong>O documento oficial prevalece sempre</strong>: cada ficha liga ao original na intranet.</li>
-        <li><strong>Data de revisão</strong>: quando passa, a app mostra «A rever» até ser confirmada a versão em vigor.</li>
-        <li><strong>Propostas e correções</strong> dos colegas são bem-vindas, mas nada é publicado sem validação.</li>
-      </ul>
-      <p class="propor">${CONTACTO_PROT
-        ? `<a class="btn-sec" href="mailto:${esc(CONTACTO_PROT)}?subject=${encodeURIComponent("NeuroEnf — proposta de protocolo")}">${ic("protocolo")}<span>Propor um protocolo ou uma correção</span></a>`
-        : "Para propor um protocolo ou uma correção, fale com a enfermeira gestora ou com o elo de referência do serviço."}</p>
-    </section>`;
-  function vistaProtocolos() {
-    document.title = "Protocolos do serviço — NeuroEnf";
+  const CHAVE_GL = "neuroenf-guidelines";
+  const glValido = d => d && typeof d === "object" && Array.isArray(d.itens) && /^\d{4}-\d{2}-\d{2}/.test(d.atualizado || "");
+  let GL = typeof GUIDELINES_BASE !== "undefined" && glValido(GUIDELINES_BASE) ? GUIDELINES_BASE : { atualizado: "", itens: [], sociedades: [] };
+  try { const g = JSON.parse(localStorage.getItem(CHAVE_GL) || "null"); if (glValido(g) && g.atualizado >= GL.atualizado) GL = g; } catch (e) { /* armazenamento indisponível */ }
+  let glEstado = "guardada"; // guardada | atualizada | sem-rede
+  let glFiltro = "todas", glTexto = "";
+  const GL_GRUPOS = ["AVC", "Epilepsia e estado de mal", "Cefaleias", "Doenças do movimento", "Demências, défice cognitivo e delirium", "Doenças desmielinizantes", "Doenças neuromusculares", "Infeções do SNC e encefalites", "Neurocríticos e urgência", "Neurossonologia", "Sono", "Neuro-oncologia", "Reabilitação, disfagia e cuidados de enfermagem", "Cuidados paliativos"];
+  const glItens = () => (GL.itens || []).filter(x => x && x.titulo && x.url);
+  const glNovo = x => { if (!x.novo) return false; const d = new Date(x.novo); d.setDate(d.getDate() + 90); return d >= new Date(); };
+  const glDoTema = id => glItens().filter(x => (x.temas || []).includes(id)).sort((a, b) => (b.ano || 0) - (a.ano || 0));
+  function atualizarGuidelines() {
+    if (location.protocol === "file:") { glEstado = "local"; return; }
+    if (!navigator.onLine || typeof fetch !== "function") { glEstado = "sem-rede"; return; }
+    fetch("guidelines.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!glValido(d)) return;
+      glEstado = "atualizada";
+      const mudou = d.atualizado !== GL.atualizado || JSON.stringify(d.itens) !== JSON.stringify(GL.itens);
+      if (d.atualizado >= GL.atualizado) { GL = d; try { localStorage.setItem(CHAVE_GL, JSON.stringify(d)); } catch (e) { /* sem espaço */ } }
+      const r = location.hash.replace(/^#/, "");
+      if (mudou && (r === "guidelines" || r.startsWith("tema-"))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+      else { const e = document.querySelector(".gl-estado"); if (e) { e.className = "gl-estado gl-estado-atualizada"; e.innerHTML = `${ic("visto")}<span>Lista atualizada agora</span>`; } }
+    }).catch(() => { glEstado = "sem-rede"; });
+  }
+  window.addEventListener("online", atualizarGuidelines);
+  const glNorm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const ambGL = x => x.ambito === "nacional" ? "nacional" : "internacional";
+  function linhaGL(x, semTemas) {
+    const temas = (x.temas || []).map(temaPorId).filter(Boolean);
+    return `<li class="gl-item" data-amb="${ambGL(x)}" data-txt="${esc(glNorm([x.titulo, x.entidade, x.nota, x.grupo, x.ano].join(" ")))}">
+      <a class="gl-titulo" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titulo)}${ic("externo", "ic-ref")}<span class="so-leitor"> (abre noutro separador)</span></a>
+      <p class="gl-meta"><span class="gl-amb gl-${ambGL(x) === "nacional" ? "nac" : "int"}">${ambGL(x) === "nacional" ? "Nacional" : "Internacional"}</span>${esc(x.entidade || "")}${x.ano ? ` · ${esc(String(x.ano))}` : ""}${glNovo(x) ? ` <span class="gl-novo">Novo</span>` : ""}</p>
+      ${x.nota ? `<p class="gl-nota">${esc(x.nota)}</p>` : ""}
+      ${temas.length && !semTemas ? `<p class="gl-temas">Na app: ${temas.map(t => `<a href="#tema-${esc(t.id)}">${esc(t.titulo)}</a>`).join(" · ")}</p>` : ""}
+    </li>`;
+  }
+  const grupoGL = (titulo, lis, n) => `<details class="cartao seccao-rec gl-grupo"><summary><h2 tabindex="-1">${esc(titulo)}</h2><span class="rec-cont">${n}</span>${ic("seta", "ic-seta")}</summary>
+      <div class="sec-corpo"><ul class="gl-lista">${lis}</ul></div></details>`;
+  function vistaGuidelines() {
+    document.title = "Guidelines — NeuroEnf";
+    const itens = glItens();
+    const estado = glEstado === "atualizada" ? "Lista atualizada agora" : glEstado === "sem-rede" ? "Sem rede: a mostrar a lista guardada neste dispositivo" : glEstado === "local" ? "Lista incluída nesta versão da app" : "A procurar atualizações…";
     let h = `<header class="cab-pagina">
-        <h1 tabindex="-1">Protocolos do serviço</h1>
-        <p class="sub">Serviço de Neurologia ${PROT.length ? "" : EM_CONSTRUCAO}</p>
-      </header>`;
-    if (!PROT.length) {
-      return h + `<section class="cartao vazio-protocolos" aria-labelledby="t-constr">
-        <p class="ic-grande" aria-hidden="true">${ic("protocolo")}</p>
-        <h2 id="t-constr">Área em construção</h2>
-        <p>Aqui vão ficar os protocolos aprovados no Serviço de Neurologia, em fichas de bolso para consulta rápida à cabeceira.</p>
-        <p>Até estarem disponíveis, siga os protocolos em vigor no serviço e na intranet do hospital.</p>
-      </section>` + blocoRegras();
-    }
-    h += `<section class="bloco"><div class="lista">`;
-    h += PROT.map(x => linha(`#protocolo-${esc(x.id)}`, esc(x.titulo),
-      [x.codigo ? esc(x.codigo) : "", x.versao ? `Versão ${esc(x.versao)}` : "", aprovacaoProt(x) ? esc(dataPT(aprovacaoProt(x))) : ""].filter(Boolean).join(" · "),
-      { icone: ic("protocolo", "ic-linha"), extra: aRever(x) ? ETQ_REVER : "" })).join("");
-    h += `</div></section>` + blocoRegras();
+        <h1 tabindex="-1">Guidelines</h1>
+        <p class="sub">Nacionais e internacionais · ${itens.length} documentos${GL.atualizado ? ` · lista revista a ${esc(dataPT(GL.atualizado.slice(0, 10)))}` : ""}</p>
+        <p class="gl-estado gl-estado-${glEstado}" role="status">${ic(glEstado === "sem-rede" ? "info" : "visto")}<span>${estado}</span></p>
+      </header>
+      <section class="cartao gl-filtros" aria-label="Filtrar guidelines">
+        <div class="gl-chips" role="group" aria-label="Âmbito">
+          ${[["todas", "Todas"], ["nacional", "Nacionais"], ["internacional", "Internacionais"]].map(([v, r]) => `<button type="button" class="gl-chip" data-gl-filtro="${v}" aria-pressed="${glFiltro === v}">${r}</button>`).join("")}
+        </div>
+        <label class="so-leitor" for="glTexto">Procurar nas guidelines</label>
+        <input id="glTexto" class="gl-procurar" type="search" placeholder="Procurar (ex.: trombólise, ESO, 2025)" value="${esc(glTexto)}" autocomplete="off">
+      </section><div id="glGrupos">`;
+    const grupos = GL_GRUPOS.concat([...new Set(itens.map(x => x.grupo))].filter(g => g && !GL_GRUPOS.includes(g)));
+    grupos.forEach(g => {
+      const lst = itens.filter(x => x.grupo === g).sort((a, b) => (ambGL(a) === ambGL(b) ? 0 : ambGL(a) === "nacional" ? -1 : 1) || (b.ano || 0) - (a.ano || 0));
+      if (lst.length) h += grupoGL(g, lst.map(linhaGL).join(""), lst.length);
+    });
+    const soc = (GL.sociedades || []).filter(s => s && s.nome && s.url);
+    if (soc.length) h += grupoGL("Sociedades e entidades", soc.map(s => `<li class="gl-item" data-amb="${ambGL(s)}" data-txt="${esc(glNorm([s.nome, s.area].join(" ")))}"><a class="gl-titulo" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nome)}${ic("externo", "ic-ref")}<span class="so-leitor"> (abre noutro separador)</span></a><p class="gl-meta"><span class="gl-amb gl-${ambGL(s) === "nacional" ? "nac" : "int"}">${ambGL(s) === "nacional" ? "Nacional" : "Internacional"}</span>${esc(s.area || "")}</p></li>`).join(""), soc.length);
+    h += `</div><p class="vazio gl-vazio" hidden>Nenhuma guideline corresponde à procura.</p>
+      <p class="rodape">As guidelines abrem no site da entidade que as publica. Confirmar sempre a versão em vigor e seguir os protocolos do hospital e a prescrição. Esta lista é revista periodicamente e atualiza-se sozinha sempre que a app tem rede.</p>`;
+    setTimeout(glAplicar, 0);
     return h;
   }
-  function vistaProtocolo(id) {
-    const x = PROT.find(p => p.id === id);
-    if (!x) return null;
-    document.title = `${x.titulo} — NeuroEnf`;
-    const secs = x.seccoes || [];
-    const meta = [x.codigo ? esc(x.codigo) : "", x.versao ? `Versão ${esc(x.versao)}` : "", aprovacaoProt(x) ? `aprovado a ${esc(dataPT(aprovacaoProt(x)))}` : "",
-      x.revisao ? `revisão a ${esc(dataPT(x.revisao))}` : ""].filter(Boolean).join(" · ");
-    let h = `<header class="cab-tema">
-        <a class="voltar" href="#protocolos">${ic("voltar")}<span>Protocolos do serviço</span></a>
-        <div class="cab-tema-linha"><div class="cab-tema-txt">
-          <h1 tabindex="-1">${esc(x.titulo)} ${aRever(x) ? ETQ_REVER : ""}</h1>
-          <p class="meta">${meta}</p>
-          ${x.responsavel || x.validadoPor ? `<p class="meta">${[x.responsavel ? `Responsável: ${esc(x.responsavel)}` : "", x.validadoPor ? `Validado por: ${esc(x.validadoPor)}` : ""].filter(Boolean).join(" · ")}</p>` : ""}
-        </div><button type="button" class="btn-sec btn-imprimir" data-acao="imprimir">${ic("imprimir")}<span>Imprimir</span></button></div>
-        ${x.resumo ? `<p class="resumo">${esc(x.resumo)}</p>` : ""}
-        ${x.fonte ? `<div class="botoes-farmaco"><a class="btn-pri" href="${esc(x.fonte)}" target="_blank" rel="noopener">${ic("externo")}<span>Abrir o documento oficial</span><span class="so-leitor"> (abre noutro separador; pode exigir a rede do hospital)</span></a></div>` : ""}
-      </header>`;
-    if (aRever(x)) h += `<section class="cartao precaucao"><p class="faixa-precaucao">${ic("precaucao")}A rever</p><p>A data de revisão deste protocolo já passou. Confirme a versão em vigor no documento oficial antes de o seguir.</p></section>`;
-    h += ordenarSeccoes(secs).map(([s, k]) => blocoSeccao(s, k)).join("");
-    h += `<p class="rodape">Ficha de bolso do protocolo do Serviço de Neurologia. O documento oficial prevalece sempre.</p>`;
-    return h;
+  // Filtra sem redesenhar a página (mantém o foco e a posição)
+  function glAplicar() {
+    const raiz = document.getElementById("glGrupos");
+    if (!raiz) return;
+    const txt = glNorm(glTexto.trim());
+    let total = 0;
+    raiz.querySelectorAll(".gl-grupo").forEach(g => {
+      let n = 0;
+      g.querySelectorAll(".gl-item").forEach(li => {
+        const ok = (glFiltro === "todas" || li.dataset.amb === glFiltro) && (!txt || li.dataset.txt.includes(txt));
+        li.hidden = !ok; if (ok) n++;
+      });
+      g.hidden = !n; total += n;
+      const c = g.querySelector(".rec-cont"); if (c) c.textContent = n;
+      if (txt && n) g.open = true;
+    });
+    document.querySelectorAll("[data-gl-filtro]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.glFiltro === glFiltro)));
+    const v = document.querySelector(".gl-vazio"); if (v) v.hidden = total > 0;
   }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-gl-filtro]");
+    if (b) { glFiltro = b.dataset.glFiltro; glAplicar(); }
+  });
+  document.addEventListener("input", ev => {
+    if (ev.target.id === "glTexto") { glTexto = ev.target.value; glAplicar(); }
+  });
 
   // ── Listas de verificação: marcar à cabeceira; a hora de cada ponto fica registada (só nesta sessão) ──
   const estadoLV = {};
@@ -865,6 +897,8 @@
     const cp = CIPE_T[t.id];
     if (cp && cp.focos && cp.focos.length) extra.push({ t: "Focos de enfermagem (CIPE)", itens: cp.focos });
     if (cp && cp.registar && cp.registar.length) extra.push({ t: "O que registar", itens: cp.registar });
+    const glT = glDoTema(t.id);
+    if (glT.length) extra.push({ t: "Guidelines", gl: glT });
     const todas = seccoes.concat(extra);
     document.title = `${t.titulo} — NeuroEnf`;
     const escTema = escalasDoTema(t.id);
@@ -1528,13 +1562,13 @@
   // Página «mãe» de cada rota (destino da seta quando não há página anterior nesta sessão)
   const paiDaRota = r => r.startsWith("terapeutica-") ? `#tema-${r.slice(12)}`
     : r.startsWith("farmaco-") || r === "farmacos-az" ? "#farmacos"
-    : r.startsWith("protocolo-") ? "#protocolos" : r.startsWith("glossario-") ? "#glossario" : r.startsWith("lista-") ? "#listas"
+    : r.startsWith("glossario-") ? "#glossario" : r.startsWith("lista-") ? "#listas"
     : r.startsWith("tema-") && (temaPorId(r.slice(5)) || {}).parte === "p4" ? "#patologias" : "#inicio";
   const nomeRota = h => {
     const r = h.replace(/^#/, "");
     if (r === "inicio") return "Início";
     if (r === "farmacos") return "Guia farmacológico";
-    if (r === "protocolos") return "Protocolos do serviço";
+    if (r === "guidelines") return "Guidelines";
     if (r === "glossario") return "Glossário";
     if (r === "listas") return "Listas de verificação";
     if (r === "patologias") return NOME_CURTO_PARTE.p4 || "Patologias A–Z";
@@ -1567,12 +1601,11 @@
     else if (r === "farmacos" || r === "farmacos-az") { html = vistaFarmacos(r === "farmacos-az" ? "az" : "doenca"); rotaMenu = "farmacos"; }
     else if (r.startsWith("farmaco-")) { html = vistaFarmaco(r.slice(8)); rotaMenu = "farmacos"; }
     else if (r.startsWith("terapeutica-")) { html = vistaTerapeutica(r.slice(12)); rotaMenu = "farmacos"; }
-    else if (r === "protocolos") { html = vistaProtocolos(); rotaMenu = "protocolos"; }
+    else if (r === "guidelines" || r === "protocolos") { html = vistaGuidelines(); rotaMenu = "guidelines"; }
     else if (r === "glossario" || r.startsWith("glossario-")) { html = vistaGlossario(r.slice(10)); rotaMenu = "glossario"; }
     else if (r === "patologias") { html = vistaPatologias(); rotaMenu = "patologias"; }
     else if (r === "listas") { html = vistaListas(); rotaMenu = "listas"; }
     else if (r.startsWith("lista-")) { html = vistaLista(r.slice(6)); rotaMenu = "listas"; }
-    else if (r.startsWith("protocolo-")) { html = vistaProtocolo(r.slice(10)); rotaMenu = "protocolos"; }
     if (html === null) { html = vistaInicio(); rotaMenu = "inicio"; }
     // Faixa do início (com a pesquisa) só no início
     if (rotaMenu === "inicio") { if (!heroi.isConnected) { main.prepend(heroi); heroiVisivel = true; pesquisaAberta = false; } } else heroi.remove();
@@ -1728,6 +1761,7 @@
   });
 
   window.addEventListener("hashchange", () => { pesquisaAtual = ""; campoPesquisa.value = ""; render(); });
+  atualizarGuidelines();
 
   colocarPesquisa();
   desenharMenu();

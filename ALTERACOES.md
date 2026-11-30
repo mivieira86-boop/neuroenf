@@ -1,5 +1,16 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 36 — 30/11/2026
+- **Nova secção «Guidelines»** no lugar de «Protocolos do serviço» (menu e início): 117 guidelines, normas e consensos
+  nacionais e internacionais em 14 áreas, com entidade, ano e ligação ao documento oficial; filtros «Nacionais» e
+  «Internacionais», pesquisa e lista de 38 sociedades e entidades (SPAVC, LPCE, SPC, SPN, SPDMov, SPNS, SPMFR, DGS, OE,
+  EAN, AAN, ESO, AHA/ASA, ILAE, WON, WFN, NICE, …). Pesquisa e confirmação das ligações pelo agente médico.
+- **Guidelines em cada tema**: secção «Guidelines» com as do assunto, ligada à página geral.
+- **Atualização automática**: com rede, a app vai sempre buscar `guidelines.json` ao servidor e guarda a versão mais
+  recente no dispositivo; sem rede, usa a última guardada (ou a lista de base em `guidelines.js`). A lista é revista
+  por uma tarefa agendada, que acrescenta as novas e marca-as como «Novo» durante 90 dias.
+- Retirado `protocolos.js` (área «Protocolos do serviço», que estava vazia).
+
 ## Versão 35 — 30/11/2026
 - **Espessantes e água gelificada à venda em Portugal** (tema da disfagia): Nutilis Clear e Nutilis Aqua (Nutricia), Resource
   Espessante Clear, Resource Espessante e Resource Aqua (Nestlé Health Science), Thick & Easy Clear, Thick & Easy e Fresubin
