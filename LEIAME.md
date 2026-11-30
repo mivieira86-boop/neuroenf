@@ -14,6 +14,7 @@ ou duplo clique no `index.html` no Explorador do Windows.
 - `marchas.js` — marchas: textos (MARCHAS), em que temas aparecem (MARCHAS_DO_TEMA) e o motor das animações (NeuroMarcha)
 - `glossario.js`, `listas.js`, `cipe.js` — glossário, listas de verificação e focos CIPE
 - `estrutura.js` — «Em 30 segundos», quadros de vigilância, alertas doença–fármaco e referências por tema
+- `imagens/` — diagrama IDDSI (CC BY-SA 4.0, © IDDSI; não modificar, manter a atribuição)
 - `app.js` — navegação, pesquisa, índice dos temas, página de alarmes, escalas e guia farmacológico
 - `manifest.webmanifest`, `sw.js`, `instalar.js`, `instalar.css`, `icons/` — app instalável no telemóvel (PWA) e funcionamento sem rede
 - `ALTERACOES.md` — registo do que mudou em cada versão (para revisão clínica)

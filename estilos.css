@@ -1415,6 +1415,10 @@ details.grupo-gl > dl.glossario .termo:first-child { border-top: 0; }
 @media print { .em30 { border-left-width: 2px; } .em30-ver { display: none; } }
 
 /* Níveis IDDSI */
+.iddsi-fig { margin: 6px 0 12px; }
+.iddsi-fig > a { display: block; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 10px; }
+.iddsi-fig img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.iddsi-fig figcaption { margin-top: 6px; font-size: .78em; line-height: 1.4; color: var(--secundario); }
 .iddsi { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 6px; }
 .iddsi-nivel { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); margin: 0; }
 .iddsi-num { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; border: 2px solid transparent; }

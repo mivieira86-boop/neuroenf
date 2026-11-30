@@ -536,20 +536,21 @@
   // ── Níveis IDDSI (International Dysphagia Diet Standardisation Initiative, www.iddsi.org) ──
   const IDDSI = [
     { n: "7", cor: "n7", beb: "", ali: "Normal · Mole", como: "Normal: alimentos do dia a dia. Mole: macios e fáceis de mastigar, sem pedaços duros, rijos ou fibrosos." },
-    { n: "6", cor: "n6", beb: "", ali: "Macio e pedaços pequenos", como: "Pedaços até cerca de 1,5 cm, macios e húmidos, que se desfazem com a pressão do garfo. É preciso mastigar." },
-    { n: "5", cor: "n5", beb: "", ali: "Picado e húmido", como: "Pedaços muito pequenos (cerca de 4 mm no adulto), húmidos e ligados, que se esmagam com a língua. Mastigação mínima." },
-    { n: "4", cor: "n4", beb: "Extremamente espesso", ali: "Puré", como: "Come-se à colher, mantém a forma no prato, liso e sem grumos; não escorre na seringa. Não é preciso mastigar." },
+    { n: "6", cor: "n6", beb: "", ali: "Macio e pedaços pequenos", como: "Pedaços até 1,5 × 1,5 cm no adulto (a unha do polegar), macios e húmidos, que se desfazem com a pressão do garfo. É preciso mastigar." },
+    { n: "5", cor: "n5", beb: "", ali: "Picado e húmido", como: "Pedaços muito pequenos (no adulto, até 4 mm de largura e 15 mm de comprimento), húmidos e ligados, que se esmagam com a língua. Mastigação mínima." },
+    { n: "4", cor: "n4", beb: "Extremamente espesso", ali: "Puré", como: "Come-se à colher, liso e sem grumos; cai da colher de uma só vez quando se inclina e mantém a forma no prato. O garfo deixa marcas na superfície. Não é preciso mastigar." },
     { n: "3", cor: "n3", beb: "Moderadamente espesso", ali: "Liquidificado", como: "Bebe-se do copo ou come-se à colher, sem pedaços; escorre devagar entre os dentes do garfo. Na seringa ficam mais de 8 mL." },
     { n: "2", cor: "n2", beb: "Ligeiramente espesso", ali: "", como: "Escorre depressa da colher; é preciso esforço para beber pela palhinha. Na seringa ficam 4 a 8 mL." },
     { n: "1", cor: "n1", beb: "Muito ligeiramente espesso", ali: "", como: "Mais espesso do que a água, mas passa pela palhinha. Na seringa ficam 1 a 4 mL." },
     { n: "0", cor: "n0", beb: "Fino", ali: "", como: "Escorre como a água. Na seringa fica menos de 1 mL." }
   ];
   function iddsiHTML() {
-    let h = `<ol class="iddsi" aria-label="Níveis IDDSI, do 7 ao 0">`;
+    let h = `<figure class="iddsi-fig"><a href="imagens/iddsi-diagrama.webp" target="_blank" rel="noopener" aria-label="Abrir o diagrama IDDSI em tamanho grande"><img src="imagens/iddsi-diagrama.webp" width="1400" height="1158" loading="lazy" alt="Diagrama IDDSI: alimentos do nível 3 ao 7 (Liquidificado, Puré, Picado e húmido, Macio e pedaços pequenos, Mole e Normal) e bebidas do nível 0 ao 4 (Fino, Muito ligeiramente espesso, Ligeiramente espesso, Moderadamente espesso e Extremamente espesso), com os alimentos de textura variável ao lado dos níveis 5 a 7."></a><figcaption>Diagrama IDDSI Completo 2.2 (abril de 2026), versão portuguesa. © The International Dysphagia Diet Standardisation Initiative 2019, <a href="https://iddsi.org/framework/" target="_blank" rel="noopener">iddsi.org/framework</a>. Licenciado por CreativeCommons Attribution-Sharealike 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Não são permitidas obras derivadas além da tradução. Esta app não é um recurso oficial da IDDSI.</figcaption></figure>`;
+    h += `<ol class="iddsi" aria-label="Níveis IDDSI, do 7 ao 0">`;
     h += IDDSI.map(x => `<li class="iddsi-nivel"><span class="iddsi-num ${x.cor}" aria-hidden="true">${x.n}</span><div><p class="iddsi-nome"><span class="so-leitor">Nível ${x.n}: </span>${x.ali ? `<span class="iddsi-ali">${esc(x.ali)}</span>` : ""}${x.ali && x.beb ? `<span class="iddsi-sep"> · </span>` : ""}${x.beb ? `<span class="iddsi-beb">${esc(x.beb)}</span>` : ""}</p><p class="iddsi-como">${esc(x.como)}</p></div></li>`).join("");
     h += `<li class="iddsi-nivel iddsi-trans"><span class="iddsi-num ntr" aria-hidden="true">T</span><div><p class="iddsi-nome"><span class="iddsi-ali">Alimentos de textura variável</span></p><p class="iddsi-como">Começam firmes e amolecem ou derretem com a saliva ou o calor (ex.: bolacha tipo wafer). Só se indicados pela terapia da fala.</p></div></li></ol>`;
     h += `<p class="iddsi-legenda"><span class="iddsi-ali">Alimentos</span> · <span class="iddsi-beb">Bebidas</span></p>`;
-    h += `<p class="nota">Teste da seringa (bebidas): seringa de 10 mL cheia, tapar a ponta, destapar durante 10 segundos e ver quanto fica. A consistência prescrita é sempre a da avaliação da deglutição. Fonte: IDDSI, norma internacional (www.iddsi.org).</p>`;
+    h += `<p class="nota">Teste da seringa (bebidas, níveis 0 a 3): seringa de bico fino de 10 mL cheia, deixar escorrer 10 segundos e ver quanto fica. Nos níveis 4 a 7 usam-se os testes do garfo e da colher. A consistência prescrita é sempre a da avaliação da deglutição. Fonte: IDDSI, Diagrama Completo 2.2 (2026), www.iddsi.org.</p>`;
     return h;
   }
 

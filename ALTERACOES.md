@@ -1,5 +1,13 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 34 — 30/11/2026
+- **Diagrama IDDSI oficial** (Diagrama Completo 2.2, abril de 2026, versão portuguesa) no quadro «Níveis IDDSI» do tema da
+  disfagia, sem o logótipo e com a atribuição e a licença CC BY-SA 4.0 exigidas pela IDDSI. Guardado na app (funciona sem rede);
+  toque para ver em tamanho grande.
+- Descrições dos níveis confirmadas com o documento oficial: nível 4 (cai da colher de uma só vez, marcas do garfo; o teste da
+  seringa não se aplica), nível 5 (até 4 mm de largura e 15 mm de comprimento), nível 6 (até 1,5 × 1,5 cm); teste da seringa só
+  nos níveis 0 a 3.
+
 ## Versão 33 — 30/11/2026
 - **Níveis IDDSI** (norma internacional, www.iddsi.org) no tema «Disfagia e alimentação segura»: quadro de 0 a 7 com as cores
   oficiais e os nomes em português (Fino, Muito ligeiramente espesso, Ligeiramente espesso, Moderadamente espesso/Liquidificado,
