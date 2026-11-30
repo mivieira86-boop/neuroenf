@@ -923,6 +923,26 @@ const TEMAS = [
       "Evitar consistências mistas (sopa com pedaços, cereais com leite, fruta muito aquosa) e alimentos que se desfazem em migalhas."
     ]},
     { t: "Níveis IDDSI: bebidas e alimentos", iddsi: true },
+    { t: "Espessantes e água gelificada à venda em Portugal", tabela: { empilhar: true, cab: ["Produto", "Marca", "Base", "Notas"], lin: [
+      ["Nutilis Clear", "Nutricia", "Goma xantana", "Transparente e sem sabor; resistente à amilase da saliva. Para bebidas e purés. Comparticipado no regime da nutrição entérica (desde fevereiro de 2026)."],
+      ["Resource Espessante Clear", "Nestlé Health Science", "Goma xantana", "Transparente e sem sabor. Noutros países chama-se «ThickenUp Clear»."],
+      ["Thick & Easy Clear", "Fresenius Kabi (Fresubin)", "Goma xantana", "Transparente e sem sabor."],
+      ["Espessante Clear VMED", "VMED", "Goma xantana", "Transparente."],
+      ["Resource Espessante", "Nestlé Health Science", "Amido de milho modificado", "Continua a espessar com o tempo e a saliva pode torná-lo mais líquido na boca. Aspeto turvo."],
+      ["Thick & Easy", "Fresenius Kabi (Fresubin)", "Amido de milho modificado e maltodextrina", "Lata de 225 g; níveis IDDSI 2, 3 e 4; aguardar 1 minuto depois de misturar. Sem lactose nem glúten."],
+      ["Nutilis Aqua (laranja, granadina)", "Nutricia", "Água gelificada (amido modificado e goma xantana)", "Pronta a comer à colher, para hidratar. Comparticipada no regime da nutrição entérica."],
+      ["Resource Aqua", "Nestlé Health Science", "Água gelificada (goma xantana)", "Pronta a comer à colher, para hidratar."],
+      ["Fresubin Thickened", "Fresenius Kabi (Fresubin)", "Suplemento hipercalórico e hiperproteico já espessado", "Pronto a beber; a versão Stage II corresponde ao nível IDDSI 3. Servir à temperatura ambiente; depois de aberto, até 24 h no frigorífico."]
+    ], nota: "Lista de produtos segundo o Guia de Prescrição da SPMI (maio de 2026) e os sites dos fabricantes, consultados em novembro de 2026. A disponibilidade muda: confirmar com a farmácia ou o serviço de nutrição. Confirmar sempre o nível IDDSI no rótulo." } },
+    { t: "Espessantes: como usar com segurança", itens: [
+      "Preferir os de goma xantana: a consistência fica estável, resistem à amilase da saliva e mantêm a bebida transparente. Os de amido continuam a espessar depois de preparados e ficam mais líquidos em contacto com a saliva.",
+      "Usar só a colher-medida da própria embalagem e a tabela do fabricante para o nível IDDSI prescrito. As quantidades não são iguais entre marcas: ao mudar de marca, rever a preparação.",
+      "Juntar o pó ao líquido e mexer logo, até dissolver; esperar o tempo de repouso indicado. Leite, sumos com polpa e suplementos demoram mais a espessar. Confirmar com o teste da seringa ou da colher antes de servir.",
+      "Não espessar por rotina os suplementos nutricionais (ex.: Fortimel, Fresubin): preferir as versões já espessadas ou pedir indicação ao serviço de nutrição.",
+      "Laxantes de macrogol (PEG) não se misturam no mesmo copo com espessantes de amido: podem anular o espessamento e deixar o líquido fino.",
+      "Lata fechada, em local seco; respeitar o prazo depois de aberta indicado no rótulo. Água gelificada e suplementos abertos: frigorífico e prazo do rótulo.",
+      "Na alta: registar a marca, o nível IDDSI e a forma de preparar, e ensinar o cuidador com demonstração. Em Portugal, os espessantes e a água gelificada entram como fórmulas modulares no regime excecional de comparticipação da nutrição entérica (Portaria n.º 82/2025/1; 69% em 2026). A receita tem de ser feita por médicos de oncologia médica, medicina interna, endocrinologia-nutrição, gastroenterologia ou pediatria do SNS, com validação pelo Grupo de Nutrição Entérica e Parentérica. Se o doente sair só com seguimento de Neurologia, articular a prescrição antes da alta."
+    ]},
     { t: "Técnica de alimentação segura", itens: [
       "Sentado a 90° (cadeirão sempre que possível) ou o mais vertical que a situação permita; cabeça alinhada, queixo ligeiramente fletido ao engolir.",
       "Doente desperto e atento; ambiente calmo, sem televisão; não falar enquanto mastiga.",

@@ -1,5 +1,14 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 35 — 30/11/2026
+- **Espessantes e água gelificada à venda em Portugal** (tema da disfagia): Nutilis Clear e Nutilis Aqua (Nutricia), Resource
+  Espessante Clear, Resource Espessante e Resource Aqua (Nestlé Health Science), Thick & Easy Clear, Thick & Easy e Fresubin
+  Thickened (Fresenius Kabi) e Espessante Clear VMED, com a base (goma xantana ou amido) e notas práticas. Fontes: Guia de
+  Prescrição da SPMI (maio de 2026), sites dos fabricantes.
+- **Espessantes: como usar com segurança**: preferir goma xantana; colher e tabela da própria marca; tempo de repouso; não
+  espessar suplementos por rotina; macrogol e espessantes de amido; conservação; alta e comparticipação (Portaria n.º
+  82/2025/1, 69% em 2026, especialidades que podem prescrever).
+
 ## Versão 34 — 30/11/2026
 - **Diagrama IDDSI oficial** (Diagrama Completo 2.2, abril de 2026, versão portuguesa) no quadro «Níveis IDDSI» do tema da
   disfagia, sem o logótipo e com a atribuição e a licença CC BY-SA 4.0 exigidas pela IDDSI. Guardado na app (funciona sem rede);
