@@ -1413,3 +1413,24 @@ details.grupo-gl > dl.glossario .termo:first-child { border-top: 0; }
 /* Botão de deterioração aguda no início */
 .linha-deterioracao .linha-tit { color: var(--alerta); }
 @media print { .em30 { border-left-width: 2px; } .em30-ver { display: none; } }
+
+/* Níveis IDDSI */
+.iddsi { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 6px; }
+.iddsi-nivel { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); margin: 0; }
+.iddsi-num { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; border: 2px solid transparent; }
+.iddsi-num.n0 { background: #fff; color: #222; border-color: #8a8f98; }
+.iddsi-num.n1 { background: #5b5f66; color: #fff; }
+.iddsi-num.n2 { background: #d9459b; color: #fff; }
+.iddsi-num.n3 { background: #f2d91c; color: #222; }
+.iddsi-num.n4 { background: #5aa832; color: #fff; }
+.iddsi-num.n5 { background: #ee7d2a; color: #fff; }
+.iddsi-num.n6 { background: #1f6fd0; color: #fff; }
+.iddsi-num.n7 { background: #111; color: #fff; border-color: #8a8f98; }
+.iddsi-num.ntr { background: transparent; color: var(--secundario); border: 2px dashed var(--secundario); }
+.iddsi-nome { margin: 0 0 2px; font-weight: 600; line-height: 1.35; }
+.iddsi-ali { color: var(--texto); }
+.iddsi-beb { color: var(--acento); }
+.iddsi-sep { color: var(--secundario); font-weight: 400; }
+.iddsi-como { margin: 0; color: var(--secundario); font-size: .94em; line-height: 1.45; }
+.iddsi-legenda { margin: 4px 0 0; font-size: .86em; font-weight: 600; }
+@media print { .iddsi-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

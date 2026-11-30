@@ -1,6 +1,6 @@
 // NeuroEnf — service worker: funciona sem rede e atualiza-se em segundo plano.
 // Aumentar VERSAO a cada publicação para os telemóveis receberem a nova versão.
-const VERSAO = "neuroenf-v48";
+const VERSAO = "neuroenf-v49";
 const FICHEIROS = [
   "./", "index.html", "estilos.css", "instalar.css", "conteudo.js", "farmacos.js", "marchas.js", "protocolos.js", "esquemas.js", "glossario.js", "listas.js", "cipe.js", "estrutura.js", "app.js", "instalar.js",
   "manifest.webmanifest", "fonts/InterVariable.woff2",

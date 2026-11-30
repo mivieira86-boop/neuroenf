@@ -1,5 +1,13 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 33 — 30/11/2026
+- **Níveis IDDSI** (norma internacional, www.iddsi.org) no tema «Disfagia e alimentação segura»: quadro de 0 a 7 com as cores
+  oficiais e os nomes em português (Fino, Muito ligeiramente espesso, Ligeiramente espesso, Moderadamente espesso/Liquidificado,
+  Extremamente espesso/Puré, Picado e húmido, Macio e pedaços pequenos, Normal/Mole e Alimentos de textura variável), com a
+  forma de confirmar cada nível e o teste da seringa.
+- Terminologia alinhada com a IDDSI: GUSS (etapa 2 «nível 4, extremamente espesso»; resultados com o nível IDDSI em vez de
+  «pastosa», «tipo puré» e «tipo pudim») e indicação para não usar termos antigos («néctar», «mel», «pudim»).
+
 ## Versão 32 — 24/11/2026
 Bloco D da avaliação dos agentes médico e de enfermagem (camada transversal).
 - **«Em 30 segundos»** no topo de cada tema com cuidados (69 temas): 3 coisas a fazer já e 3 alarmes, com atalho para

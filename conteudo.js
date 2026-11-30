@@ -918,10 +918,11 @@ const TEMAS = [
     ]},
     { t: "GUSS — avaliar agora", escala: "guss" },
     { t: "Consistências", itens: [
-      "Usar a mesma terminologia em toda a equipa, na cozinha e na carta de alta (referencial IDDSI: níveis 0–4 para líquidos, 3–7 para alimentos).",
+      "Usar a mesma terminologia em toda a equipa, na cozinha e na carta de alta: a norma internacional IDDSI (níveis 0–4 para bebidas, 3–7 para alimentos; ver o quadro abaixo). Registar sempre o número e o nome do nível, e não termos antigos como «néctar», «mel» ou «pudim».",
       "Espessante: preparar segundo as instruções do produto e a consistência prescrita; respeitar o tempo de repouso — a consistência muda com o tempo e a temperatura.",
       "Evitar consistências mistas (sopa com pedaços, cereais com leite, fruta muito aquosa) e alimentos que se desfazem em migalhas."
     ]},
+    { t: "Níveis IDDSI: bebidas e alimentos", iddsi: true },
     { t: "Técnica de alimentação segura", itens: [
       "Sentado a 90° (cadeirão sempre que possível) ou o mais vertical que a situação permita; cabeça alinhada, queixo ligeiramente fletido ao engolir.",
       "Doente desperto e atento; ambiente calmo, sem televisão; não falar enquanto mastiga.",
@@ -3932,7 +3933,7 @@ const ESCALAS = [
   etapas: [
     { titulo: "1. Teste indireto (saliva)", de: 0, ate: 4, minimo: 5 },
     { titulo: "2. Semissólido", de: 5, ate: 8, minimo: 5,
-      texto: "½ colher de chá de água espessada (IDDSI nível 4, extremamente espessa, tipo pudim); se correr bem, repetir até 5 vezes." },
+      texto: "½ colher de chá de água espessada (IDDSI nível 4, extremamente espesso); se correr bem, repetir até 5 vezes." },
     { titulo: "3. Líquido", de: 9, ate: 12, minimo: 5,
       texto: "Água num copo: 3, 5, 10 e 20 mL; se correr bem, 50 mL o mais depressa que conseguir." },
     { titulo: "4. Sólido", de: 13, ate: 16, minimo: 5,
@@ -3958,8 +3959,8 @@ const ESCALAS = [
     { nome: "Sólido — alteração da voz", opcoes: [[1, "Não"], [0, "Sim"]] }
   ],
   interpretar: t => t >= 20 ? ["ligeiro", "20 — sem disfagia ou disfagia ligeira, risco mínimo de aspiração. Dieta normal e líquidos sem restrição; a primeira refeição é vigiada por um enfermeiro treinado ou pela terapia da fala."]
-    : t >= 15 ? ["moderado", "15–19 — disfagia ligeira, baixo risco de aspiração. Dieta de disfagia (pastosa e mole); líquidos muito devagar, um gole de cada vez; pedir avaliação pela terapia da fala."]
-    : t >= 10 ? ["grave", "10–14 — disfagia moderada, com risco de aspiração. Só semissólidos (tipo puré); todos os líquidos espessados; comprimidos esmagados no espessado, se puderem ser triturados (sem medicação líquida); considerar alimentação complementar por SNG; terapia da fala."]
+    : t >= 15 ? ["moderado", "15–19 — disfagia ligeira, baixo risco de aspiração. Dieta de disfagia (puré e alimentos macios, no nível IDDSI indicado pela terapia da fala); líquidos muito devagar, um gole de cada vez; pedir avaliação pela terapia da fala."]
+    : t >= 10 ? ["grave", "10–14 — disfagia moderada, com risco de aspiração. Só puré (IDDSI nível 4); todos os líquidos espessados no nível IDDSI prescrito; comprimidos esmagados no espessado, se puderem ser triturados (sem medicação líquida); considerar alimentação complementar por SNG; terapia da fala."]
     : ["grave", "0–9 — disfagia grave, alto risco de aspiração. NADA POR BOCA, incluindo medicação; via alternativa conforme prescrição (SNG ou parentérica); avaliação pela terapia da fala e, se indicado, instrumental."],
   nota: "GUSS © Michaela Trapl-Grundschober (Trapl et al., Stroke 2007), validada para português europeu. Parar logo que surja um sinal de aspiração (deglutição ausente ou atrasada, tosse, sialorreia ou voz molhada). Seguir o impresso, as consistências (IDDSI) e as recomendações dietéticas adotadas pelo hospital. Repetir se houver alteração neurológica."
 },
