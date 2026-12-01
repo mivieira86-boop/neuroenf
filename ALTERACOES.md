@@ -1,5 +1,12 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 47 — 01/12/2026
+- **Corrigida a pesquisa no telemóvel:** ao escrever, a app mostrava os resultados e fechava o menu, onde estava o
+  campo, e o teclado fechava-se depois da primeira letra. Agora a lupa abre uma barra de pesquisa no topo da página
+  (fora do menu), que fica visível enquanto se escreve e fecha ao abrir um resultado ou com «Esc».
+- Na página inicial, a lupa vai diretamente ao campo do cabeçalho; ao pesquisar, o cérebro sai da frente para os
+  resultados aparecerem logo a seguir.
+
 ## Versão 46 — 01/12/2026
 - **Virar a página ao mudar de separador:** a folha do caderno levanta-se pela margem e roda sobre a lombada
   (para a frente quando o separador está mais abaixo; para trás, a folha anterior volta e pousa por cima).

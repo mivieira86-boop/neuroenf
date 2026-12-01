@@ -758,3 +758,14 @@ button.det-lista .ic { width: 16px; height: 16px; padding: 0; background: none; 
 }
 .nc-capa-explorar { white-space: normal; text-align: center; line-height: 1.25; padding-left: 14px; padding-right: 14px; }
 @media (prefers-color-scheme: dark) and (max-width: 760px) { .ini-cerebro { background: transparent; } }
+/* Pesquisa no telemóvel/tablet: barra no topo da folha (fora do menu) */
+#lugarPesquisaPagina { display: none; }
+@media (max-width: 960px) {
+  body.pesquisa-visivel #lugarPesquisaPagina:not(:empty) { display: block; position: sticky; top: var(--alt-topo, 60px); z-index: 20; margin: 0 0 6px; padding: 10px var(--folha-pad-d) 10px var(--folha-pad-e); background: var(--superficie); border-bottom: 1px solid var(--linha); }
+  #lugarPesquisaPagina .pesquisa input { background: #FFFFFF; border: 1px solid #E2D6DF; }
+  #lugarPesquisaPagina .pesquisa input:focus { border-color: transparent; box-shadow: 0 0 0 2px #2AB48E; }
+  .lateral .lugar-pesquisa:empty { display: none; }
+  @media (prefers-color-scheme: dark) { #lugarPesquisaPagina .pesquisa input { background: #211A23; border-color: #3A2F3D; } }
+}
+/* A pesquisar a partir da página inicial: o cérebro sai da frente para os resultados aparecerem logo */
+body.a-pesquisar .ini-cerebro { display: none; }

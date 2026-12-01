@@ -279,8 +279,15 @@
   topo.appendChild(botaoLupa);
   let heroiVisivel = true;   // a pesquisa da faixa do início está à vista?
   let pesquisaAberta = false; // o utilizador abriu a pesquisa a partir da lupa
+  // Telemóvel/tablet: fora da página inicial, a pesquisa vive numa barra no topo da folha (visível quando se toca
+  // na lupa ou há texto). Já não vai para a gaveta do menu, que fechava ao mostrar os resultados e escondia o campo.
+  let pesquisaNaPagina = false;
+  function mostrarPesquisaPagina() {
+    document.body.classList.toggle("pesquisa-visivel", pesquisaNaPagina || campoPesquisa.value !== "");
+  }
   function colocarPesquisa() {
-    const destino = (heroi.isConnected && heroiVisivel) ? $("#lugarPesquisaInicio") : $("#lugarPesquisaLateral");
+    const destino = (heroi.isConnected && heroiVisivel) ? $("#lugarPesquisaInicio") : telemovel.matches ? $("#lugarPesquisaPagina") : $("#lugarPesquisaLateral");
+    mostrarPesquisaPagina();
     if (formPesquisa.parentNode !== destino) {
       const tinhaFoco = document.activeElement === campoPesquisa;
       destino.appendChild(formPesquisa);
@@ -309,7 +316,7 @@
       obs.observe(heroi.querySelector("#lugarPesquisaInicio"));
     };
     observar();
-    telemovel.addEventListener && telemovel.addEventListener("change", observar);
+    telemovel.addEventListener && telemovel.addEventListener("change", () => { observar(); colocarPesquisa(); });
   }
   let pedidoLupa = 0;
   window.addEventListener("scroll", () => {
@@ -318,7 +325,22 @@
   }, { passive: true });
   botaoLupa.addEventListener("click", () => {
     // Telemóvel: a pesquisa está na gaveta do menu (aberta pelo botão NEURO)
-    if (telemovel.matches) { abrirMenu(true); setTimeout(() => campoPesquisa.focus({ preventScroll: true }), 60); return; }
+    if (telemovel.matches) {
+      // Na página inicial o campo está no cabeçalho da página: vai até ele e escreve-se logo (sem abrir o menu,
+      // que o tapava e deixava a gaveta sem campo)
+      if (heroi.isConnected) { heroiVisivel = true; colocarPesquisa(); }
+      if (campoPesquisa.closest("#lugarPesquisaInicio")) {
+        abrirMenu(false);
+        campoPesquisa.scrollIntoView({ block: "center", behavior: "auto" });
+        campoPesquisa.focus({ preventScroll: true });
+        return;
+      }
+      abrirMenu(false);
+      pesquisaNaPagina = true; colocarPesquisa();
+      window.scrollTo(0, 0);
+      campoPesquisa.focus({ preventScroll: true });
+      return;
+    }
     pesquisaAberta = true;
     atualizarLupa();
     campoPesquisa.focus({ preventScroll: true });
@@ -1966,6 +1988,7 @@
   function render() {
     aviso.classList.remove("visivel");
     const nova = registarEntrada();
+    document.body.classList.toggle("a-pesquisar", !!pesquisaAtual.trim());
     if (pesquisaAtual.trim()) { vista.innerHTML = vistaPesquisa(pesquisaAtual) + ASSINATURA; marcarMenu(""); marcarCaderno(""); abrirMenu(false); window.scrollTo(0, 0); return; }
     const r = decodeURIComponent(location.hash.replace(/^#/, "")) || "inicio";
     let rotaMenu = "inicio", html = null;
@@ -2159,7 +2182,11 @@
     if (!telemovel.matches) { abrirMenu(false); gruposMenu().forEach(d => { d.open = d.dataset.parte !== "p4"; }); }
   });
 
-  window.addEventListener("hashchange", () => { pesquisaAtual = ""; campoPesquisa.value = ""; mudarPagina(render); });
+  window.addEventListener("hashchange", () => { pesquisaAtual = ""; campoPesquisa.value = ""; pesquisaNaPagina = false; mostrarPesquisaPagina(); mudarPagina(render); });
+  campoPesquisa.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && !campoPesquisa.value && pesquisaNaPagina) { pesquisaNaPagina = false; mostrarPesquisaPagina(); campoPesquisa.blur(); botaoLupa.focus({ preventScroll: true }); }
+  });
+  campoPesquisa.addEventListener("blur", () => { if (!campoPesquisa.value) { pesquisaNaPagina = false; setTimeout(mostrarPesquisaPagina, 150); } });
   atualizarGuidelines();
 
   colocarPesquisa();
