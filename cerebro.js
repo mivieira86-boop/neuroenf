@@ -83,6 +83,36 @@
       return pt([p[0] + dx / n * (prof - k), p[1] + dy / n * (prof - k)]);
     }).join('L') + 'Z';
   }
+  // reamostrar uma linha de pontos em n pontos igualmente espaçados
+  function reamostrar(ps, n) {
+    const d = [0]; for (let i = 1; i < ps.length; i++) d.push(d[i - 1] + Math.hypot(ps[i][0] - ps[i - 1][0], ps[i][1] - ps[i - 1][1]));
+    const L = d[d.length - 1], r = []; let j = 0;
+    for (let k = 0; k < n; k++) { const t = L * k / (n - 1); while (j < d.length - 2 && d[j + 1] < t) j++; const u = (t - d[j]) / ((d[j + 1] - d[j]) || 1); r.push([ps[j][0] + (ps[j + 1][0] - ps[j][0]) * u, ps[j][1] + (ps[j + 1][1] - ps[j][1]) * u]); }
+    return r;
+  }
+  // cerebelo cortado: árvore da vida (ramos brancos) e sulcos das folhas
+  function arvoreVida(cpts, raiz, centro, periodo, evitar) {
+    const sp = amostra(cpts, true, 2), ramos = [], finos = [], sulcos = []; let acc = 0; const marcas = [];
+    sp.forEach((p, i) => { if (i) acc += Math.hypot(p[0] - sp[i - 1][0], p[1] - sp[i - 1][1]); marcas.push(acc); });
+    const L = acc, em = t => sp[marcas.findIndex(m => m >= ((t % L) + L) % L)] || sp[sp.length - 1];
+    const para = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    const curva = (a, b, k) => { const m = para(a, b, .5), dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1; return [a, [m[0] - dy / n * k, m[1] + dx / n * k], b]; };
+    // sulcos das folhas: entalhes curtos a partir da superfície
+    for (let t = periodo / 2; t < L; t += periodo) { const p = em(t); if (!evitar(p)) sulcos.push([p, para(p, centro, .11)]); }
+    // tronco branco que entra pelo pedúnculo e se divide em ramos, ramúsculos e folhas
+    const tronco = para(raiz, centro, .32); ramos.push([raiz, para(raiz, tronco, .5), tronco]);
+    const nR = 6;
+    for (let k = 0; k < nR; k++) {
+      const t0 = L * (k + .5) / nR, p = em(t0); if (evitar(p)) continue;
+      const fim = para(tronco, p, .5); ramos.push(curva(tronco, fim, k % 2 ? 5 : -5));
+      for (let j = -1; j <= 1; j++) {
+        const q = em(t0 + j * L / nR / 3); if (evitar(q)) continue;
+        const f2 = para(fim, q, .55); finos.push(curva(fim, f2, j * 3 || 2));
+        for (const o of [-1, 1]) { const r = em(t0 + j * L / nR / 3 + o * L / nR / 9); if (!evitar(r)) finos.push([f2, para(f2, r, .45), para(f2, r, .78)]); }
+      }
+    }
+    return { ramos, finos, sulcos };
+  }
   // folhas paralelas entre duas curvas (cerebelo)
   function folhas(cima, baixo, n, amp) {
     const r = [];
@@ -160,7 +190,7 @@
       camadas: [
         { reg: [['cerebelo', cer], ['mesencefalo', mes], ['ponte', pon], ['bulbo', bul]],
           decor: [['nc-fibra', [[322, 392], [350, 395], [386, 392]]], ['nc-fibra', [[320, 408], [350, 411], [386, 409]]]].map(([c, p]) => [c, A(p)]),
-          relevo: { area: cer, menor: FOL, maior: [FOL[7]], fino: true, extra: mes + pon + bul },
+          relevo: { area: cer, menor: FOL, maior: [FOL[7]], fino: true, extra: mes + pon + bul, bordas: [mes, pon, bul] },
           luz: cer },
         { clip: out, base: out, contorno: out, luz: out,
           reg: [
@@ -212,7 +242,15 @@
       [[[460, 252], [500, 258], [542, 254]], 1.8], [[[476, 280], [520, 276]], 1.4], [[[226, 288], [262, 298], [300, 300]], 1.4], [[[330, 300], [370, 296], [410, 296]], 1.6]
     ].map(([c, a]) => sinuoso(c, a));
     const out = entalhar(OUTM, false, SMA.concat(SME), [300, 180], 4) + 'Z';
-    const cer = ondulado([[392, 296], [420, 314], [468, 316], [514, 314], [542, 330], [548, 360], [532, 396], [498, 422], [452, 434], [414, 428], [392, 412], [384, 390], [396, 368], [414, 342], [400, 318]], [466, 372], 9, 3);
+    const CERM = [[392, 296], [420, 314], [468, 316], [514, 314], [542, 330], [548, 360], [532, 396], [498, 422], [452, 434], [414, 428], [392, 412], [384, 390], [396, 368], [414, 342], [400, 318]];
+    const cer = ondulado(CERM, [466, 372], 9, 3);
+    const AV = arvoreVida(CERM, [404, 362], [466, 372], 9, p => p[0] < 412 && p[1] > 330 && p[1] < 420);
+    const VEN = [R(Sp, [CCI, Sp, Ro], [212, 252], Nm, [HUP, Nm, Sp]), F([[360, 292], [396, 296], [420, 340], [398, 372], [354, 352]])];
+    const CC = R(Ro, [CCO, Ro, Sp], [CCI, Sp, Ro]);
+    const TAL = F([[282, 196], [298, 179], [324, 172], [352, 178], [368, 192], [366, 210], [346, 221], [314, 224], [290, 216]]);
+    const HIPO = F([[250, 226], [274, 222], [288, 230], [293, 250], [286, 266], [268, 270], [250, 266], [240, 250]]);
+    const ccE = reamostrar(amostra(CCO, false, 3), 60), ccI = reamostrar(amostra(CCI, false, 3).reverse(), 60);
+    const ESTRIAS = [.35, .7].map(t => ccE.map((p, i) => [p[0] + (ccI[i][0] - p[0]) * t, p[1] + (ccI[i][1] - p[1]) * t]).slice(3, -3));
     const mes = R(MT1, [MES_T, MT1, MT2], [MES_A, MT2, MPm1], [MPB, MPm1, MPm2], [MES_P, MPm2, MT1]);
     const pon = R(MPm1, [PAm, MPm1, PBm1], [PBB, PBm1, PBm2], [PPm, PBm2, MPm2], [MPB, MPm2, MPm1]), bul = R(PBm1, [BAm, PBm1, BB1], BB2, [BPm, BB2, PBm2], [PBB, PBm2, PBm1]);
     const a0 = [420, 188], t1 = [304, 172], t2 = [196, 272];
@@ -232,12 +270,10 @@
           ],
           relevo: { area: out, maior: SMA, menor: SME } },
         { antes: [['nc-medula', 'M321 440L345 440L344 480L322 480Z']],
-          reg: [['ventriculos', [R(Sp, [CCI, Sp, Ro], [212, 252], Nm, [HUP, Nm, Sp]), F([[360, 292], [396, 296], [420, 340], [398, 372], [354, 352]])]], ['corpo-caloso', R(Ro, [CCO, Ro, Sp], [CCI, Sp, Ro])], ['talamo', F([[282, 196], [298, 179], [324, 172], [352, 178], [368, 192], [366, 210], [346, 221], [314, 224], [290, 216]])],
-            ['hipotalamo', F([[250, 226], [274, 222], [288, 230], [293, 250], [286, 266], [268, 270], [250, 266], [240, 250]])], ['mesencefalo', mes], ['ponte', pon], ['bulbo', bul], ['cerebelo', cer]],
-          decor: [['nc-fornix', A([[398, 184], [362, 160], [312, 156], [270, 162], [246, 180], [240, 204], [246, 222]])], ['nc-arvore', A([[414, 344], [446, 358], [484, 366], [518, 362]])], ['nc-arvore', A([[446, 358], [470, 336], [504, 330]])], ['nc-arvore', A([[484, 366], [512, 384], [526, 392]])],
-            ['nc-arvore', A([[446, 358], [462, 392], [488, 410]])], ['nc-arvore', A([[430, 352], [424, 390], [432, 412]])], ['nc-lcr-l', A([[322, 236], [338, 252], [352, 268], [362, 288]])],
-            ['nc-branca-d', ov(246, 226, 4.5, 4.5)], ['nc-branca-d', ov(232, 273, 11, 5)], ['nc-hipofise', 'M262 272L258 290' + ov(256, 298, 13, 8)], ['nc-pineal', ov(390, 213, 6, 4)], ['nc-aderencia', ov(322, 198, 10, 7)]],
-          relevo: { area: cer + mes + pon + bul, fino: true } }
+          reg: [['ventriculos', VEN], ['corpo-caloso', CC], ['talamo', TAL], ['hipotalamo', HIPO], ['mesencefalo', mes], ['ponte', pon], ['bulbo', bul], ['cerebelo', cer]],
+          decor: [['nc-fornix', A([[398, 184], [362, 160], [312, 156], [270, 162], [246, 180], [240, 204], [246, 222]])]].concat(AV.ramos.map(q => ['nc-arvore', A(q)]), AV.finos.map(q => ['nc-arvore nc-arvore-f', A(q)])).concat([['nc-lcr-l', A([[322, 236], [338, 252], [352, 268], [362, 288]])],
+            ['nc-branca-d', ov(246, 226, 4.5, 4.5)], ['nc-branca-d', ov(232, 273, 11, 5)], ['nc-hipofise', 'M262 272L258 290' + ov(256, 298, 13, 8)], ['nc-pineal', ov(390, 213, 6, 4)], ['nc-aderencia', ov(322, 198, 10, 7)]]),
+          relevo: { area: VEN.join('') + CC + TAL + HIPO + cer + mes + pon + bul, menor: AV.sulcos, finas: ESTRIAS, bordas: [CC, TAL, HIPO, mes, pon, bul, cer], tipo: 'f' } }
       ],
       terr: {
         aca: [R(POtM, [POm, POtM, Jpc2], a0, [TB, a0, t1], [ACAf, t1, Nm], [OUTM, Nm, F0], [8, 206], [8, 6]), 1],
@@ -253,12 +289,29 @@
     const SL = [[300, 56], [292, 44], [258, 30], [204, 31], [150, 47], [104, 82], [72, 130], [56, 186], [54, 236], [58, 262], [86, 275], [58, 288], [56, 310], [58, 340], [70, 370], [94, 398], [128, 414], [170, 418], [206, 406], [230, 388], [242, 366], [246, 346], [244, 326], [252, 310], [266, 300], [284, 296], [300, 296]];
     const sim = (pts, fn) => [fn(pts), fn(pts.map(E))];
     semente = 37;
-    const SUL = [[[204, 31], [208, 74]], [[258, 30], [254, 66]], [[146, 49], [160, 94]], [[100, 86], [132, 114]], [[74, 122], [110, 140]], [[64, 160], [104, 168]], [[56, 196], [94, 198]], [[55, 226], [96, 228]],
-      [[57, 330], [98, 330]], [[66, 362], [102, 352]], [[100, 402], [120, 372]], [[134, 415], [142, 386]], [[170, 418], [172, 384]], [[214, 400], [204, 376]]];
-    const FUNDO = [1.9, 1.5, 1.8, 1.6, 1.3, 1.7, 1.2, 1.9, 1.7, 1.3, 1.6, 1.4, 1.8, 1.3];
-    const SW = []; SUL.forEach((p, i) => { const [a, b] = p, k = FUNDO[i], e = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], m = [a[0] + (e[0] - a[0]) * .55 + (i % 2 ? 4 : -4), a[1] + (e[1] - a[1]) * .55];
-      const w = sinuoso([a, m, e], 1.6, 20); SW.push(w, w.map(E)); });
-    const sec = entalhar(SL.concat(SL.slice(1, -1).reverse().map(E)), true, SW, [300, 230], 5);
+    // Sulcos gerados ao longo do contorno: entradas a cada ~20 px, profundidade variável, alguns ramificados
+    const SW = [], SWC = [];
+    {
+      const borda = amostra(SL, false, 2); let acc = 0, prox = 18;
+      for (let i = 1; i < borda.length - 1; i++) {
+        acc += Math.hypot(borda[i][0] - borda[i - 1][0], borda[i][1] - borda[i - 1][1]);
+        if (acc < prox) continue;
+        const p = borda[i];
+        if ((p[0] > 222 && p[1] > 290) || Math.hypot(p[0] - 70, p[1] - 276) < 22 || (p[0] > 284 && p[1] < 150)) { prox = acc + 6; continue; }
+        prox = acc + 26 + rnd() * 10;
+        const t = [borda[i + 1][0] - borda[i - 1][0], borda[i + 1][1] - borda[i - 1][1]], n = Math.hypot(t[0], t[1]) || 1;
+        const cima = p[1] < 276, c = cima ? [222, 196] : [156, 352];
+        let nx = -t[1] / n, ny = t[0] / n; if ((c[0] - p[0]) * nx + (c[1] - p[1]) * ny < 0) { nx = -nx; ny = -ny; }
+        const fundo = (cima ? 44 : 32) + rnd() * 22, curv = (rnd() - .5) * 16;
+        const m = [p[0] + nx * fundo * .5 - ny * curv * .5, p[1] + ny * fundo * .5 + nx * curv * .5], e = [p[0] + nx * fundo - ny * curv, p[1] + ny * fundo + nx * curv];
+        const w = sinuoso([[p[0] - nx * 3, p[1] - ny * 3], m, e], 1, 22); SW.push(w, w.map(E)); SWC.push(cima, cima);
+        if (rnd() < .3) { const lado = rnd() < .5 ? 1 : -1, r0 = w[Math.floor(w.length * .55)], r1 = [r0[0] + (nx * .6 - ny * lado * .8) * fundo * .45, r0[1] + (ny * .6 + nx * lado * .8) * fundo * .45];
+          const ra = sinuoso([r0, r1], .8, 12); SW.push(ra, ra.map(E)); SWC.push(cima, cima); }
+      }
+      // face medial (fissura inter-hemisférica): sulcos do cíngulo e paracentral
+      [[92, 30], [128, 20]].forEach(([y, L]) => { const w = sinuoso([[296, y], [296 - L * .5, y + 3], [296 - L, y + 2]], 1, 14); SW.push(w, w.map(E)); SWC.push(true, true); });
+    }
+    const sec = entalhar(SL.concat(SL.slice(1, -1).reverse().map(E)), true, SW, [300, 230], 6);
     const pares = {
       ventriculos: [[[296, 162], [272, 164], [250, 170], [232, 180], [252, 181], [270, 185], [286, 190], [296, 192]], [[198, 322], [212, 313], [228, 311], [239, 317], [224, 318], [208, 322]]],
       'ganglios-base': [[[236, 186], [252, 183], [266, 189], [264, 198], [250, 202], [238, 197]], [[182, 196], [192, 200], [196, 230], [206, 256], [218, 280], [206, 288], [186, 266], [175, 238], [174, 212]], [[200, 206], [212, 232], [226, 258], [238, 280], [228, 284], [214, 262], [204, 236], [200, 216]]],
@@ -271,7 +324,7 @@
     const reg = [];
     const metade = A(SL) + 'Z', TEMP = 'M40 281L86 279L112 279L134 274L146 262L168 288L206 300L244 306L264 330L264 440L40 440Z';
     const FITA = A(SL.slice(0, 11)) + 'M296 56L296 140';
-    const sulcosCima = l => SW.filter((w, i) => (i % 2 === (l === 'dir' ? 0 : 1)) && Math.floor(i / 2) < 8).map(PL).join('');
+    const sulcosCima = l => SW.filter((w, i) => (i % 2 === (l === 'dir' ? 0 : 1)) && SWC[i]).map(PL).join('');
     const espelho = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => f(600 - x) + ' ' + y);
     for (const lado of ['dir', 'esq']) {
       const e = lado === 'dir' ? (d => d) : espelho;
@@ -279,12 +332,15 @@
       reg.push(['temporal-lateral', e(TEMP), lado, { alvo: 'area', clip: 1 }]);
       reg.push(['cortex-cerebral', e(FITA) + sulcosCima(lado), lado, { alvo: 'fita', clip: 1 }]);
     }
-    reg.push(['mesencefalo', 'M264 296L300 292L336 296L340 330L338 350L262 350L260 330Z'], ['ponte', 'M262 350L338 350L334 380L330 410L270 410L266 380Z'], ['bulbo', 'M270 410L330 410L326 430L322 478L278 478L274 430Z']);
+    const TRONCO = ['M264 296L300 292L336 296L340 330L338 350L262 350L260 330Z', 'M262 350L338 350L334 380L330 410L270 410L266 380Z', 'M270 410L330 410L326 430L322 478L278 478L274 430Z'];
+    reg.push(['mesencefalo', TRONCO[0]], ['ponte', TRONCO[1]], ['bulbo', TRONCO[2]]);
     for (const lado of ['dir', 'esq']) {
       for (const id of ['insula', 'ganglios-base', 'capsula-interna', 'talamo', 'ventriculos', 'hipocampo']) {
         reg.push([id, pares[id].map(p => F(lado === 'dir' ? p : p.map(E))), lado]);
       }
     }
+    const VENT = ['dir', 'esq'].flatMap(l => pares.ventriculos.map(p => F(l === 'dir' ? p : p.map(E))));
+    const PROFD = ['dir', 'esq'].flatMap(l => ['ganglios-base', 'capsula-interna', 'talamo', 'hipocampo', 'insula'].flatMap(id => pares[id].map(p => F(l === 'dir' ? p : p.map(E)))));
     reg.push(['corpo-caloso', F([[222, 172], [244, 156], [272, 145], [300, 142], [328, 145], [356, 156], [378, 172], [366, 178], [348, 167], [326, 160], [300, 158], [274, 160], [252, 167], [234, 178]])]);
     const fis = [[86, 275], [112, 275], [132, 270], [140, 258], [142, 236], [140, 208]];
     const sd = SW.map(PL).join('') + A([[300, 50], [300, 140]]);
@@ -295,6 +351,7 @@
         { antes: [['nc-branca-s', sec], ['nc-cinzenta', sec, 'clip'], ['nc-cinzenta-s', sd, 'clip'], ['nc-cinzenta-s nc-fis', fd, 'clip'], ['nc-sulco', sd, 'clip'], ['nc-fissura', fd, 'clip'],
             ['nc-claustro', sim([[166, 206], [168, 240], [164, 276]], A).join('')], ['nc-lcr-d', 'M297 204h6v64h-6Z'], ['nc-branca-d', ov(300, 197, 9, 4)]],
           clipTexto: sec, contorno: sec, luz: sec, reg,
+          relevo: { area: sec, extra: TRONCO.join(''), maior: SW.concat([fis, fis.map(E)].map(q => amostra(q, false, 3)), [[[300, 50], [300, 140]]]), fundos: VENT, bordas: PROFD.concat(TRONCO), tipo: 'c' },
           decor: [['nc-sulco', sim([[214, 342], [222, 334], [232, 340], [224, 348]], A).join('')]] }
       ],
       rotLados: true
@@ -365,14 +422,17 @@ ${capa ? '' : `<button type="button" class="nc-btn nc-btn--sec nc-lista-btn" ari
     function desenhar() {
       const v = G[st.vista], esp = (st.vista === 'lateral' && st.hem === 'dir') || (st.vista === 'medial' && st.hem === 'esq');
       let defs = `<filter id="${px}-s" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#06101F" flood-opacity=".38"/></filter>
-${['', 'f'].map(k => `<filter id="${px}-rel${k}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="${v.vb}" color-interpolation-filters="sRGB">
-<feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h"/><feGaussianBlur in="h" stdDeviation="${k ? 1.3 : 2.6}" result="hf"/><feGaussianBlur in="h" stdDeviation="${k ? 9 : 15}" result="hc"/>
-<feTurbulence type="turbulence" baseFrequency="${k ? '.02 .05' : '.028 .034'}" numOctaves="2" seed="9" result="ru"/><feColorMatrix in="ru" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${k ? 0 : .42} 0 0 0 0" result="ra"/>
+${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 1.7, 12, '.045 .055', .2, 3.2]].map(([k, bf, bc, fq, tw, ss]) => `<filter id="${px}-rel${k}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="${v.vb}" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h"/><feGaussianBlur in="h" stdDeviation="${bf}" result="hf"/><feGaussianBlur in="h" stdDeviation="${bc}" result="hc"/>
+<feTurbulence type="turbulence" baseFrequency="${fq}" numOctaves="2" seed="9" result="ru"/><feColorMatrix in="ru" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${tw} 0 0 0 0" result="ra"/>
 <feComposite in="ra" in2="h" operator="in" result="rb"/><feGaussianBlur in="rb" stdDeviation="1.4" result="rc"/>
 <feComposite in="hf" in2="hc" operator="arithmetic" k2=".6" k3=".4" result="h2"/><feComposite in="h2" in2="rc" operator="arithmetic" k2=".8" k3="1" result="h3"/>
-<feDiffuseLighting in="h3" surfaceScale="${k ? 4 : 9}" diffuseConstant=".92" lighting-color="#fff"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting></filter>`).join('')}
+<feDiffuseLighting in="h3" surfaceScale="${ss}" diffuseConstant=".92" lighting-color="#fff"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting></filter>`).join('')}
 <radialGradient id="${px}-l" cx="32%" cy="20%" r="90%"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#06101F" stop-opacity=".18"/></radialGradient>`;
       let corpo = '';
+      // Espelho (hemisfério oposto) aplicado a cada peça e não ao relevo: o Chrome do telemóvel calcula mal a luz
+      // dentro de um grupo espelhado (ficava preta). Assim a luz vem sempre de cima e da esquerda.
+      const MT = esp ? ' transform="matrix(-1 0 0 1 600 0)"' : '', M = x => x ? (esp ? `<g${MT}>${x}</g>` : x) : '';
       v.camadas.forEach((c, i) => {
         const clip = c.clip || c.clipTexto;
         if (clip) defs += `<clipPath id="${px}-c${i}"><path d="${clip}"/></clipPath>`;
@@ -384,27 +444,28 @@ ${['', 'f'].map(k => `<filter id="${px}-rel${k}" filterUnits="userSpaceOnUse" x=
           h += Array.isArray(d) ? `<g ${at}>${d.map((x, k) => `<path d="${x}"${id === 'ganglios-base' && k === 2 ? ' class="nc-sub"' : ''}/>`).join('')}</g>` : `<path ${at} d="${d}"/>`;
         });
         h += '<g class="nc-realce"></g>' + (c.decor || []).map(([cl, d]) => `<path class="${cl}" d="${d}"/>`).join('');
-        corpo += `<g class="nc-camada"${c.clip ? ` clip-path="url(#${px}-c${i})"` : ''}>${h}</g>`;
+        corpo += `<g class="nc-camada"${MT}${c.clip ? ` clip-path="url(#${px}-c${i})"` : ''}>${h}</g>`;
         if (c.relevo) {
           const rv = c.relevo, rid = `${px}-r${i}`, ar = rv.area + (rv.extra || '');
           const linhas = (arr, w) => (arr || []).length ? `<path d="${arr.map(PL).join('')}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>` : '';
-          defs += `<clipPath id="${rid}"><path d="${ar}"/></clipPath>`;
-          corpo += `<g class="nc-relevo" clip-path="url(#${rid})"><g filter="url(#${px}-rel${rv.fino ? 'f' : ''})"><path d="${ar}" fill="#fff"/>${linhas(rv.maior, rv.fino ? 2.4 : 4.6)}${linhas(rv.menor, rv.fino ? 1.5 : 3.4)}${(rv.fundos || []).map(d => `<path d="${d}" fill="#000" stroke="#000" stroke-width="2"/>`).join('')}</g></g>`;
-          if (rv.fundos) corpo += `<path class="nc-fundo" d="${rv.fundos.join('')}"/>`;
+          defs += `<clipPath id="${rid}"><path d="${ar}"${MT}/></clipPath><clipPath id="${rid}m"><path d="${ar}"/></clipPath>`;
+          const tp = rv.tipo || (rv.fino ? 'f' : ''), fino = !!tp;
+          corpo += `<g class="nc-relevo" clip-path="url(#${rid})"><g filter="url(#${px}-rel${tp})"><g${MT}><path d="${ar}" fill="#fff"/>${linhas(rv.maior, fino ? 2.4 : 4.6)}${linhas(rv.menor, fino ? 1.5 : 3.4)}${(rv.fundos || []).map(d => `<path d="${d}" fill="#000" stroke="#000" stroke-width="2"/>`).join('')}${(rv.bordas || []).map(d => `<path d="${d}" fill="none" stroke="#000" stroke-width="2.2"/>`).join('')}${(rv.finas || []).length ? `<path d="${rv.finas.map(PL).join('')}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width=".9"/>` : ''}</g></g></g>`;
+          if (rv.fundos) corpo += M(`<path class="nc-fundo" d="${rv.fundos.join('')}"/>`);
           const tudo = (rv.maior || []).concat(rv.menor || []);
-          if (tudo.length) corpo += `<path class="nc-sulco-l${rv.fino ? ' nc-sulco-f' : ''}" d="${tudo.map(PL).join('')}" clip-path="url(#${rid})"/>`;
+          if (tudo.length) corpo += M(`<path class="nc-sulco-l${fino ? ' nc-sulco-f' : ''}" d="${tudo.map(PL).join('')}" clip-path="url(#${rid}m)"/>`);
         }
-        if (c.contorno) corpo += `<path class="nc-contorno" d="${c.contorno}"/>`;
-        if (c.luz) corpo += `<path class="nc-luz" fill="url(#${px}-l)" d="${c.luz}"/>`;
+        if (c.contorno) corpo += M(`<path class="nc-contorno" d="${c.contorno}"/>`);
+        if (c.luz) corpo += M(`<path class="nc-luz" fill="url(#${px}-l)" d="${c.luz}"/>`);
       });
       let rot = '';
       if (st.terr && v.terr) {
         const cl = v.camadas.find(c => c.clip) ? `${px}-c${v.camadas.findIndex(c => c.clip)}` : '';
-        corpo += '<g class="nc-terr">' + Object.keys(v.terr).map(t => `<path class="nc-t" data-terr="${t}" style="--cor:var(--nc-${TERR[t][2]})" d="${v.terr[t][0]}"${v.terr[t][1] ? ` clip-path="url(#${cl})"` : ''} tabindex="0" role="button" aria-label="${esc(nomeTerr(t))}"/>`).join('') + '</g>';
+        corpo += `<g class="nc-terr"${MT}>` + Object.keys(v.terr).map(t => `<path class="nc-t" data-terr="${t}" style="--cor:var(--nc-${TERR[t][2]})" d="${v.terr[t][0]}"${v.terr[t][1] ? ` clip-path="url(#${cl})"` : ''} tabindex="0" role="button" aria-label="${esc(nomeTerr(t))}"/>`).join('') + '</g>';
         rot = Object.keys(v.rot).map(t => `<text class="nc-t-rot" x="${esp ? 600 - v.rot[t][0] : v.rot[t][0]}" y="${v.rot[t][1]}">${TERR[t][1]}</text>`).join('');
       }
       const nomeV = st.vista === 'profundas' ? 'corte coronal das estruturas profundas' : `face ${st.vista} do hemisfério ${st.hem === 'esq' ? 'esquerdo' : 'direito'}`;
-      caixa.innerHTML = `<svg class="nc-svg${v.coronal ? ' nc-ativo-' + st.hem : ''}" viewBox="0 0 600 ${v.vb}" role="group" aria-label="Cérebro: ${nomeV}"><defs>${defs}</defs><g${esp ? ' transform="matrix(-1 0 0 1 600 0)"' : ''}>${corpo}</g>${rot}</svg>`;
+      caixa.innerHTML = `<svg class="nc-svg${v.coronal ? ' nc-ativo-' + st.hem : ''}" viewBox="0 0 600 ${v.vb}" role="group" aria-label="Cérebro: ${nomeV}"><defs>${defs}</defs>${corpo}${rot}</svg>`;
       svg = caixa.firstChild;
       if (st.terr) raizNc.classList.add('nc--terr'); else raizNc.classList.remove('nc--terr');
       const o = $('.nc-orient');

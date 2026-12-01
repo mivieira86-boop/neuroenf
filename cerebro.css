@@ -38,7 +38,7 @@
   --nc-contorno: rgba(42, 27, 36, .55);
   --nc-sel: #2A1B24;
   --nc-claro: #FFFFFF; --nc-escuro: #2A1B24;
-  --nc-cinzenta: #CDBFC3; --nc-branca-s: #F8F2F2;
+  --nc-cinzenta: #C4B0B6; --nc-branca-s: #F7F0EC;
   color: var(--nc-texto);
   font: inherit;
   position: relative;
@@ -135,7 +135,8 @@
 .nc-fissura { stroke: var(--nc-risco); stroke-width: 1.8; }
 .nc-fibra { stroke: var(--nc-risco); stroke-width: 1; opacity: .7; }
 .nc-calcarina { stroke: var(--nc-risco); stroke-width: 2.2; }
-.nc-arvore { stroke: var(--nc-claro); stroke-width: 3.4; opacity: .55; }
+.nc-arvore { stroke: var(--nc-claro); stroke-width: 3.6; opacity: .7; }
+.nc-arvore-f { stroke-width: 1.8; opacity: .62; }
 .nc-lcr-l { stroke: var(--nc-lcr); stroke-width: 3; }
 .nc-lcr-d { fill: var(--nc-lcr); pointer-events: none; }
 .nc-fornix { stroke: var(--nc-branca); stroke-width: 7; }
@@ -261,3 +262,11 @@
 .nc-realce .nc-copia[data-alvo="fita"] { fill: none !important; pointer-events: none; stroke: color-mix(in srgb, var(--nc-acento) 55%, transparent); stroke-width: 20; filter: none; }
 .nc-realce .nc-foco[data-alvo="fita"] { stroke-width: 20; stroke: color-mix(in srgb, var(--nc-foco) 40%, transparent); stroke-dasharray: none; }
 .nc-ativo-esq .nc-r[data-alvo][data-lado="dir"], .nc-ativo-dir .nc-r[data-alvo][data-lado="esq"] { opacity: 1; }
+
+/* Vista medial: diencéfalo e ventrículos em tons de tecido (menos saturados), como os lobos */
+.nc-r[data-regiao="talamo"], .nc-r[data-regiao="hipotalamo"] { fill: color-mix(in oklab, var(--cor) 52%, var(--nc-claro)) !important; }
+.nc-r[data-regiao="ventriculos"] > path, .nc-r[data-regiao="ventriculos"]:not(g) { fill: color-mix(in oklab, var(--cor) 62%, var(--nc-claro)); }
+.nc--escuro .nc-r[data-regiao="talamo"], .nc--escuro .nc-r[data-regiao="hipotalamo"] { fill: color-mix(in oklab, var(--cor) 80%, var(--nc-claro)) !important; }
+/* Corte coronal: núcleos em tons de tecido */
+.nc-svg[class*="nc-ativo"] .nc-r:not([data-alvo]):not([data-regiao="mesencefalo"]):not([data-regiao="ponte"]):not([data-regiao="bulbo"]) { fill: color-mix(in oklab, var(--cor) 58%, var(--nc-claro)); }
+.nc--escuro .nc-svg[class*="nc-ativo"] .nc-r:not([data-alvo]):not([data-regiao="mesencefalo"]):not([data-regiao="ponte"]):not([data-regiao="bulbo"]) { fill: color-mix(in oklab, var(--cor) 82%, var(--nc-claro)); }

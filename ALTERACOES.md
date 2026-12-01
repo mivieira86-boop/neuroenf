@@ -1,5 +1,14 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 40 — 01/12/2026
+- **Cérebro realista nas três vistas**, como na face lateral:
+  - vista medial: corpo caloso com fibras, tálamo, hipotálamo, ventrículos e tronco com volume; cerebelo cortado com
+    árvore da vida (ramos brancos) e folhas; tons de tecido menos saturados;
+  - corte coronal: superfície de corte com textura, sulcos mais densos, fundos e ramificados, contorno com a forma
+    dos giros, ventrículos mais escuros e núcleos com contorno e tons de tecido.
+- Corrigido: no telemóvel, a face medial do hemisfério esquerdo e a face lateral do direito apareciam escuras e sem
+  relevo (a iluminação era calculada dentro do desenho espelhado).
+
 ## Versão 39 — 01/12/2026
 - **Cérebro igualmente interativo nas três vistas:**
   - vista medial: o espaço por baixo do corpo caloso (ventrículo lateral, septo e 3.º ventrículo) e o 4.º ventrículo
