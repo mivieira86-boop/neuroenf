@@ -98,10 +98,11 @@
     occipital: ['occipital', 0], insula: ['insula', 0], cingulo: ['limbico', 0], hipocampo: ['limbico', 1],
     'ganglios-base': ['nucleos', 0], talamo: ['diencefalo', 0], hipotalamo: ['diencefalo', 1],
     'corpo-caloso': ['branca', 0], 'capsula-interna': ['branca', 2], ventriculos: ['lcr', 0],
-    cerebelo: ['cerebelo', 0], mesencefalo: ['tronco', 1], ponte: ['tronco', 0], bulbo: ['tronco', 2]
+    cerebelo: ['cerebelo', 0], mesencefalo: ['tronco', 1], ponte: ['tronco', 0], bulbo: ['tronco', 2],
+    'cortex-cerebral': ['cortex', 0], 'coroa-radiada': ['branca', 1]
   };
   const GRUPOS = {
-    frontal: ['Lobo frontal', 'Frontal'], parietal: ['Lobo parietal', 'Parietal'], temporal: ['Lobo temporal', 'Temporal'],
+    cortex: ['Córtex cerebral', 'Córtex'], frontal: ['Lobo frontal', 'Frontal'], parietal: ['Lobo parietal', 'Parietal'], temporal: ['Lobo temporal', 'Temporal'],
     occipital: ['Lobo occipital', 'Occipital'], insula: ['Ínsula', 'Ínsula'], limbico: ['Sistema límbico', 'Límbico'],
     nucleos: ['Núcleos da base', 'Núcleos da base'], diencefalo: ['Diencéfalo', 'Tálamo e hipotálamo'],
     branca: ['Substância branca', 'Substância branca'], lcr: ['Ventrículos (LCR)', 'Ventrículos'],
@@ -113,10 +114,11 @@
     auditivo: 'Córtex auditivo primário', wernicke: 'Área de Wernicke', 'temporal-lateral': 'Córtex temporal lateral', occipital: 'Córtex visual (occipital)',
     insula: 'Ínsula', cerebelo: 'Cerebelo', mesencefalo: 'Mesencéfalo', ponte: 'Ponte', bulbo: 'Bulbo raquidiano', 'corpo-caloso': 'Corpo caloso',
     cingulo: 'Giro do cíngulo', paracentral: 'Lóbulo paracentral', talamo: 'Tálamo', hipotalamo: 'Hipotálamo', hipocampo: 'Hipocampo',
-    'ganglios-base': 'Gânglios da base', 'capsula-interna': 'Cápsula interna', ventriculos: 'Ventrículos'
+    'ganglios-base': 'Gânglios da base', 'capsula-interna': 'Cápsula interna', ventriculos: 'Ventrículos',
+    'cortex-cerebral': 'Córtex cerebral', 'coroa-radiada': 'Coroa radiada (substância branca)'
   };
   const TERR = { aca: ['Artéria cerebral anterior', 'ACA', 'aca'], acm: ['Artéria cerebral média', 'ACM', 'acm'], acp: ['Artéria cerebral posterior', 'ACP', 'acp'], vertebrobasilar: ['Sistema vertebrobasilar', 'VB', 'vb'] };
-  const LOBO = { frontal: 'Lobo frontal', parietal: 'Lobo parietal', temporal: 'Lobo temporal', occipital: 'Lobo occipital', insula: 'Ínsula', limbico: 'Sistema límbico',
+  const LOBO = { cortex: 'Córtex cerebral', frontal: 'Lobo frontal', parietal: 'Lobo parietal', temporal: 'Lobo temporal', occipital: 'Lobo occipital', insula: 'Ínsula', limbico: 'Sistema límbico',
     profundas: 'Estruturas profundas', comissural: 'Substância branca comissural', ventriculos: 'Ventrículos (LCR)', cerebelo: 'Cerebelo', tronco: 'Tronco cerebral' };
   const VISTAS = [['lateral', 'Lateral'], ['medial', 'Medial'], ['profundas', 'Profundas']];
 
@@ -229,10 +231,10 @@
             ['hipocampo', R(Sp, Io, Jpc2, [POm, Jpc2, Jcp], [OH, Jcp, OHb], [190, 370], [196, 270], Nm, [HUP, Nm, Sp])]
           ],
           relevo: { area: out, maior: SMA, menor: SME } },
-        { antes: [['nc-lcr-d', F([[360, 292], [396, 296], [420, 340], [398, 372], [354, 352]])], ['nc-medula', 'M321 440L345 440L344 480L322 480Z'], ['nc-fornix', A([[398, 184], [362, 160], [312, 156], [270, 162], [246, 180], [240, 204], [246, 222]])]],
-          reg: [['corpo-caloso', R(Ro, [CCO, Ro, Sp], [CCI, Sp, Ro])], ['talamo', F([[282, 196], [298, 179], [324, 172], [352, 178], [368, 192], [366, 210], [346, 221], [314, 224], [290, 216]])],
+        { antes: [['nc-medula', 'M321 440L345 440L344 480L322 480Z']],
+          reg: [['ventriculos', [R(Sp, [CCI, Sp, Ro], [212, 252], Nm, [HUP, Nm, Sp]), F([[360, 292], [396, 296], [420, 340], [398, 372], [354, 352]])]], ['corpo-caloso', R(Ro, [CCO, Ro, Sp], [CCI, Sp, Ro])], ['talamo', F([[282, 196], [298, 179], [324, 172], [352, 178], [368, 192], [366, 210], [346, 221], [314, 224], [290, 216]])],
             ['hipotalamo', F([[250, 226], [274, 222], [288, 230], [293, 250], [286, 266], [268, 270], [250, 266], [240, 250]])], ['mesencefalo', mes], ['ponte', pon], ['bulbo', bul], ['cerebelo', cer]],
-          decor: [['nc-arvore', A([[414, 344], [446, 358], [484, 366], [518, 362]])], ['nc-arvore', A([[446, 358], [470, 336], [504, 330]])], ['nc-arvore', A([[484, 366], [512, 384], [526, 392]])],
+          decor: [['nc-fornix', A([[398, 184], [362, 160], [312, 156], [270, 162], [246, 180], [240, 204], [246, 222]])], ['nc-arvore', A([[414, 344], [446, 358], [484, 366], [518, 362]])], ['nc-arvore', A([[446, 358], [470, 336], [504, 330]])], ['nc-arvore', A([[484, 366], [512, 384], [526, 392]])],
             ['nc-arvore', A([[446, 358], [462, 392], [488, 410]])], ['nc-arvore', A([[430, 352], [424, 390], [432, 412]])], ['nc-lcr-l', A([[322, 236], [338, 252], [352, 268], [362, 288]])],
             ['nc-branca-d', ov(246, 226, 4.5, 4.5)], ['nc-branca-d', ov(232, 273, 11, 5)], ['nc-hipofise', 'M262 272L258 290' + ov(256, 298, 13, 8)], ['nc-pineal', ov(390, 213, 6, 4)], ['nc-aderencia', ov(322, 198, 10, 7)]],
           relevo: { area: cer + mes + pon + bul, fino: true } }
@@ -265,7 +267,19 @@
       hipocampo: [[[206, 332], [220, 324], [234, 328], [240, 340], [234, 352], [220, 356], [208, 348]]],
       insula: [[[146, 204], [154, 200], [160, 228], [160, 262], [154, 284], [144, 280], [146, 262], [148, 232]]]
     };
+    // Zonas tocáveis (transparentes) por cima do desenho do corte: substância branca, lobo temporal e córtex
     const reg = [];
+    const metade = A(SL) + 'Z', TEMP = 'M40 281L86 279L112 279L134 274L146 262L168 288L206 300L244 306L264 330L264 440L40 440Z';
+    const FITA = A(SL.slice(0, 11)) + 'M296 56L296 140';
+    const sulcosCima = l => SW.filter((w, i) => (i % 2 === (l === 'dir' ? 0 : 1)) && Math.floor(i / 2) < 8).map(PL).join('');
+    const espelho = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => f(600 - x) + ' ' + y);
+    for (const lado of ['dir', 'esq']) {
+      const e = lado === 'dir' ? (d => d) : espelho;
+      reg.push(['coroa-radiada', e(metade), lado, { alvo: 'area' }]);
+      reg.push(['temporal-lateral', e(TEMP), lado, { alvo: 'area', clip: 1 }]);
+      reg.push(['cortex-cerebral', e(FITA) + sulcosCima(lado), lado, { alvo: 'fita', clip: 1 }]);
+    }
+    reg.push(['mesencefalo', 'M264 296L300 292L336 296L340 330L338 350L262 350L260 330Z'], ['ponte', 'M262 350L338 350L334 380L330 410L270 410L266 380Z'], ['bulbo', 'M270 410L330 410L326 430L322 478L278 478L274 430Z']);
     for (const lado of ['dir', 'esq']) {
       for (const id of ['insula', 'ganglios-base', 'capsula-interna', 'talamo', 'ventriculos', 'hipocampo']) {
         reg.push([id, pares[id].map(p => F(lado === 'dir' ? p : p.map(E))), lado]);
@@ -278,7 +292,7 @@
     return {
       vb: 480, coronal: true,
       camadas: [
-        { antes: [['nc-tronco-d', F([[264, 296], [300, 292], [336, 296], [340, 330], [334, 380], [326, 430], [322, 478], [278, 478], [274, 430], [266, 380], [260, 330]])], ['nc-branca-s', sec], ['nc-cinzenta', sec, 'clip'], ['nc-cinzenta-s', sd, 'clip'], ['nc-cinzenta-s nc-fis', fd, 'clip'], ['nc-sulco', sd, 'clip'], ['nc-fissura', fd, 'clip'],
+        { antes: [['nc-branca-s', sec], ['nc-cinzenta', sec, 'clip'], ['nc-cinzenta-s', sd, 'clip'], ['nc-cinzenta-s nc-fis', fd, 'clip'], ['nc-sulco', sd, 'clip'], ['nc-fissura', fd, 'clip'],
             ['nc-claustro', sim([[166, 206], [168, 240], [164, 276]], A).join('')], ['nc-lcr-d', 'M297 204h6v64h-6Z'], ['nc-branca-d', ov(300, 197, 9, 4)]],
           clipTexto: sec, contorno: sec, luz: sec, reg,
           decor: [['nc-sulco', sim([[214, 342], [222, 334], [232, 340], [224, 348]], A).join('')]] }
@@ -364,9 +378,9 @@ ${['', 'f'].map(k => `<filter id="${px}-rel${k}" filterUnits="userSpaceOnUse" x=
         if (clip) defs += `<clipPath id="${px}-c${i}"><path d="${clip}"/></clipPath>`;
         let h = c.base ? `<path class="nc-base" d="${c.base}"/>` : '';
         (c.antes || []).forEach(([cl, d, k]) => { h += `<path class="${cl}" d="${d}"${k ? ` clip-path="url(#${px}-c${i})"` : ''}/>`; });
-        c.reg.forEach(([id, d, lado]) => {
+        c.reg.forEach(([id, d, lado, op]) => {
           const g = GRUPO[id], nm = nomeReg(id) + (lado ? (lado === 'esq' ? ', hemisfério esquerdo' : ', hemisfério direito') : '');
-          const at = `class="nc-r" data-regiao="${id}"${lado ? ` data-lado="${lado}"` : ''} data-tom="${g[1]}" style="--cor:var(--nc-${g[0]})" tabindex="0" role="button" aria-label="${esc(nm)}"`;
+          const at = `class="nc-r" data-regiao="${id}"${lado ? ` data-lado="${lado}"` : ''}${op && op.alvo ? ` data-alvo="${op.alvo}"` : ''}${op && op.clip && clip ? ` clip-path="url(#${px}-c${i})"` : ''} data-tom="${g[1]}" style="--cor:var(--nc-${g[0]})" tabindex="0" role="button" aria-label="${esc(nm)}"`;
           h += Array.isArray(d) ? `<g ${at}>${d.map((x, k) => `<path d="${x}"${id === 'ganglios-base' && k === 2 ? ' class="nc-sub"' : ''}/>`).join('')}</g>` : `<path ${at} d="${d}"/>`;
         });
         h += '<g class="nc-realce"></g>' + (c.decor || []).map(([cl, d]) => `<path class="${cl}" d="${d}"/>`).join('');

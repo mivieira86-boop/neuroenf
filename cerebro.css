@@ -18,6 +18,7 @@
   --nc-raio-p: var(--raio-pequeno, 12px);
   --nc-foco: #5A5B9E;
   /* Desenho — harmonia: Burnished Lilac, Lotus, Muted Clay, Dried Moss, Very Peri, Granite Green, Hawthorn Rose, Elderberry */
+  --nc-cortex: #A8949B;      /* córtex (corte) */
   --nc-frontal: #C6ABB0;     /* Burnished Lilac */
   --nc-parietal: #D5C28A;    /* Dried Moss (claro) */
   --nc-temporal: #8FAA9E;    /* Granite Green */
@@ -57,7 +58,7 @@
   --nc-atencao-suave: var(--atencao-suave, #3A3119);
   --nc-sombra: var(--sombra, 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .3));
   --nc-foco: #B4B5EC;
-  --nc-frontal: #A68B91; --nc-parietal: #B09D62; --nc-temporal: #6F8A7E; --nc-occipital: #846874; --nc-insula: #B67561;
+  --nc-cortex: #8F7B83; --nc-frontal: #A68B91; --nc-parietal: #B09D62; --nc-temporal: #6F8A7E; --nc-occipital: #846874; --nc-insula: #B67561;
   --nc-limbico: #9A586C; --nc-nucleos: #7778BA; --nc-diencefalo: #5C5DA3; --nc-branca: #8E7B7F; --nc-lcr: #4C4E86;
   --nc-cerebelo: #B98C89; --nc-tronco: #8C7C47;
   --nc-aca: #9C9DE6; --nc-acm: #8CC4AF; --nc-acp: #E29AB0; --nc-vb: #E8A684;
@@ -250,3 +251,13 @@
 }
 .nc--capa .nc-dica { display: none; } /* na capa o nome já aparece na linha de texto */
 .nc-dica-pag { margin: 4px 0 2px; font-size: 14px; color: var(--nc-sec); }
+
+/* Zonas tocáveis transparentes (corte coronal): não mudam o desenho, só respondem ao toque e mostram a seleção */
+.nc-r[data-alvo]:not(.nc-copia):not(.nc-foco) { fill: transparent !important; stroke: none; }
+.nc-r[data-alvo="fita"]:not(.nc-copia):not(.nc-foco) { fill: none !important; stroke: transparent; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; pointer-events: stroke; }
+.nc-r[data-alvo="area"]:not(.nc-copia):hover { fill: rgba(255, 255, 255, .14) !important; filter: none; }
+.nc-r[data-alvo="fita"]:hover { stroke: rgba(255, 255, 255, .22); filter: none; }
+.nc-realce .nc-copia[data-alvo="area"] { fill: color-mix(in srgb, var(--nc-acento) 22%, transparent) !important; stroke: var(--nc-sel); stroke-width: 2.5; }
+.nc-realce .nc-copia[data-alvo="fita"] { fill: none !important; pointer-events: none; stroke: color-mix(in srgb, var(--nc-acento) 55%, transparent); stroke-width: 20; filter: none; }
+.nc-realce .nc-foco[data-alvo="fita"] { stroke-width: 20; stroke: color-mix(in srgb, var(--nc-foco) 40%, transparent); stroke-dasharray: none; }
+.nc-ativo-esq .nc-r[data-alvo][data-lado="dir"], .nc-ativo-dir .nc-r[data-alvo][data-lado="esq"] { opacity: 1; }

@@ -193,6 +193,22 @@ const CEREBRO_DADOS = {
       vigiar: "O putâmen é o local mais frequente da hemorragia hipertensiva: controlar a TA e vigiar a consciência. Na doença de Parkinson: cumprir rigorosamente o horário da levodopa e vigiar disfagia, quedas e hipotensão ortostática.",
       temas: ["movimento", "parkinson", "parkinsonismos-atipicos", "huntington", "avc-hemorragico", "avc-isquemico", "disfagia", "seguranca", "dcj"]
     },
+    "cortex-cerebral": {
+      nome: "Córtex cerebral", lobo: "cortex",
+      funcao: "Camada de substância cinzenta que reveste os giros e o fundo dos sulcos. Neste corte, ao nível do tálamo, a convexidade superior corresponde às áreas motora e sensitiva primárias, e a face medial alta (lóbulo paracentral) à área da perna. Abaixo da fissura de Sylvius fica o córtex temporal.",
+      lesao: "Os sinais dependem da zona atingida: défice motor ou sensitivo contralateral, de predomínio facio-braquial na convexidade e crural na face medial. Sinais corticais (afasia no hemisfério dominante, negligência no não dominante) e crises focais, porque é no córtex que as crises epiléticas costumam ter origem.",
+      territorio: "ACM (convexidade); ACA (face medial e bordo superior); ACP (face inferior do lobo temporal); zonas de fronteira entre territórios na hipoperfusão.",
+      vigiar: "Força e sensibilidade por segmentos, linguagem e atenção ao hemicorpo, e crises focais (registar a hora, a descrição e a duração). Comunicar qualquer défice novo ou agravamento.",
+      temas: ["avc", "avc-isquemico", "territorios-arteriais", "epilepsia", "linguagem", "topografia", "semiologia"]
+    },
+    "coroa-radiada": {
+      nome: "Coroa radiada e centro semioval (substância branca)", lobo: "profundas",
+      funcao: "Substância branca dos hemisférios: fibras de projeção que ligam o córtex à cápsula interna, ao tronco e à medula, fibras de associação dentro do mesmo hemisfério e fibras comissurais entre os dois.",
+      lesao: "Enfarte lacunar ou subcortical: hemiparesia contralateral, motora pura ou atáxica, muitas vezes não proporcionada (fibras mais dispersas do que na cápsula), em geral sem afasia nem negligência. Lesões difusas (doença de pequenos vasos) causam lentificação, alteração da marcha, incontinência e declínio cognitivo. É também local frequente de lesões desmielinizantes e de edema à volta de tumores ou hemorragias.",
+      territorio: "Ramos perfurantes medulares da ACM e da ACA; zona de fronteira interna entre os territórios profundo e superficial.",
+      vigiar: "Agravamento ou flutuação do défice nas primeiras horas ou dias: reavaliar o NIHSS e comunicar de imediato. Marcha e risco de quedas, deglutição, continência e cognição. Manter a TA e a glicemia nos alvos prescritos e evitar a hipotensão.",
+      temas: ["avc", "avc-isquemico", "territorios-arteriais", "demencia-vascular", "desmielinizantes", "esclerose-multipla", "seguranca", "topografia", "imagem"]
+    },
     "capsula-interna": {
       nome: "Cápsula interna", lobo: "profundas",
       funcao: "Feixe compacto de substância branca por onde passam as vias motoras (corticoespinhal, corticobulbar), as vias sensitivas talamocorticais e, na parte posterior, as radiações óticas.",

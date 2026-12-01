@@ -1,5 +1,16 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 39 — 01/12/2026
+- **Cérebro igualmente interativo nas três vistas:**
+  - vista medial: o espaço por baixo do corpo caloso (ventrículo lateral, septo e 3.º ventrículo) e o 4.º ventrículo
+    passam a abrir «Sistema ventricular»;
+  - corte coronal: o córtex (faixa cinzenta e sulcos), a substância branca (nova região «Coroa radiada e centro
+    semioval»), o lobo temporal e o tronco (mesencéfalo, ponte e bulbo) passam a responder ao toque. Nova região
+    «Córtex cerebral». Antes só respondiam as estruturas profundas.
+- Corrigido: no modo escuro, a substância branca do corte coronal tapava os sulcos.
+- **Ícones da app com nomes novos** (`icons/neuroenf-*.png`), para o telemóvel deixar de usar o logótipo antigo
+  guardado.
+
 ## Versão 38 — 01/12/2026
 - **Novo aspeto: caderno com separadores.** As 13 áreas clínicas, o Cérebro e os índices aparecem como separadores
   à direita, por ordem, a começar no AVC; cada área tem a sua cor (paleta Pantone: Hawthorn Rose, Very Peri,

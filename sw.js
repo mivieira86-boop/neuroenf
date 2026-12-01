@@ -1,10 +1,10 @@
 // NeuroEnf — service worker: funciona sem rede e atualiza-se em segundo plano.
 // Aumentar VERSAO a cada publicação para os telemóveis receberem a nova versão.
-const VERSAO = "neuroenf-v54";
+const VERSAO = "neuroenf-v55";
 const FICHEIROS = [
   "./", "index.html", "estilos.css", "caderno.css", "instalar.css", "conteudo.js", "farmacos.js", "marchas.js", "esquemas.js", "guidelines.js", "glossario.js", "listas.js", "cipe.js", "estrutura.js", "separadores.js", "cerebro-dados.js", "cerebro.js", "cerebro.css", "ui-pantone.css", "app.js", "instalar.js",
   "manifest.webmanifest", "fonts/InterVariable.woff2", "imagens/iddsi-diagrama.webp",
-  "icons/icone-192.png", "icons/icone-512.png", "icons/icone-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"
+  "icons/neuroenf-192.png", "icons/neuroenf-512.png", "icons/neuroenf-maskable-512.png", "icons/neuroenf-apple-180.png", "icons/neuroenf-32.png"
 ];
 
 self.addEventListener("install", ev => {
