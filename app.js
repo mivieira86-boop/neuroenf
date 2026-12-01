@@ -684,7 +684,7 @@
     document.querySelectorAll(".cerebro-alvo").forEach(el => {
       if (el.dataset.montado) return;
       el.dataset.montado = "1";
-      try { NeuroCerebro.montar(el, { dados: typeof CEREBRO_DADOS !== "undefined" ? CEREBRO_DADOS : undefined, modo: el.id === "cerebroCapa" ? "capa" : "pagina", regiaoInicial: el.id === "cerebroCapa" ? "pre-frontal" : undefined, sobreEscuro: el.id === "cerebroCapa" ? true : undefined, aoAbrirTema: id => irPara("#tema-" + id), nomeTema: id => (temaPorId(id) || {}).titulo || id }); }
+      try { NeuroCerebro.montar(el, { dados: typeof CEREBRO_DADOS !== "undefined" ? CEREBRO_DADOS : undefined, modo: el.id === "cerebroCapa" ? "capa" : "pagina", regiaoInicial: el.id === "cerebroCapa" ? "pre-frontal" : undefined, sobreEscuro: el.id === "cerebroCapa" ? false : undefined, aoAbrirTema: id => irPara("#tema-" + id), nomeTema: id => (temaPorId(id) || {}).titulo || id }); }
       catch (e) { delete el.dataset.montado; console.warn("Cérebro interativo:", e); }
     });
   }

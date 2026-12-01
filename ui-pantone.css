@@ -649,3 +649,112 @@ button.det-lista .ic { width: 16px; height: 16px; padding: 0; background: none; 
 .topo-titulo { display: flex; align-items: center; }
 @media (max-width: 760px) { .ini-emblema { width: 52px; height: 52px; border-radius: 14px; } .ini-emblema img { width: 44px; height: 44px; } }
 @media (prefers-color-scheme: dark) { .ini-emblema { box-shadow: none; } }
+
+/* ════════ Início no tom do logótipo: fundo branco, vinho #661842 e verde-menta #2AB48E ════════
+   (texto verde em #127A5E/#178A6B para contraste AA; o #2AB48E fica para traços e pontos) */
+:root { --logo-vinho: #661842; --logo-menta: #2AB48E; --logo-menta-txt: #127A5E; --logo-borda: #EBDDE4; }
+@media (prefers-color-scheme: dark) { :root { --logo-vinho: #F2C4DA; --logo-menta: #5FD9B6; --logo-menta-txt: #6FDCB8; --logo-borda: #3A2F3D; } }
+
+/* Barra de topo da página inicial (telemóvel/tablet): branca, como o fundo do logótipo */
+@media (max-width: 960px) {
+  body.no-inicio .topo { background: #FFFFFF; color: var(--logo-vinho); box-shadow: 0 1px 0 var(--logo-borda); }
+  body.no-inicio .topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #661842 0%, #661842 45%, #2AB48E 55%, #2AB48E 100%); opacity: .85; }
+  body.no-inicio .topo-titulo { color: var(--logo-vinho); }
+  body.no-inicio .topo-titulo .marca-enf { color: #178A6B; }
+  body.no-inicio .topo .botao-lupa { background: #F6EEF2 !important; color: var(--logo-vinho) !important; }
+  body.no-inicio .topo .botao-lupa .ic { color: var(--logo-vinho) !important; }
+  body.no-inicio .topo .topo-neuro { background: #661842; color: #FFFFFF; }
+  body.no-inicio .topo .topo-emblema { box-shadow: 0 0 0 1px var(--logo-borda); }
+  body.no-inicio .topo :focus-visible { outline-color: #2AB48E; }
+  @media (prefers-color-scheme: dark) {
+    body.no-inicio .topo { background: #1E171F; }
+    body.no-inicio .topo-titulo .marca-enf { color: #6FDCB8; }
+    body.no-inicio .topo .botao-lupa { background: #2B2230 !important; }
+    body.no-inicio .topo .topo-neuro { background: #F2C4DA; color: #4A1030; }
+  }
+}
+
+/* Cabeçalho da página inicial: branco com um véu menta/vinho muito suave e o traçado do logótipo */
+.cab-inicio, .folha.capa .cab-inicio {
+  position: relative; isolation: isolate;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60'%3E%3Cpath d='M0 34H118L126 34L134 14L144 52L152 26L158 34H300' fill='none' stroke='%232AB48E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' opacity='.35'/%3E%3C/svg%3E") right 8px top 10px / 300px 60px no-repeat,
+    radial-gradient(120% 90% at 100% 0%, rgba(42, 180, 142, .10) 0%, rgba(42, 180, 142, 0) 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(102, 24, 66, .06) 0%, rgba(102, 24, 66, 0) 60%),
+    #FFFFFF !important;
+  border: 1px solid var(--logo-borda) !important; border-radius: 24px !important;
+  padding: 16px 16px 16px !important; margin: 14px var(--folha-pad-d) 0 var(--folha-pad-e);
+  box-shadow: 0 6px 18px -12px rgba(102, 24, 66, .35) !important;
+}
+@media (min-width: 961px) { .cab-inicio, .folha.capa .cab-inicio { margin: 10px 0 0; padding: 20px 22px !important; } }
+.cab-inicio .ini-olho { color: var(--logo-menta-txt); }
+.cab-inicio .ini-ponto { background: var(--logo-menta); }
+.cab-inicio .ini-pilula { background: #F6EEF2; color: var(--logo-vinho); }
+.cab-inicio h1.capa-titulo { color: var(--logo-vinho); }
+.cab-inicio .capa-titulo .marca-enf { color: #178A6B; }
+.cab-inicio .sub { color: #6E5F68; }
+.cab-inicio .ini-emblema { box-shadow: 0 0 0 1px var(--logo-borda), 0 4px 10px -4px rgba(102, 24, 66, .25); }
+.cab-inicio .pesquisa input { border-color: var(--logo-borda); }
+.cab-inicio .pesquisa input:focus { box-shadow: 0 0 0 2px var(--logo-menta); }
+@media (prefers-color-scheme: dark) {
+  .cab-inicio, .folha.capa .cab-inicio {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60'%3E%3Cpath d='M0 34H118L126 34L134 14L144 52L152 26L158 34H300' fill='none' stroke='%235FD9B6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' opacity='.3'/%3E%3C/svg%3E") right 8px top 10px / 300px 60px no-repeat,
+      radial-gradient(120% 90% at 100% 0%, rgba(95, 217, 182, .10) 0%, rgba(95, 217, 182, 0) 60%),
+      #1E171F !important;
+    box-shadow: none !important;
+  }
+  .cab-inicio .ini-pilula { background: #2B2230; }
+  .cab-inicio .capa-titulo .marca-enf { color: #6FDCB8; }
+  .cab-inicio .sub { color: #CBBCC5; }
+}
+
+/* Cartão do cérebro: fundo claro (como o logótipo) em vez do bloco beringela escuro */
+.ini-cerebro {
+  color: var(--texto);
+  background:
+    radial-gradient(80% 70% at 100% 100%, rgba(42, 180, 142, .09) 0%, rgba(42, 180, 142, 0) 65%),
+    radial-gradient(70% 60% at 0% 0%, rgba(102, 24, 66, .05) 0%, rgba(102, 24, 66, 0) 60%),
+    #FFFFFF;
+  border: 1px solid var(--logo-borda); box-shadow: 0 6px 18px -12px rgba(102, 24, 66, .35);
+}
+.ini-cerebro .nc-palco { background: transparent; box-shadow: none; }
+.ini-cerebro .nc-orient { color: #6E5F68; }
+.ini-cerebro .nc-capa-hem { background: #FFFFFF; color: var(--logo-vinho); border: 1px solid var(--logo-borda); }
+.ini-cerebro .nc-capa-hem:hover { background: #F6EEF2; }
+.ini-cerebro .nc-capa-lobos button { background: #FFFFFF; color: var(--logo-vinho); border: 1px solid var(--logo-borda); }
+.ini-cerebro .nc-capa-lobos button:hover { border-color: rgba(102, 24, 66, .4); }
+.ini-cerebro .nc-capa-lobos button[aria-pressed="true"] { background: #661842; color: #FFFFFF; border-color: #661842; }
+.ini-cerebro .nc-capa-hem:focus-visible, .ini-cerebro .nc-capa-lobos button:focus-visible, .ini-cerebro .nc-capa-mais > summary:focus-visible { outline-color: #2AB48E; }
+.ini-cerebro .nc-capa-info { background: #FBF6F8; border: 1px solid var(--logo-borda); color: #3B2E36; }
+.ini-cerebro .nc-capa-info .nc-capa-txt { color: #6E5F68; }
+.ini-cerebro .nc-capa-nome { background: #EAF7F2; border-color: rgba(42, 180, 142, .45); color: var(--logo-menta-txt); }
+.ini-cerebro .nc-capa-fun { color: #2A1F27; }
+.ini-cerebro .nc-capa-et { color: var(--logo-vinho); }
+.ini-cerebro .nc-capa-info li::before { background: var(--logo-menta); }
+.ini-cerebro .nc-capa-vig b { color: var(--logo-vinho); }
+.ini-cerebro .nc-capa-ter { color: #6E5F68; }
+.ini-cerebro .nc-capa-mais > summary { color: var(--logo-menta-txt); }
+.ini-cerebro .nc-btn--prim.nc-capa-explorar { background: #661842; color: #FFFFFF; }
+.ini-cerebro .nc-btn--prim.nc-capa-explorar:hover { background: #4F1233; }
+.ini-cerebro .nc-btn--prim.nc-capa-explorar .ic, .ini-cerebro .nc-btn--prim.nc-capa-explorar svg { color: #7FE3C4; }
+@media (prefers-color-scheme: dark) {
+  .ini-cerebro { background: radial-gradient(80% 70% at 100% 100%, rgba(95, 217, 182, .08) 0%, rgba(95, 217, 182, 0) 65%), #1E171F; box-shadow: none; }
+  .ini-cerebro .nc-orient, .ini-cerebro .nc-capa-ter, .ini-cerebro .nc-capa-info .nc-capa-txt { color: #CBBCC5; }
+  .ini-cerebro .nc-capa-hem, .ini-cerebro .nc-capa-lobos button { background: #211A23; }
+  .ini-cerebro .nc-capa-lobos button[aria-pressed="true"] { background: #F2C4DA; color: #4A1030; border-color: #F2C4DA; }
+  .ini-cerebro .nc-capa-info { background: #261D28; color: #EADDE4; }
+  .ini-cerebro .nc-capa-nome { background: #12352D; border-color: #1F5A4B; }
+  .ini-cerebro .nc-capa-fun { color: #F4EAF0; }
+  .ini-cerebro .nc-btn--prim.nc-capa-explorar { background: #F2C4DA; color: #4A1030; }
+  .ini-cerebro .nc-btn--prim.nc-capa-explorar .ic, .ini-cerebro .nc-btn--prim.nc-capa-explorar svg { color: #127A5E; }
+}
+/* Telemóvel: o cabeçalho e o cérebro formam um só cartão (sem cartão dentro de cartão) */
+@media (max-width: 760px) {
+  .cab-inicio, .folha.capa .cab-inicio { background-size: 0 0, auto, auto, auto !important; padding: 14px 14px 12px !important; }
+  .ini-cerebro, .cab-inicio .ini-cerebro { background: transparent; border: 0; border-top: 1px solid var(--logo-borda); border-radius: 0; box-shadow: none; padding: 12px 0 0; margin-top: 14px; }
+  .nc-capa-lobos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nc-capa-lobos button { font-size: 13px; }
+}
+.nc-capa-explorar { white-space: normal; text-align: center; line-height: 1.25; padding-left: 14px; padding-right: 14px; }
+@media (prefers-color-scheme: dark) and (max-width: 760px) { .ini-cerebro { background: transparent; } }

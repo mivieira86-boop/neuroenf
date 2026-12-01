@@ -1,5 +1,13 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 45 — 01/12/2026
+- **Cabeçalho da página inicial e cartão do cérebro no tom do logótipo:** fundo branco com um véu suave de
+  verde-menta e vinho, título «Neuro» em vinho (#661842) e «Enf» em verde, traçado de ECG em verde-menta (#2AB48E)
+  no computador. O cérebro deixou o bloco beringela escuro e fica sobre fundo claro, com botões em vinho.
+- No telemóvel, a barra de topo da página inicial passou a branca com uma linha vinho/verde; nas outras páginas
+  mantém a cor da área. O cabeçalho e o cérebro formam um só cartão e os atalhos dos lobos ficam em 2 × 2.
+- As cores dos separadores mantêm-se.
+
 ## Versão 44 — 01/12/2026
 - **Logótipo à vista:** o símbolo do logótipo (meio cérebro, cruz, lâmpada de enfermagem e traçado) aparece agora
   junto ao nome na página inicial e na barra de topo do telemóvel, além dos ícones da app e do menu
