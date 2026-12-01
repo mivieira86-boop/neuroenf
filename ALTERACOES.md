@@ -1,5 +1,21 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 43 — 01/12/2026
+- **Design com as cores do logótipo:** Beringela #4A154B, Verde-Água #00A884 e Emergência #B3261E em toda a app
+  (claro e escuro); cores das 13 áreas harmonizadas com o logótipo.
+- **Separadores de novo como abas de pasta de arquivo**, encostadas à folha (em vez das pílulas).
+- **Página inicial com a estrutura do protótipo React:**
+  - cabeçalho claro com pesquisa;
+  - cartão do cérebro realista com botão de hemisfério, atalhos Frontal, Temporal, Parietal e Occipital e painel
+    da região (função; lesão, o que vigiar e território — recolhidos no telemóvel);
+  - «Protocolos imediatos» com filtros (Via Verde AVC, estado de mal epilético, hipertensão intracraniana, TCE);
+  - Glasgow-Pupilas rápida (total, GCS-P, aviso com Glasgow ≤ 8, componente não testável);
+  - índices recolhidos.
+- **Deterioração aguda num modal:** a barra vermelha «Protocolo crítico · Deterioração aguda · Acionar» abre a lista
+  de 12 passos com hora de início e progresso, sem sair da página.
+- **Barra de navegação de baixo** no telemóvel e no tablet: Início, Rápido, Índice e Escalas. Nova página
+  «Acesso rápido» (#rapido) com urgências, ferramentas e lembretes de turno.
+
 ## Versão 42 — 01/12/2026
 - **Página inicial mais curta** (no telemóvel, de cerca de 2800 para 1900 px de altura): o cérebro da capa é mais
   pequeno e o «Índice» e o «Índice remissivo» aparecem recolhidos; abrem com um toque.

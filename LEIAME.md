@@ -18,7 +18,7 @@ ou duplo clique no `index.html` no Explorador do Windows.
 - `app.js` — navegação, pesquisa, índice dos temas, página de alarmes, escalas e guia farmacológico
 - `separadores.js` — separadores do caderno (áreas, ordem, cores e temas de cada área; Cérebro; índices)
 - `cerebro.js`, `cerebro.css`, `cerebro-dados.js` — cérebro interativo (desenho SVG original e texto clínico de cada região)
-- `caderno.css`, `ui-pantone.css` — aspeto de caderno e paleta Pantone (carregados depois de `estilos.css`)
+- `caderno.css`, `ui-pantone.css` — aspeto de caderno com separadores de pasta e cores do logótipo (beringela, verde-água, vermelho de emergência), carregados depois de `estilos.css`
 - `manifest.webmanifest`, `sw.js`, `instalar.js`, `instalar.css`, `icons/` — app instalável no telemóvel (PWA) e funcionamento sem rede
 - `ALTERACOES.md` — registo do que mudou em cada versão (para revisão clínica)
 - `agentes/` — definições dos agentes de design, usabilidade, médico e enfermagem

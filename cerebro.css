@@ -271,3 +271,43 @@
 /* Corte coronal: núcleos em tons de tecido */
 .nc-svg[class*="nc-ativo"] .nc-r:not([data-alvo]):not([data-regiao="mesencefalo"]):not([data-regiao="ponte"]):not([data-regiao="bulbo"]) { fill: color-mix(in oklab, var(--cor) 58%, var(--nc-claro)); }
 .nc--escuro .nc-svg[class*="nc-ativo"] .nc-r:not([data-alvo]):not([data-regiao="mesencefalo"]):not([data-regiao="ponte"]):not([data-regiao="bulbo"]) { fill: color-mix(in oklab, var(--cor) 82%, var(--nc-claro)); }
+/* Capa: hemisfério, atalhos dos lobos e painel da região (estrutura do protótipo React) */
+.nc-capa-ctl { display: grid; gap: 8px; margin-top: 4px; }
+.nc-capa-hem { justify-self: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .1); color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.nc-capa-hem:hover { background: rgba(255, 255, 255, .18); }
+.nc-capa-lobos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.nc-capa-lobos button { min-height: 40px; padding: 0 4px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: #F7DDEB; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.nc-capa-lobos button i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.nc-capa-lobos button[aria-pressed="true"] { background: #FFFFFF; color: #4A154B; border-color: #FFFFFF; }
+.nc-capa-hem:focus-visible, .nc-capa-lobos button:focus-visible { outline: 2.5px solid #5FD9B6; outline-offset: 2px; }
+.nc-capa-info { margin-top: 10px; padding: 12px 14px; border-radius: 18px; background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .1); color: #FCE7F3; font-size: 14px; line-height: 1.45; }
+.nc-capa-info p { margin: 0; }
+.nc-capa-info .nc-capa-txt { display: block; -webkit-line-clamp: unset; color: #F1E4EA; }
+.nc-capa-nome { display: inline-flex !important; align-items: center; gap: 6px; padding: 3px 10px; margin-bottom: 8px !important; border-radius: 999px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(95, 217, 182, .35); color: #7FE3C4; font-size: 12px; font-weight: 700; }
+.nc-capa-nome i { width: 8px; height: 8px; border-radius: 50%; }
+.nc-capa-fun { color: #FFFFFF; }
+.nc-capa-et { margin-top: 10px !important; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #F5C2DD; }
+.nc-capa-info ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.nc-capa-info li { position: relative; padding-left: 14px; font-size: 13.5px; }
+.nc-capa-info li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: #00A884; }
+.nc-capa-vig { margin-top: 8px !important; font-size: 13.5px; } .nc-capa-vig b { color: #FFFFFF; }
+.nc-capa-ter { margin-top: 4px !important; font-size: 12.5px; color: #F5C2DD; }
+.nc-capa-explorar { width: 100%; justify-content: center; margin-top: 12px; min-height: 44px; }
+.nc--sobre-escuro .nc-btn--prim.nc-capa-explorar { background: #FFFFFF; color: #4A154B; }
+.nc--capa .nc-svg { max-height: 200px; }
+@media (min-width: 961px) {
+  .nc--capa .nc-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto auto 1fr auto; column-gap: 18px; align-items: start; }
+  .nc--capa .nc-palco { grid-column: 1; grid-row: 1 / span 2; }
+  .nc--capa .nc-capa-ctl { grid-column: 1; grid-row: 3; }
+  .nc--capa .nc-capa-info { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .nc--capa .nc-capa-explorar { grid-column: 2; grid-row: 4; }
+  .nc--capa .nc-svg { max-height: 230px; }
+}
+.nc-capa-mais { margin-top: 8px; }
+.nc-capa-mais > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; list-style: none; color: #7FE3C4; font-size: 13.5px; font-weight: 800; }
+.nc-capa-mais > summary::-webkit-details-marker { display: none; }
+.nc-capa-mais > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.nc-capa-mais[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.nc-capa-mais > summary:focus-visible { outline: 2.5px solid #5FD9B6; outline-offset: 2px; border-radius: 6px; }
+@media (min-width: 961px) { .nc-capa-mais > summary { display: none; } }
+.nc-capa-explorar { white-space: nowrap; font-size: 14px; }

@@ -251,17 +251,19 @@
   botaoMenu.innerHTML = ic("menu");
   // Barra de navegação inferior (telemóvel): ícones de linha
   navInf.querySelectorAll("[data-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", ic(el.dataset.ic, el.dataset.ic === "alarme" ? "ic-alerta" : "")));
+  document.querySelectorAll("#navAbas [data-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", ic(el.dataset.ic)));
   // Faixa do início: fora de #vista, para a pesquisa não ser destruída enquanto se escreve
   const heroi = document.createElement("header");
   heroi.className = "cab-pagina cab-inicio";
   // Contentor do cérebro interativo (cerebro.js monta-o com NeuroCerebro.montar; até lá, um marcador)
   const alvoCerebro = id => `<div id="${id}" class="cerebro-alvo"><div class="cerebro-marcador">${ic("clinica")}<span>Cérebro interativo — em preparação</span></div></div>`;
   // Capa do arquivo: etiqueta com o nome, pesquisa e, ao lado, o cérebro
-  heroi.innerHTML = `<div class="capa-grelha"><div class="capa-txt">
-      <div class="capa-etiqueta"><h1 tabindex="-1" class="capa-titulo">Neuro<span class="marca-enf">Enf</span></h1>
-      <p class="sub">Guia de Enfermagem em Neurologia · adulto</p></div>
+  heroi.innerHTML = `<div class="ini-cab">
+      <p class="ini-olho"><span class="ini-ponto" aria-hidden="true"></span>Guia clínico digital<span class="ini-pilula">Adulto</span></p>
+      <h1 tabindex="-1" class="capa-titulo">Neuro<span class="marca-enf">Enf</span></h1>
+      <p class="sub">Guia de Enfermagem em Neurologia e Neurocríticos</p>
       <div class="lugar-pesquisa" id="lugarPesquisaInicio"></div></div>
-      ${alvoCerebro("cerebroCapa")}</div>`;
+      <section class="ini-cerebro" aria-label="Explorador cerebral">${alvoCerebro("cerebroCapa")}</section>`;
 
   // A pesquisa vive na faixa do início (enquanto está à vista), no menu lateral (computador) ou na barra de topo (telemóvel).
   // Ao descer a página fica sempre acessível: na barra de topo reduz-se a uma lupa, que volta a abrir o campo.
@@ -340,6 +342,7 @@
     let h = `<h2 class="sec-menu"><span>Consulta rápida</span></h2>`;
     h += item("#inicio", "inicio", ic("inicio"), "Início");
     h += item("#escalas", "escalas", ic("escalas"), "Escalas e avaliação");
+    if (listaPorId("lv-deterioracao")) h += `<button type="button" data-acao="deterioracao" class="menu-det" aria-haspopup="dialog">${ic("sirene", "ic-alerta")}<span class="rot">Deterioração aguda</span></button>`;
     h += item("#alarmes", "alarmes", ic("alarme", "ic-alerta"), "Sinais de alarme");
     if (FARM.length) h += item("#farmacos", "farmacos", ic("capsula"), "Guia farmacológico");
     h += item("#guidelines", "guidelines", ic("protocolo"), "Guidelines");
@@ -518,7 +521,7 @@
         const avc = s && s.id === "avc" && (!temaAtual || ["avc", "avc-isquemico", "trombectomia", "territorios-arteriais"].includes(temaAtual));
         barra.innerHTML = avc
           ? `<span class="barra-acao-txt"><span class="barra-acao-ponto" aria-hidden="true"></span>Suspeita de AVC? Registar a hora de início</span><a class="barra-acao-btn" href="#lista-lv-pre-trombolise">${ic("relogio")}Via Verde AVC</a>`
-          : `<span class="barra-acao-txt"><span class="barra-acao-ponto" aria-hidden="true"></span>Doente piorou de repente?</span><a class="barra-acao-btn" href="#lista-lv-deterioracao">${ic("alarme")}Deterioração aguda</a>`;
+          : `<button type="button" class="barra-det" data-acao="deterioracao" aria-haspopup="dialog"><span class="det-ponto" aria-hidden="true"></span><span class="det-txt"><span class="det-etq">Protocolo crítico</span><span class="det-tit">Deterioração aguda</span></span><span class="det-acionar">${ic("sirene")}Acionar</span></button>`;
       }
     }
     const id = indice ? "indices" : s ? s.id : (rota === "inicio" ? "#capa" : "");
@@ -536,33 +539,87 @@
   const linha =(href, titulo, sub, { icone = "", extra = "", cls = "", attrs = "" } = {}) =>
     `<a class="linha${cls ? " " + cls : ""}" href="${href}"${attrs}>${icone}<span class="linha-txt"><span class="linha-tit">${titulo}</span>${sub ? `<span class="linha-sub">${sub}</span>` : ""}</span>${extra}${ic("seta", "ic-seta")}</a>`;
 
+  // ── Início (estrutura do protótipo React): cérebro na faixa, protocolos imediatos, Glasgow rápida, índices ──
+  const PROTOCOLOS = [
+    { cat: "AVC agudo", etiqueta: "Hora de início", ic: "relogio", tom: "beringela", titulo: "Via Verde AVC", sub: "Trombólise EV e trombectomia", rodape: "Lista de verificação", href: "#lista-lv-pre-trombolise" },
+    { cat: "Epilepsia", etiqueta: "Crise ≥ 5 min", ic: "onda", tom: "verde", titulo: "Estado de mal epilético", sub: "Segurança, via aérea, glicemia, tempo", rodape: "Ver passos", href: "#lista-lv-crise-estado-mal" },
+    { cat: "TCE e HIC", etiqueta: "Neurocrítico", ic: "precaucao", tom: "vermelho", titulo: "Hipertensão intracraniana", sub: "Alarmes, cabeceira a 30°, PIC", rodape: "Abrir tema", href: "#tema-hic" },
+    { cat: "TCE e HIC", etiqueta: "Avaliação", ic: "cerebro", tom: "beringela", titulo: "Traumatismo cranioencefálico", sub: "Glasgow, pupilas, vigilância", rodape: "Abrir tema", href: "#tema-tce" },
+  ].filter(p => !p.href.startsWith("#lista-") || listaPorId(p.href.slice(7)));
+  const CHIPS = ["Todos", "AVC agudo", "Epilepsia", "TCE e HIC"];
+  let chipAtual = "Todos";
+  const cartaoProtocolo = p => `<a class="prot" href="${p.href}" data-cat="${esc(p.cat)}"${chipAtual !== "Todos" && p.cat !== chipAtual ? " hidden" : ""}>
+      <span class="prot-etq prot-${p.tom}">${ic(p.ic)}${esc(p.etiqueta)}</span>
+      <span class="prot-tit">${esc(p.titulo)}</span><span class="prot-sub">${esc(p.sub)}</span>
+      <span class="prot-rod"><span>${esc(p.rodape)}</span>${ic("seta", "ic-seta")}</span></a>`;
+  // Glasgow-Pupilas rápida (estado da sessão)
+  const GCS_OP = [
+    { k: "o", nome: "Abertura ocular", op: [[4, "Espontânea"], [3, "Ao som"], [2, "À pressão"], [1, "Nenhuma"], ["NT", "Não testável"]] },
+    { k: "v", nome: "Resposta verbal", op: [[5, "Orientada"], [4, "Confusa"], [3, "Palavras"], [2, "Sons"], [1, "Nenhuma"], ["NT", "Não testável"]] },
+    { k: "m", nome: "Resposta motora", op: [[6, "Obedece"], [5, "Localiza"], [4, "Flexão normal"], [3, "Flexão anormal"], [2, "Extensão"], [1, "Nenhuma"]] },
+  ];
+  const GCS_PUP = [[0, "Ambas reagem"], [1, "Uma não reage"], [2, "Nenhuma reage"]];
+  const gcs = { aberto: false, o: null, v: null, m: null, p: 0 };
+  function gcsHTML() {
+    const nt = [gcs.o, gcs.v, gcs.m].includes("NT"), falta = [gcs.o, gcs.v, gcs.m].includes(null);
+    const total = nt || falta ? null : gcs.o + gcs.v + gcs.m, baixo = total !== null && total <= 8;
+    const mostra = nt ? "NT" : falta ? "—" : total;
+    let h = `<div class="gcs-cab"><span class="gcs-num${baixo ? " gcs-baixo" : ""}${falta && !nt ? " gcs-vazio" : ""}" aria-label="${nt ? "Glasgow com componente não testável" : falta ? "Glasgow por avaliar" : "Glasgow " + total}">${mostra}</span>
+      <span class="gcs-txt"><span class="gcs-tit">Glasgow-Pupilas</span><span class="gcs-sub">Ocular, verbal, motora e pupilas</span></span>
+      <button type="button" class="btn-sec gcs-abrir" data-gcs="abrir" aria-expanded="${gcs.aberto}" aria-controls="gcsCorpo">${gcs.aberto ? "Fechar" : "Avaliar"}</button></div>`;
+    if (!gcs.aberto) return h;
+    const grupo = (nome, k, op) => `<fieldset class="gcs-grupo"><legend>${nome}</legend><div class="gcs-ops">${op.map(([n, t]) =>
+      `<button type="button" data-gcs="${k}" data-v="${n}" aria-pressed="${gcs[k] === n}">${typeof n === "number" && k !== "p" ? `<b>${n}</b> ` : ""}${t}</button>`).join("")}</div></fieldset>`;
+    h += `<div class="gcs-corpo" id="gcsCorpo">${GCS_OP.map(g => grupo(g.nome, g.k, g.op)).join("")}${grupo("Pupilas (reação à luz)", "p", GCS_PUP)}
+      <p class="gcs-res" aria-live="polite"><span>Glasgow <b>${total === null ? "—" : total}</b> <span class="gcs-comp">(O${gcs.o ?? "?"} V${gcs.v ?? "?"} M${gcs.m ?? "?"})</span></span><span>GCS-P <b class="gcs-p">${total === null ? "—" : total - gcs.p}</b></span></p>
+      ${falta && !nt ? `<p class="gcs-nota">Escolha os três componentes para obter o total.</p>` : ""}
+      ${baixo ? `<p class="gcs-alerta">${ic("alarme")}Glasgow ≤ 8: via aérea em risco. Chamar a EEMI e o médico de imediato.</p>` : ""}
+      <p class="gcs-nota">Comparar com o registo de base. Comunicar de imediato qualquer descida, sobretudo na motora, pupilas desiguais ou novo défice.</p>
+      <p class="gcs-nota">Componente não testável (intubação, edema palpebral): registar NT e não somar.</p>
+      <a class="gcs-ver" href="#escalas-glasgow">Escala completa com registo${ic("seta", "ic-ref")}</a></div>`;
+    return h;
+  }
   function vistaInicio() {
     document.title = "NeuroEnf — Guia de Enfermagem em Neurologia";
-    const temasAlarme = TEMAS.filter(t => t.parte !== "p4" && temAlarme(t)).length;
-    // Acesso rápido: os dois alarmes primeiro (a toda a largura no telemóvel), depois quatro mosaicos
-    let h = `<section class="bloco bloco-rapido" aria-labelledby="t-rapido">
-        <h2 class="etiqueta" id="t-rapido">Acesso rápido</h2>
-        <div class="lista lista-rapida">`;
-    if (listaPorId("lv-deterioracao")) h += linha("#lista-lv-deterioracao", "Deterioração neurológica aguda", "O que fazer já, passo a passo", { icone: ic("alarme", "ic-linha ic-alerta"), cls: "linha-alarme linha-deterioracao" });
-    h += linha("#alarmes", "Sinais de alarme", `${temasAlarme} temas`, { icone: ic("alarme", "ic-linha ic-alerta"), cls: "linha-alarme" });
-    const rapidos = [];
-    if (ESCALAS.length) rapidos.push(linha("#escalas", "Escalas", `${ESCALAS.length} ${ESCALAS.length === 1 ? "escala" : "escalas"}`, { icone: ic("escalas", "ic-linha"), cls: "linha-escalas" }));
-    if (FARM.length) rapidos.push(linha("#farmacos", "Fármacos", `${FARM.length} ${FARM.length === 1 ? "fármaco" : "fármacos"}`, { icone: ic("capsula", "ic-linha"), cls: "linha-farmacos" }));
-    rapidos.push(linha("#guidelines", "Guidelines", "Nacionais e internacionais", { icone: ic("protocolo", "ic-linha"), cls: "linha-protocolos" }));
-    if (LV.length) rapidos.push(linha("#listas", "Listas", "Listas de verificação", { icone: ic("verificar", "ic-linha"), cls: "linha-listas" }));
-    h += `<div class="lista-grelha">${rapidos.join("")}</div></div>
-      <p class="nota-aviso">${ic("info")}<span>Apoio à prática: não substitui os protocolos do serviço nem a prescrição médica.</span></p></section>`;
-    // Índice do caderno: um separador por linha, com pontos até ao número de temas
+    let h = `<section class="bloco bloco-prot" aria-labelledby="t-prot">
+      <div class="prot-topo"><h2 class="etiqueta" id="t-prot">Protocolos imediatos</h2><a class="prot-todos" href="#listas">Ver todos${ic("seta", "ic-ref")}</a></div>
+      <div class="chips prot-chips" role="group" aria-label="Filtrar protocolos">${CHIPS.map(c => `<button type="button" class="chip" data-chip="${esc(c)}" aria-pressed="${c === chipAtual}">${esc(c)}</button>`).join("")}</div>
+      <div class="prot-grelha">${PROTOCOLOS.map(cartaoProtocolo).join("")}</div></section>`;
+    if (listaPorId("lv-deterioracao")) h += `<button type="button" class="det-cartao" data-acao="deterioracao" aria-haspopup="dialog">
+      <span class="det-ponto" aria-hidden="true"></span><span class="det-txt"><span class="det-etq">Protocolo crítico</span><span class="det-tit">Deterioração aguda</span></span>
+      <span class="det-acionar">${ic("sirene")}Acionar</span></button>`;
+    h += `<section class="cartao gcs" id="gcsRapida" aria-label="Glasgow-Pupilas rápida">${gcsHTML()}</section>`;
     if (SEPS.length) {
-      // Recolhidos por omissão, para a capa não obrigar a tanto deslizar
       h += `<section class="bloco bloco-indices-capa" aria-label="Índices"><details class="cartao cartao-recolhido indice-capa"><summary>${ic("livro", "ic-tipo")}<span class="rec-tit">Índice</span><span class="rec-cont">${AREAS.length}<span class="so-leitor"> separadores</span></span>${ic("seta", "ic-seta")}</summary><div class="rec-corpo"><ol class="sumario sumario-capa">`;
-      h += AREAS.map(s => `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${s.temas.length ? `${s.temas.length}<span class="so-leitor"> ${s.temas.length === 1 ? "tema" : "temas"}</span>` : `<span class="so-leitor">abrir</span>`}</span>${ic("seta", "ic-seta")}</a></li>`).join("");
+      h += AREAS.map(s => { const [n, un] = contaSep(s); return `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span>${n ? `<span class="sumario-num">${n}<span class="so-leitor"> ${un}</span></span>` : ""}${ic("seta", "ic-seta")}</a></li>`; }).join("");
       h += `</ol></div></details>`;
       if (INDICES.length) h += `<details class="cartao cartao-recolhido indice-capa"><summary>${ic("patologias", "ic-tipo")}<span class="rec-tit">Índice remissivo</span><span class="rec-cont">${INDICES.length}<span class="so-leitor"> índices</span></span>${ic("seta", "ic-seta")}</summary><div class="rec-corpo"><ol class="sumario sumario-capa sumario-indices">${INDICES.map(s => { const [n, un] = contaSep(s);
         return `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${n}<span class="so-leitor"> ${un}</span></span>${ic("seta", "ic-seta")}</a></li>`; }).join("")}</ol></div></details>`;
       h += `</section>`;
     }
+    h += `<p class="nota-aviso">${ic("info")}<span>Apoio à prática: não substitui os protocolos do serviço nem a prescrição médica.</span></p>`;
     h += `<p class="rodape">Conteúdo original escrito para a equipa de enfermagem, com base em ${LIVRO}. Inclui ainda cuidados de enfermagem transversais e patologias específicas.</p>`;
+    return h;
+  }
+  // ── Acesso rápido (separador «Rápido» da barra de baixo) ──
+  function vistaRapido() {
+    document.title = "Acesso rápido — NeuroEnf";
+    const temasAlarme = TEMAS.filter(t => t.parte !== "p4" && temAlarme(t)).length;
+    let h = `<header class="cab-pagina"><h1 tabindex="-1">Acesso rápido</h1><p class="sub">Urgências e ferramentas de cabeceira</p></header>
+      <section class="bloco bloco-rapido" aria-label="Urgências"><div class="lista lista-rapida">`;
+    if (listaPorId("lv-deterioracao")) h += `<button type="button" class="linha linha-alarme linha-deterioracao" data-acao="deterioracao" aria-haspopup="dialog">${ic("alarme", "ic-linha ic-alerta")}<span class="linha-txt"><span class="linha-tit">Deterioração neurológica aguda</span><span class="linha-sub">O que fazer já, passo a passo</span></span>${ic("seta", "ic-seta")}</button>`;
+    h += linha("#alarmes", "Sinais de alarme", `${temasAlarme} temas`, { icone: ic("alarme", "ic-linha ic-alerta"), cls: "linha-alarme" });
+    const r = [];
+    if (ESCALAS.length) r.push(linha("#escalas", "Escalas", `${ESCALAS.length} ${ESCALAS.length === 1 ? "escala" : "escalas"}`, { icone: ic("escalas", "ic-linha"), cls: "linha-escalas" }));
+    if (FARM.length) r.push(linha("#farmacos", "Fármacos", `${FARM.length} ${FARM.length === 1 ? "fármaco" : "fármacos"}`, { icone: ic("capsula", "ic-linha"), cls: "linha-farmacos" }));
+    r.push(linha("#guidelines", "Guidelines", "Nacionais e internacionais", { icone: ic("protocolo", "ic-linha"), cls: "linha-protocolos" }));
+    if (LV.length) r.push(linha("#listas", "Listas", "Listas de verificação", { icone: ic("verificar", "ic-linha"), cls: "linha-listas" }));
+    h += `<div class="lista-grelha">${r.join("")}</div></div></section>
+      <section class="cartao lembretes" aria-labelledby="t-lemb"><h2 class="etiqueta" id="t-lemb">Lembretes de turno</h2><ul>
+        <li>Anisocoria nova ou pupila que deixa de reagir: comunicar de imediato.</li>
+        <li>Glasgow por componentes (O-V-M), sempre comparado com o registo de base.</li>
+        <li>Défice súbito: registar a hora de início ou a última vez que foi visto bem.</li></ul></section>
+      <p class="nota-aviso">${ic("info")}<span>Apoio à prática: não substitui os protocolos do serviço nem a prescrição médica.</span></p>`;
     return h;
   }
 
@@ -627,7 +684,7 @@
     document.querySelectorAll(".cerebro-alvo").forEach(el => {
       if (el.dataset.montado) return;
       el.dataset.montado = "1";
-      try { NeuroCerebro.montar(el, { dados: typeof CEREBRO_DADOS !== "undefined" ? CEREBRO_DADOS : undefined, modo: el.id === "cerebroCapa" ? "capa" : "pagina", sobreEscuro: el.id === "cerebroCapa" ? true : undefined, aoAbrirTema: id => irPara("#tema-" + id), nomeTema: id => (temaPorId(id) || {}).titulo || id }); }
+      try { NeuroCerebro.montar(el, { dados: typeof CEREBRO_DADOS !== "undefined" ? CEREBRO_DADOS : undefined, modo: el.id === "cerebroCapa" ? "capa" : "pagina", regiaoInicial: el.id === "cerebroCapa" ? "pre-frontal" : undefined, sobreEscuro: el.id === "cerebroCapa" ? true : undefined, aoAbrirTema: id => irPara("#tema-" + id), nomeTema: id => (temaPorId(id) || {}).titulo || id }); }
       catch (e) { delete el.dataset.montado; console.warn("Cérebro interativo:", e); }
     });
   }
@@ -844,7 +901,106 @@
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-gl-filtro]");
     if (b) { glFiltro = b.dataset.glFiltro; glAplicar(); }
+    // Deterioração aguda: abre o modal com a lista de verificação
+    const det = ev.target.closest('[data-acao="deterioracao"]');
+    if (det) { ev.preventDefault(); abrirDeterioracao(det); return; }
+    // Início: filtros dos protocolos imediatos
+    const chip = ev.target.closest("[data-chip]");
+    if (chip) {
+      chipAtual = chip.dataset.chip;
+      document.querySelectorAll("[data-chip]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.chip === chipAtual)));
+      document.querySelectorAll(".prot[data-cat]").forEach(c => { c.hidden = chipAtual !== "Todos" && c.dataset.cat !== chipAtual; });
+      return;
+    }
+    // Início: Glasgow-Pupilas rápida
+    const g = ev.target.closest("[data-gcs]");
+    if (g) {
+      const k = g.dataset.gcs;
+      if (k === "abrir") gcs.aberto = !gcs.aberto; else gcs[k] = g.dataset.v === "NT" ? "NT" : Number(g.dataset.v);
+      const caixa = $("#gcsRapida"); if (!caixa) return;
+      caixa.innerHTML = gcsHTML();
+      const f = k === "abrir" ? caixa.querySelector(".gcs-abrir") : caixa.querySelector(`[data-gcs="${k}"][data-v="${g.dataset.v}"]`);
+      if (f) f.focus({ preventScroll: true });
+    }
   });
+
+  // ── Modal «Deterioração aguda»: lista de verificação com hora de início e progresso (só nesta sessão) ──
+  // Partilha as marcas e as horas com a lista «Deterioração neurológica aguda» (estadoLV), só nesta sessão
+  const detEstado = { inicio: null, confirmar: false };
+  const detSt = () => estadoLV["lv-deterioracao"] || (estadoLV["lv-deterioracao"] = {});
+  let detUltimo = null;
+  const detModal = document.createElement("div");
+  detModal.className = "det-modal"; detModal.hidden = true;
+  document.body.appendChild(detModal);
+  const horaPT = d => d.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+  function detDesenhar() {
+    const lv = listaPorId("lv-deterioracao"); if (!lv) return;
+    const st = detSt(), n = lv.itens.filter((_, i) => st[i]).length, total = lv.itens.length;
+    detModal.innerHTML = `<div class="det-caixa" role="dialog" aria-modal="true" aria-labelledby="detTit" aria-describedby="detResumo">
+      <header class="det-cab"><div class="det-cab-l"><span class="det-ic">${ic("sirene")}</span><div><p class="det-etq">Protocolo crítico</p><h2 id="detTit">${esc(lv.titulo)}</h2></div></div>
+        <button type="button" class="det-fechar" data-det="fechar" aria-label="Fechar">${ic("fechar")}</button>
+        <div class="det-meta"><span class="det-hora">${ic("relogio")}Início: ${detEstado.inicio ? horaPT(detEstado.inicio) : "--:--"}</span><span aria-live="polite">${n} de ${total} feitos</span></div>
+        <div class="det-prog" aria-hidden="true"><span style="width:${(n / total) * 100}%"></span></div></header>
+      <div class="det-corpo"><p id="detResumo" class="det-resumo">${esc(lv.resumo || "")}</p><ol class="det-passos">${lv.itens.map((x, i) => `<li><label class="det-passo${st[i] ? " feito" : ""}"><input type="checkbox" data-det-passo="${i}"${st[i] ? " checked" : ""}><span class="det-num" aria-hidden="true">${st[i] ? ic("visto") : i + 1}</span><span class="det-p-txt">${esc(x)}${st[i] ? `<time class="det-p-hora">${esc(st[i])}</time>` : ""}</span></label></li>`).join("")}</ol>
+        <p class="det-nota">As marcas e as horas ficam só neste dispositivo enquanto a app está aberta. Registar no processo clínico.</p></div>
+      <footer class="det-rod"><button type="button" class="btn-sec" data-det="recomecar">${detEstado.confirmar ? "Confirmar: limpar tudo" : "Recomeçar"}</button><a class="btn-sec det-lista-sec" href="#lista-lv-deterioracao" data-det="lista">Lista</a><button type="button" class="det-lista" data-det="copiar">${ic("copiar")}<span>Copiar registo</span></button></footer></div>`;
+  }
+  function detTexto() {
+    const lv = listaPorId("lv-deterioracao"), st = detSt();
+    return [`${lv.titulo}${detEstado.inicio ? " — início " + horaPT(detEstado.inicio) : ""}`, ...lv.itens.map((x, i) => `${st[i] ? "[x] " + st[i] : "[ ]      "} ${i + 1}. ${x}`)].join("\n");
+  }
+  function abrirDeterioracao(origem) {
+    if (!listaPorId("lv-deterioracao")) { location.hash = "#lista-lv-deterioracao"; return; }
+    detUltimo = origem || document.activeElement;
+    if (!detEstado.inicio) detEstado.inicio = new Date();
+    detEstado.confirmar = false;
+    detDesenhar(); detModal.hidden = false; document.body.classList.add("modal-aberto");
+    const f = detModal.querySelector(".det-fechar"); if (f) f.focus();
+  }
+  function fecharDeterioracao() {
+    if (detModal.hidden) return;
+    detModal.hidden = true; document.body.classList.remove("modal-aberto");
+    // Se a lista estiver aberta por trás, mostra as marcas e as horas feitas no modal
+    document.querySelectorAll('.lista-verif[data-lv="lv-deterioracao"]').forEach(caixa => {
+      const st = detSt();
+      caixa.querySelectorAll("input[data-lv-i]").forEach(cb => { const i = Number(cb.dataset.lvI); cb.checked = !!st[i]; const t = cb.closest("li").querySelector(".lv-hora"); if (t) t.textContent = st[i] || ""; });
+      atualizarLV(caixa);
+    });
+    if (detUltimo && detUltimo.isConnected) detUltimo.focus();
+  }
+  detModal.addEventListener("click", ev => {
+    if (ev.target === detModal) { fecharDeterioracao(); return; }
+    const a = ev.target.closest("[data-det]"); if (!a) return;
+    const acao = a.dataset.det;
+    if (acao === "fechar" || acao === "lista") { fecharDeterioracao(); return; }
+    if (acao === "recomecar") {
+      if (!detEstado.confirmar) { detEstado.confirmar = true; detDesenhar(); detModal.querySelector('[data-det="recomecar"]').focus(); return; }
+      estadoLV["lv-deterioracao"] = {}; detEstado.inicio = new Date(); detEstado.confirmar = false;
+      detDesenhar(); detModal.querySelector('[data-det="recomecar"]').focus(); return;
+    }
+    if (acao === "copiar") {
+      const span = a.querySelector("span"), txt = detTexto();
+      const ok = () => { span.textContent = "Copiado"; setTimeout(() => { if (span.isConnected) span.textContent = "Copiar registo"; }, 1800); };
+      try { navigator.clipboard.writeText(txt).then(ok, () => { span.textContent = "Não foi possível copiar"; }); } catch (e) { span.textContent = "Não foi possível copiar"; }
+    }
+  });
+  detModal.addEventListener("change", ev => {
+    const i = ev.target.dataset && ev.target.dataset.detPasso; if (i === undefined) return;
+    const k = Number(i), st = detSt();
+    if (ev.target.checked) st[k] = horaAgora(); else delete st[k];
+    detEstado.confirmar = false;
+    detDesenhar(); const c = detModal.querySelector(`[data-det-passo="${k}"]`); if (c) c.focus();
+  });
+  document.addEventListener("keydown", ev => {
+    if (detModal.hidden) return;
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); fecharDeterioracao(); return; }
+    if (ev.key === "Tab") {
+      const f = [...detModal.querySelectorAll("button, a[href], input")];
+      const a = f[0], z = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
+      else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+    }
+  }, true);
   document.addEventListener("input", ev => {
     if (ev.target.id === "glTexto") { glTexto = ev.target.value; glAplicar(); }
   });
@@ -1754,6 +1910,7 @@
     if (r.startsWith("tema-")) { const t = TEMAS.find(x => x.id === r.slice(5)); return t ? t.titulo : "Início"; }
     if (r.startsWith("area-")) { const s = sepPorId(r.slice(5)); return s ? s.titulo : "Início"; }
     if (r === "indices") return "Índices";
+    if (r === "rapido") return "Acesso rápido";
     if (r === "cerebro") return "Cérebro";
     return "Início";
   };
@@ -1791,11 +1948,14 @@
     else if (r.startsWith("area-")) { html = vistaArea(r.slice(5)); rotaMenu = r; }
     else if (r === "cerebro" && sepPorId("cerebro")) { html = vistaCerebro(); rotaMenu = "cerebro"; }
     else if (r === "indices" && INDICES.length) { html = vistaIndices(); rotaMenu = "indices"; }
+    else if (r === "rapido") { html = vistaRapido(); rotaMenu = "rapido"; }
     if (html === null) { html = vistaInicio(); rotaMenu = "inicio"; }
     // Faixa do início (com a pesquisa) só no início
     if (rotaMenu === "inicio") { if (!heroi.isConnected) { folha.prepend(heroi); heroiVisivel = true; pesquisaAberta = false; } } else heroi.remove();
     document.body.classList.toggle("no-inicio", rotaMenu === "inicio");
     document.body.classList.toggle("rota-escala", /^escalas-/.test(r));
+    { const ativo = rotaMenu === "inicio" ? "inicio" : rotaMenu === "rapido" || rotaMenu === "alarmes" ? "rapido" : rotaMenu === "indices" || ["patologias", "glossario", "farmacos"].includes(rotaMenu) ? "indices" : rotaMenu === "escalas" ? "escalas" : "";
+      document.querySelectorAll("#navAbas a").forEach(a => a.dataset.r === ativo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); }
     colocarPesquisa();
     vista.innerHTML = html + ASSINATURA;
     marcarCaderno(rotaMenu, r);

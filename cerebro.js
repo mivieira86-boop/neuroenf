@@ -376,6 +376,8 @@
   const geometria = () => cache || (cache = { lateral: vistaLateral(), medial: vistaMedial(), profundas: vistaCoronal() });
 
   /* ---------- Montagem ---------- */
+  // Capa: atalhos para os lobos (região que abre em cada um)
+  const LOBOS_CAPA = [['pre-frontal', 'Frontal'], ['temporal-lateral', 'Temporal'], ['parietal-superior', 'Parietal'], ['occipital', 'Occipital']];
   function montar(raiz, op) {
     op = op || {};
     if (typeof raiz === 'string') raiz = document.querySelector(raiz);
@@ -394,7 +396,10 @@ ${capa ? '' : `<div class="nc-barra">${seg('Vista', VISTAS, 'lateral', 'data-vis
 ${capa ? '' : '<p class="nc-dica-pag">Toque numa região para ver a função, os sinais de lesão e o que vigiar.</p>'}
 <div class="nc-corpo"><figure class="nc-palco"><div class="nc-orient" aria-hidden="true"></div><div class="nc-svg-caixa"></div>
 <figcaption class="nc-legenda"></figcaption><p class="nc-vh" aria-live="polite"></p></figure>
-${capa ? `<div class="nc-capa-linha"><p class="nc-capa-txt">Toque numa região para ver o nome e a função.</p><a class="nc-btn nc-btn--prim" href="#cerebro">${ico('cerebro')}Explorar o cérebro</a></div>`
+${capa ? `<div class="nc-capa-ctl"><button type="button" class="nc-capa-hem" aria-label="Hemisfério esquerdo. Trocar de hemisfério">Hemisfério esquerdo</button>
+<div class="nc-capa-lobos" role="group" aria-label="Escolher lobo">${LOBOS_CAPA.map(([id, n]) => `<button type="button" data-lobo="${id}" aria-pressed="false"><i style="background:var(--nc-${GRUPO[id][0]})"></i>${n}</button>`).join('')}</div></div>
+<div class="nc-capa-info" aria-live="polite"><p class="nc-capa-txt">Toque numa região para ver a função, os sinais de lesão e o que vigiar.</p></div>
+<a class="nc-btn nc-btn--prim nc-capa-explorar" href="#cerebro">${ico('cerebro')}Explorar anatomia e correlações</a>`
     : `<aside class="nc-painel" aria-label="Informação da região" tabindex="-1"></aside>`}</div>
 ${capa ? '' : `<button type="button" class="nc-btn nc-btn--sec nc-lista-btn" aria-expanded="false">${ico('lista')}Ver regiões em lista</button><div class="nc-lista" hidden></div>`}
 <div class="nc-dica" role="tooltip" hidden></div></section>`;
@@ -470,7 +475,7 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
       if (st.terr) raizNc.classList.add('nc--terr'); else raizNc.classList.remove('nc--terr');
       const o = $('.nc-orient');
       o.innerHTML = st.vista === 'profundas' ? '<span>Direito</span><span>Corte coronal, visto de frente</span><span>Esquerdo</span>'
-        : `<span>${esp ? 'Posterior' : 'Anterior'}</span><span>${capa ? 'Hemisfério esquerdo' : `Hemisfério ${st.hem === 'esq' ? 'esquerdo' : 'direito'} · ${st.vista === 'lateral' ? 'face lateral' : 'face medial'}`}</span><span>${esp ? 'Anterior' : 'Posterior'}</span>`;
+        : `<span>${esp ? 'Posterior' : 'Anterior'}</span><span>${capa ? 'Face lateral' : `Hemisfério ${st.hem === 'esq' ? 'esquerdo' : 'direito'} · ${st.vista === 'lateral' ? 'face lateral' : 'face medial'}`}</span><span>${esp ? 'Anterior' : 'Posterior'}</span>`;
       legenda(); marcar(); if (!capa) { barra(); lista(); }
     }
 
@@ -561,6 +566,22 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
       }
     }
 
+    // Capa: painel compacto com função, lesão (do hemisfério em vista), o que vigiar e território
+    const pl = v => !v ? '' : Array.isArray(v) ? v.join('; ') : String(v);
+    function marcarLobos() { if (capa) raizNc.querySelectorAll('[data-lobo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lobo === st.sel))); }
+    function infoCapa(id) {
+      const r = reg(id), les = [r.lesao, st.hem === 'esq' ? r.lesaoEsq : r.lesaoDir].filter(Boolean).flat();
+      const ter = Array.isArray(r.territorio) ? r.territorio.join(', ') : r.territorio;
+      // no computador abre logo; no telemóvel fica recolhido (menos deslizar), e mantém-se como o utilizador o deixou
+      const d = $('.nc-capa-mais'), aberto = d ? d.open : !!(window.matchMedia && window.matchMedia('(min-width: 961px)').matches);
+      $('.nc-capa-info').innerHTML = `<p class="nc-capa-nome"><i style="background:var(--nc-${GRUPO[id][0]})"></i>${esc(nomeReg(id))} · hemisfério ${st.hem === 'esq' ? 'esquerdo' : 'direito'}</p>`
+        + (r.funcao ? `<p class="nc-capa-fun">${esc(pl(r.funcao))}</p>` : '')
+        + `<details class="nc-capa-mais"${aberto ? ' open' : ''}><summary>Ver lesão e o que vigiar</summary>`
+        + (les.length ? `<p class="nc-capa-et">Lesão: o que pode aparecer</p><ul>${les.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
+        + (r.vigiar ? `<p class="nc-capa-vig"><b>Vigiar:</b> ${esc(pl(r.vigiar))}</p>` : '')
+        + (ter ? `<p class="nc-capa-ter">Território: ${esc(ter)}</p>` : '') + '</details>';
+      marcarLobos();
+    }
     let ultimo = null;
     function selecionar(id, lado, origem) {
       if (!GRUPO[id]) return;
@@ -568,7 +589,7 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
       st.sel = id; st.selT = null; ultimo = origem || null; marcar();
       const r = reg(id);
       vivo.textContent = nomeReg(id) + ' selecionado.';
-      if (capa) { $('.nc-capa-txt').innerHTML = `<strong>${esc(nomeReg(id))}.</strong>${r.funcao ? ' ' + esc(Array.isArray(r.funcao) ? r.funcao.join('; ') : r.funcao) : ''}`; return; }
+      if (capa) { infoCapa(id); return; }
       abrirPainel(htmlRegiao(id), origem === 'lista');
     }
     function mostrarTerritorio(id, origem) {
@@ -580,7 +601,7 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
     }
     function fechar() {
       st.sel = null; st.selT = null; marcar();
-      if (capa) { $('.nc-capa-txt').textContent = 'Toque numa região para ver o nome e a função.'; return; }
+      if (capa) { $('.nc-capa-info').innerHTML = '<p class="nc-capa-txt">Toque numa região para ver a função, os sinais de lesão e o que vigiar.</p>'; marcarLobos(); return; }
       painel.classList.remove('nc-painel--aberto', 'nc-painel--alto'); painel.innerHTML = vazio(); raizNc.style.paddingBottom = '';
       if (ultimo && ultimo.isConnected) ultimo.focus(); ultimo = null;
     }
@@ -589,6 +610,15 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
     const alvo = e => e.target.closest && e.target.closest('[data-regiao],[data-terr]');
     function ativar(n) { if (n.dataset.terr) mostrarTerritorio(n.dataset.terr, n); else selecionar(n.dataset.regiao, n.dataset.lado, n); }
     caixa.addEventListener('click', e => { const n = alvo(e); if (n) ativar(n); });
+    if (capa) {
+      raizNc.querySelectorAll('[data-lobo]').forEach(b => b.addEventListener('click', () => selecionar(b.dataset.lobo)));
+      const bh = raizNc.querySelector('.nc-capa-hem');
+      bh.addEventListener('click', () => {
+        st.hem = st.hem === 'esq' ? 'dir' : 'esq'; desenhar();
+        const t = `Hemisfério ${st.hem === 'esq' ? 'esquerdo' : 'direito'}`; bh.textContent = t; bh.setAttribute('aria-label', t + '. Trocar de hemisfério');
+        if (st.sel) infoCapa(st.sel);
+      });
+    }
     caixa.addEventListener('keydown', e => { const n = alvo(e); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ativar(n); } });
     caixa.addEventListener('focusin', e => { const n = alvo(e); if (n && n.matches(':focus-visible') && n.dataset.regiao) clonar(n, 'nc-foco'); });
     caixa.addEventListener('focusout', () => svg && svg.querySelectorAll('.nc-foco').forEach(c => c.remove()));
@@ -612,7 +642,7 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
       else if (b.hasAttribute('data-expandir')) { const a = painel.classList.toggle('nc-painel--alto'); b.setAttribute('aria-label', a ? 'Reduzir painel' : 'Expandir painel'); }
       else if (b.dataset.tema) { if (op.aoAbrirTema) op.aoAbrirTema(b.dataset.tema); else location.hash = '#tema-' + b.dataset.tema; }
     });
-    const tecla = e => { if (e.key === 'Escape' && (st.sel || st.selT)) { e.preventDefault(); fechar(); } };
+    const tecla = e => { if (e.key === 'Escape' && (st.sel || st.selT) && !(e.target && e.target.matches && e.target.matches('input, textarea, select')) && !(capa && !raiz.contains(e.target))) { e.preventDefault(); fechar(); } };
     document.addEventListener('keydown', tecla);
 
     if (painel) painel.innerHTML = vazio();
