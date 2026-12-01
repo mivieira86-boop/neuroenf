@@ -287,6 +287,8 @@
   }
   function colocarPesquisa() {
     const destino = (heroi.isConnected && heroiVisivel) ? $("#lugarPesquisaInicio") : telemovel.matches ? $("#lugarPesquisaPagina") : $("#lugarPesquisaLateral");
+    // Com o campo do cabeçalho do início à vista, a lupa da barra de topo é desnecessária (volta ao descer a página)
+    document.body.classList.toggle("pesquisa-no-heroi", heroi.isConnected && heroiVisivel);
     mostrarPesquisaPagina();
     if (formPesquisa.parentNode !== destino) {
       const tinhaFoco = document.activeElement === campoPesquisa;

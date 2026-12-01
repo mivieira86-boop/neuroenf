@@ -769,3 +769,8 @@ button.det-lista .ic { width: 16px; height: 16px; padding: 0; background: none; 
 }
 /* A pesquisar a partir da página inicial: o cérebro sai da frente para os resultados aparecerem logo */
 body.a-pesquisar .ini-cerebro { display: none; }
+/* Página inicial: a lupa só aparece depois de o campo de pesquisa do cabeçalho sair do ecrã */
+@media (max-width: 960px) {
+  .topo .botao-lupa { transition: opacity .18s, transform .18s; }
+  body.pesquisa-no-heroi .topo .botao-lupa { opacity: 0; transform: scale(.85); pointer-events: none; visibility: hidden; transition: opacity .18s, transform .18s, visibility 0s .18s; }
+}

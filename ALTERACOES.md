@@ -1,5 +1,9 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 48 — 01/12/2026
+- Página inicial no telemóvel: a lupa da barra de topo só aparece depois de o campo de pesquisa do cabeçalho sair do
+  ecrã (ao descer a página); nas outras páginas está sempre visível.
+
 ## Versão 47 — 01/12/2026
 - **Corrigida a pesquisa no telemóvel:** ao escrever, a app mostrava os resultados e fechava o menu, onde estava o
   campo, e o teclado fechava-se depois da primeira letra. Agora a lupa abre uma barra de pesquisa no topo da página
