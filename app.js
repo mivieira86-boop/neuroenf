@@ -260,7 +260,7 @@
   // Capa do arquivo: etiqueta com o nome, pesquisa e, ao lado, o cérebro
   heroi.innerHTML = `<div class="ini-cab">
       <p class="ini-olho"><span class="ini-ponto" aria-hidden="true"></span>Guia clínico digital<span class="ini-pilula">Adulto</span></p>
-      <h1 tabindex="-1" class="capa-titulo">Neuro<span class="marca-enf">Enf</span></h1>
+      <div class="ini-marca"><span class="ini-emblema"><img src="icons/neuroenf3-emblema.png" alt="" width="52" height="52"></span><h1 tabindex="-1" class="capa-titulo">Neuro<span class="marca-enf">Enf</span></h1></div>
       <p class="sub">Guia de Enfermagem em Neurologia e Neurocríticos</p>
       <div class="lugar-pesquisa" id="lugarPesquisaInicio"></div></div>
       <section class="ini-cerebro" aria-label="Explorador cerebral">${alvoCerebro("cerebroCapa")}</section>`;
@@ -509,7 +509,7 @@
       const tt = $("#topoTitulo"), tp = $("#topoPag");
       if (tt) {
         const h1 = vista.querySelector("h1");
-        if (!indice && !s && rota === "inicio") tt.innerHTML = 'Neuro<span class="marca-enf">Enf</span>';
+        if (!indice && !s && rota === "inicio") tt.innerHTML = '<span class="topo-emblema"><img src="icons/neuroenf3-emblema.png" alt="" width="26" height="26"></span>Neuro<span class="marca-enf">Enf</span>';
         else tt.textContent = indice ? "Índices" : s ? s.titulo : (h1 ? h1.textContent.trim() : "NeuroEnf");
         const pag = folhaCab.hidden ? "" : (folhaCab.querySelector(".folha-cab-pag") || {}).textContent || "";
         tp.textContent = pag; tp.hidden = !pag;

@@ -1,5 +1,10 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 44 — 01/12/2026
+- **Logótipo à vista:** o símbolo do logótipo (meio cérebro, cruz, lâmpada de enfermagem e traçado) aparece agora
+  junto ao nome na página inicial e na barra de topo do telemóvel, além dos ícones da app e do menu
+  (`icons/neuroenf3-emblema.png`, com fundo transparente).
+
 ## Versão 43 — 01/12/2026
 - **Design com as cores do logótipo:** Beringela #4A154B, Verde-Água #00A884 e Emergência #B3261E em toda a app
   (claro e escuro); cores das 13 áreas harmonizadas com o logótipo.

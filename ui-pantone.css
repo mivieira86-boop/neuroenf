@@ -639,3 +639,13 @@ button.det-lista .ic { width: 16px; height: 16px; padding: 0; background: none; 
 .lateral-nav button.menu-det:hover { background: #FDE8E8; }
 .lateral-nav button.menu-det:focus-visible { outline: 2.5px solid #B3261E; outline-offset: 1px; }
 @media (prefers-color-scheme: dark) { .lateral-nav button.menu-det { color: #FFB4AB; } .lateral-nav button.menu-det > .ic { background: #4A1418; color: #FFB4AB; } .lateral-nav button.menu-det:hover { background: #4A1418; } }
+/* Logótipo (símbolo) num quadrado branco, como o ícone da app: visível sobre qualquer fundo */
+.ini-marca { display: flex; align-items: center; gap: 12px; }
+.ini-emblema, .topo-emblema { display: inline-flex; align-items: center; justify-content: center; flex: none; background: #FFFFFF; border-radius: 16px; box-shadow: 0 0 0 1px #EDE2EA, 0 2px 6px rgba(74, 21, 75, .10); }
+.ini-emblema { width: 60px; height: 60px; }
+.ini-emblema img { width: 52px; height: 52px; }
+.topo-emblema { width: 34px; height: 34px; border-radius: 10px; margin-right: 8px; vertical-align: middle; box-shadow: none; }
+.topo-emblema img { width: 28px; height: 28px; }
+.topo-titulo { display: flex; align-items: center; }
+@media (max-width: 760px) { .ini-emblema { width: 52px; height: 52px; border-radius: 14px; } .ini-emblema img { width: 44px; height: 44px; } }
+@media (prefers-color-scheme: dark) { .ini-emblema { box-shadow: none; } }
