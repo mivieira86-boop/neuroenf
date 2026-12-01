@@ -513,6 +513,7 @@ ${[['', 2.6, 15, '.028 .034', .42, 9], ['f', 1.3, 9, '.05 .07', .1, 4.5], ['c', 
     function marcar() {
       if (!svg) return;
       svg.querySelectorAll('.nc-copia').forEach(n => n.remove());
+      svg.classList.toggle('nc-com-sel', !!st.sel); // as outras regiões esbatem-se para a selecionada sobressair
       svg.querySelectorAll('.nc-t').forEach(t => { t.classList.toggle('nc-t--sel', t.dataset.terr === st.selT); t.classList.toggle('nc-t--apagado', !!st.selT && t.dataset.terr !== st.selT); });
       if (!st.sel) return;
       svg.querySelectorAll(`.nc-r[data-regiao="${st.sel}"]`).forEach(n => { if (!n.dataset.lado || n.dataset.lado === st.hem) clonar(n, 'nc-copia'); });

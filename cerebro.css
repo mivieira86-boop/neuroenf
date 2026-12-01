@@ -311,3 +311,16 @@
 .nc-capa-mais > summary:focus-visible { outline: 2.5px solid #5FD9B6; outline-offset: 2px; border-radius: 6px; }
 @media (min-width: 961px) { .nc-capa-mais > summary { display: none; } }
 .nc-capa-explorar { white-space: nowrap; font-size: 14px; }
+/* Região selecionada bem destacada: as restantes esbatem-se (menos cor e mais claras) e a escolhida fica com cor
+   viva, contorno vinho e um halo verde-menta, como no logótipo */
+.nc-svg .nc-r { transition: opacity .2s, filter .2s; }
+.nc-com-sel .nc-camada .nc-r:not([data-alvo]):not(.nc-copia):not(.nc-foco) { opacity: .6; filter: grayscale(.8) brightness(1.08); }
+.nc--escuro .nc-com-sel .nc-camada .nc-r:not([data-alvo]):not(.nc-copia):not(.nc-foco) { opacity: .5; filter: grayscale(.8) brightness(.9); }
+.nc-com-sel .nc-realce .nc-copia:not([data-alvo]) {
+  opacity: 1; stroke: #661842; stroke-width: 3.2; stroke-opacity: 1;
+  filter: saturate(1.9) brightness(.97) drop-shadow(0 0 2px rgba(255, 255, 255, .9)) drop-shadow(0 0 7px rgba(42, 180, 142, .85));
+  animation: nc-ergue .18s ease-out both, nc-halo 1.6s ease-in-out .2s 2;
+}
+.nc--escuro .nc-com-sel .nc-realce .nc-copia:not([data-alvo]) { stroke: #FFFFFF; filter: saturate(1.7) brightness(1.1) drop-shadow(0 0 8px rgba(95, 217, 182, .9)); }
+@keyframes nc-halo { 50% { stroke-width: 4.2; } }
+@media (prefers-reduced-motion: reduce) { .nc-com-sel .nc-realce .nc-copia { animation: none; } }

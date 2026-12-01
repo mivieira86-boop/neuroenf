@@ -525,15 +525,50 @@
       }
     }
     const id = indice ? "indices" : s ? s.id : (rota === "inicio" ? "#capa" : "");
+    virarDir = "";
     if (sepAnterior !== undefined && id !== sepAnterior) {
       const ordem = x => x === "indices" ? SEPS.length : SEPS.findIndex(y => y.id === x);
       const atras = ordem(id) < ordem(sepAnterior);
-      folha.classList.remove("virar", "virar-tras"); void folha.offsetWidth;
-      folha.classList.add(atras ? "virar-tras" : "virar");
+      virarDir = atras ? "tras" : "frente";
+      // Sem View Transitions (ou movimento reduzido): a folha nova entra a rodar um pouco
+      if (!emTransicao) { folha.classList.remove("virar", "virar-tras"); void folha.offsetWidth; folha.classList.add(atras ? "virar-tras" : "virar"); }
     }
     sepAnterior = id;
   }
   folha.addEventListener("animationend", ev => { if (ev.target === folha) folha.classList.remove("virar", "virar-tras"); });
+  // ── Virar a página do caderno ao mudar de separador (View Transitions: a folha antiga levanta-se e roda pela
+  //    lombada, à esquerda; para trás, a folha anterior pousa por cima). Só a folha anima; separadores e barras mudam já.
+  let virarDir = "", emTransicao = false;
+  const raizHtml = document.documentElement;
+  const semMovimento = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // Separador de destino, previsto a partir do endereço (null = não se sabe; nesse caso não há transição)
+  function sepPrevisto() {
+    if (pesquisaAtual.trim()) return null;
+    const r = decodeURIComponent(location.hash.replace(/^#/, "")) || "inicio";
+    if (r === "inicio") return "#capa";
+    if (r === "indices") return "indices";
+    if (r.startsWith("tema-")) { const s = sepDoTema(r.slice(5)); return s ? s.id : ""; }
+    if (r.startsWith("area-")) return sepPorId(r.slice(5)) ? r.slice(5) : null;
+    const s = sepDaRota(r);
+    return s ? (s.tipo === "indice" ? "indices" : s.id) : null;
+  }
+  function mudarPagina(fn) {
+    const destino = sepPrevisto();
+    if (!document.startViewTransition || semMovimento() || document.hidden || destino === null || sepAnterior === undefined || destino === sepAnterior) { fn(); return; }
+    let vt;
+    try {
+      vt = document.startViewTransition(() => {
+        emTransicao = true;
+        try { fn(); } finally { emTransicao = false; }
+        raizHtml.classList.toggle("vt-frente", virarDir === "frente");
+        raizHtml.classList.toggle("vt-tras", virarDir === "tras");
+        if (!virarDir) raizHtml.classList.add("vt-nada");
+      });
+    } catch (e) { fn(); return; }
+    const limpar = () => raizHtml.classList.remove("vt-frente", "vt-tras", "vt-nada");
+    vt.ready.catch(() => {}); vt.updateCallbackDone.catch(() => {});
+    vt.finished.then(limpar, limpar);
+  }
 
   // ── Vistas ──
   const linha =(href, titulo, sub, { icone = "", extra = "", cls = "", attrs = "" } = {}) =>
@@ -2003,7 +2038,7 @@
   function irPara(h) {
     pesquisaAtual = ""; campoPesquisa.value = "";
     focarTitulo = true;
-    if (location.hash === h) render(); else location.hash = h;
+    if (location.hash === h) mudarPagina(render); else location.hash = h;
   }
 
   // Ligações internas (conteúdo e menu)
@@ -2027,6 +2062,8 @@
     }
     // INFOMED: copiar a DCI e deixar a ligação abrir normalmente (noutro separador)
     if (acao && acao.dataset.acao === "infomed") { copiarDci(acao.dataset.dci); return; }
+    // Os separadores estão dentro de <main>: o mesmo clique chega aqui duas vezes; só a primeira navega
+    if (ev.defaultPrevented) return;
     const a = ev.target.closest("a[href^='#']");
     if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button > 0) return;
     if (a.dataset.voltar !== undefined && podeVoltar()) { ev.preventDefault(); voltar(); return; }
@@ -2122,7 +2159,7 @@
     if (!telemovel.matches) { abrirMenu(false); gruposMenu().forEach(d => { d.open = d.dataset.parte !== "p4"; }); }
   });
 
-  window.addEventListener("hashchange", () => { pesquisaAtual = ""; campoPesquisa.value = ""; render(); });
+  window.addEventListener("hashchange", () => { pesquisaAtual = ""; campoPesquisa.value = ""; mudarPagina(render); });
   atualizarGuidelines();
 
   colocarPesquisa();

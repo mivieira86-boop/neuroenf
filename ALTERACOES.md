@@ -1,5 +1,14 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 46 — 01/12/2026
+- **Virar a página ao mudar de separador:** a folha do caderno levanta-se pela margem e roda sobre a lombada
+  (para a frente quando o separador está mais abaixo; para trás, a folha anterior volta e pousa por cima).
+  Os separadores e as barras mudam de imediato. Usa as View Transitions do browser (Chrome/Android, Safari 18);
+  nos outros, a folha entra a rodar ligeiramente. Desligado com «reduzir movimento».
+- **Cérebro: região selecionada bem destacada** nas três vistas: as outras regiões esbatem-se e a escolhida fica
+  com cor viva, contorno vinho e um halo verde-menta.
+- Corrigido: o toque num separador era tratado duas vezes.
+
 ## Versão 45 — 01/12/2026
 - **Cabeçalho da página inicial e cartão do cérebro no tom do logótipo:** fundo branco com um véu suave de
   verde-menta e vinho, título «Neuro» em vinho (#661842) e «Enf» em verde, traçado de ECG em verde-menta (#2AB48E)

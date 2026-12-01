@@ -137,10 +137,10 @@ a.folha-cab-area:hover { text-decoration: underline; text-underline-offset: 3px;
 .lateral-nav a.area-indice .area-ponto { width: 8px; opacity: .8; }
 
 /* ── Virar a página ao mudar de separador ── */
-.folha.virar { animation: virar-pagina .32s cubic-bezier(.2, .7, .2, 1); transform-origin: left center; }
-.folha.virar-tras { animation: virar-tras .32s cubic-bezier(.2, .7, .2, 1); transform-origin: left center; }
-@keyframes virar-pagina { from { opacity: .3; transform: perspective(1800px) rotateY(-8deg) translateX(14px); } to { opacity: 1; transform: none; } }
-@keyframes virar-tras { from { opacity: .3; transform: perspective(1800px) rotateY(5deg) translateX(-10px); } to { opacity: 1; transform: none; } }
+.folha.virar { animation: virar-pagina .45s cubic-bezier(.2, .7, .2, 1); transform-origin: left center; }
+.folha.virar-tras { animation: virar-tras .45s cubic-bezier(.2, .7, .2, 1); transform-origin: left center; }
+@keyframes virar-pagina { from { opacity: .2; transform: perspective(1800px) rotateY(-20deg) translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes virar-tras { from { opacity: .2; transform: perspective(1800px) rotateY(14deg) translateX(-18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .folha.virar, .folha.virar-tras { animation: none !important; } .aba { transition: none; } }
 
 /* ── Capa do arquivo ── */
@@ -334,3 +334,43 @@ a.folha-cab-area:hover { text-decoration: underline; text-underline-offset: 3px;
   .cab-inicio h1.capa-titulo { color: #000; }
   .sumario .pontos { border-bottom-color: #999; }
 }
+
+/* ── Virar a página (View Transitions) ── */
+.folha { view-transition-name: folha; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(folha) { animation-duration: 0s; }
+::view-transition-image-pair(folha) { isolation: isolate; perspective: 2400px; }
+::view-transition-old(folha), ::view-transition-new(folha) { animation: none; mix-blend-mode: normal; backface-visibility: hidden; }
+/* Para a frente: a folha atual levanta-se pela margem direita e roda sobre a lombada (esquerda) */
+html.vt-frente::view-transition-old(folha) { z-index: 2; transform-origin: left center; animation: vt-levanta .62s cubic-bezier(.45, .05, .3, 1) both; }
+html.vt-frente::view-transition-new(folha) { animation: vt-revela .62s ease-out both; }
+/* Para trás: a folha anterior volta e pousa por cima */
+html.vt-tras::view-transition-new(folha) { z-index: 2; transform-origin: left center; animation: vt-pousa .62s cubic-bezier(.45, .05, .3, 1) both; }
+html.vt-tras::view-transition-old(folha) { animation: vt-cobre .62s ease-in both; }
+@keyframes vt-levanta {
+  0% { transform: rotateY(0deg); filter: brightness(1); }
+  55% { filter: brightness(.93); }
+  88% { opacity: 1; }
+  100% { transform: rotateY(-100deg); filter: brightness(.7); opacity: 0; }
+}
+@keyframes vt-pousa {
+  0% { transform: rotateY(-100deg); filter: brightness(.7); opacity: 0; }
+  12% { opacity: 1; }
+  45% { filter: brightness(.93); }
+  100% { transform: rotateY(0deg); filter: brightness(1); }
+}
+@keyframes vt-revela { from { filter: brightness(.82); } to { filter: brightness(1); } }
+@keyframes vt-cobre { from { filter: brightness(1); } to { filter: brightness(.82); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media print { .folha { view-transition-name: none; } }
+/* Barras e separadores ficam por cima da folha que vira (mudam de imediato, sem animação) */
+.topo { view-transition-name: topo; }
+.abas { view-transition-name: abas; }
+#navInferior { view-transition-name: barra-acao; }
+#navAbas { view-transition-name: nav-abas; }
+::view-transition-group(topo), ::view-transition-group(abas), ::view-transition-group(barra-acao), ::view-transition-group(nav-abas) { animation: none; }
+::view-transition-old(topo), ::view-transition-old(abas), ::view-transition-old(barra-acao), ::view-transition-old(nav-abas) { display: none; }
+::view-transition-new(topo), ::view-transition-new(abas), ::view-transition-new(barra-acao), ::view-transition-new(nav-abas) { animation: none; }
+@media print { .topo, .abas, #navInferior, #navAbas { view-transition-name: none; } }
