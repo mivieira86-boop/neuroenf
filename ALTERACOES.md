@@ -1,5 +1,11 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 41 — 01/12/2026
+- **Logótipo novo NeuroEnf** (meio cérebro, cruz, lâmpada de enfermagem e traçado): ícones da app, separador do
+  browser e menu. Os ícones usam só o símbolo, para serem legíveis em tamanho pequeno; ficheiros
+  `icons/neuroenf3-*.png` (nomes novos para o telemóvel atualizar o ícone).
+- O nome na app segue o logótipo: «Neuro» em ameixa e «Enf» em verde, em caixa normal (já não em maiúsculas).
+
 ## Versão 40 — 01/12/2026
 - **Cérebro realista nas três vistas**, como na face lateral:
   - vista medial: corpo caloso com fibras, tálamo, hipotálamo, ventrículos e tronco com volume; cerebelo cortado com

@@ -17,25 +17,25 @@
   ],
   "icons": [
     {
-      "src": "icons/neuroenf-192.png",
+      "src": "icons/neuroenf3-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/neuroenf-512.png",
+      "src": "icons/neuroenf3-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/neuroenf-maskable-192.png",
+      "src": "icons/neuroenf3-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/neuroenf-maskable-512.png",
+      "src": "icons/neuroenf3-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

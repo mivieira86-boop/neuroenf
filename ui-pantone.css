@@ -390,11 +390,12 @@ details.seccao-rec > summary h2, .cartao > h2 { text-transform: uppercase; font-
 @media (max-width: 960px) { .topo .botao-lupa { order: 1; } .topo-neuro { order: 2; } }
 
 /* Logótipo novo: «NEUROENF» em maiúsculas espaçadas; «NEURO» ameixa, «ENF» Hawthorn Rose */
-.marca-nome, .capa-titulo { text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
-.lateral .marca-nome { color: #2A1F27; }
-.lateral .marca-enf { color: var(--hawthorn); background-image: none !important; -webkit-text-fill-color: currentColor; }
+/* Logótipo NeuroEnf: «Neuro» em ameixa e «Enf» em verde, como no logótipo */
+.marca-nome, .capa-titulo { text-transform: none; letter-spacing: -.01em; font-weight: 800; }
+.lateral .marca-nome { color: #64183F; }
+.lateral .marca-enf { color: #178A6B; background-image: none !important; -webkit-text-fill-color: currentColor; }
 .lateral .marca-sub { text-transform: uppercase; letter-spacing: .14em; font-size: 10px; color: var(--peri); }
-@media (prefers-color-scheme: dark) { .lateral .marca-nome { color: #F2E9EC; } .lateral .marca-enf { color: #FFB1C7; } .lateral .marca-sub { color: #C1C1FF; } }
+@media (prefers-color-scheme: dark) { .lateral .marca-nome { color: #F0C3D8; } .lateral .marca-enf { color: #6FDCB8; } .lateral .marca-sub { color: #C1C1FF; } }
 .marca-sinal { border-radius: 8px; box-shadow: 0 1px 3px rgba(138, 71, 93, .18); }
 /* Telemóvel/tablet: a gaveta do menu (botão NEURO) mostra o logótipo e a pesquisa no topo */
 @media (max-width: 960px) {
