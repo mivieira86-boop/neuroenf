@@ -885,7 +885,7 @@ mark { background: var(--realce); color: inherit; padding: 0 2px; border-radius:
 
 /* ── Telemóvel: barra de navegação inferior fixa ── */
 .nav-inferior { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   :root { --alt-nav: 64px; }
   html { scroll-padding-bottom: calc(var(--alt-nav) + 16px); }
   /* O botão «Menu» passa para a barra inferior */

@@ -20,6 +20,7 @@
 
   // ── Ícones de linha (24×24, traço 1,8, currentColor). O campo «icone» dos temas não é usado. ──
   const ICONES = {
+    cerebro: '<path d="M9.5 4.5a3 3 0 0 0-3 3v.2A3 3 0 0 0 4.5 10.5a3 3 0 0 0 1 2.3 3 3 0 0 0 1.5 4.7A3 3 0 0 0 12 19V5.6a3 3 0 0 0-2.5-1.1Z"/><path d="M14.5 4.5a3 3 0 0 1 3 3v.2a3 3 0 0 1 2 2.8 3 3 0 0 1-1 2.3 3 3 0 0 1-1.5 4.7A3 3 0 0 1 12 19"/><path d="M9 10.5c1 .4 2 .2 3-.6M15 10.5c-1 .4-2 .2-3-.6M8.5 15c1-.6 2.2-.7 3.5 0"/>',
     mais: '<path d="M12 5v14M5 12h14"/>',
     relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     verificar: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="m8 9 1.6 1.6L12.5 7.7"/><path d="M14.5 9.2H16.5"/><path d="m8 15 1.6 1.6 2.9-2.9"/><path d="M14.5 15.2H16.5"/>',
@@ -63,7 +64,7 @@
   const NOME_CURTO_PARTE = { p1: "Avaliação", p2: "Clínica", p3: "Cuidados transversais", p4: "Patologias A–Z" };
   const nomeParte = id => (PARTES.find(p => p.id === id) || {}).nome || "";
   const ASSINATURA = `<footer class="assinatura" role="contentinfo"><button type="button" class="btn-sec btn-topo" data-acao="topo">${ic("subir")}Voltar ao topo</button><p>© 2026 Maria Isabel Pereira</p></footer>`;
-  const marcaSvg = `<img class="marca-sinal" src="data:image/png;base64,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" alt="" width="30" height="30">`;
+  const marcaSvg = `<img class="marca-sinal" src="data:image/png;base64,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" alt="" width="30" height="30">`;
 
   const temAlarme = t => (t.seccoes || []).some(s => s.alarme);
   const ePrecaucao = s => !s.alarme && s.tipo === "precaucao";
@@ -73,6 +74,7 @@
   const nomeCurto = e => e.nome.split(" — ")[0];
   const rotuloEscala = e => nomeCurto(e).replace(/^Escala (de Coma )?de /, "");
   // Rótulo mínimo: sigla entre parênteses quando existe (mRS), senão o rótulo normal
+  const SUB_ESCALA = { glasgow: "Consciência", nihss: "Défice neurológico", rankin: "Incapacidade", braden: "Úlcera por pressão", morse: "Risco de queda", barthel: "Autonomia nas AVD", guss: "Deglutição", painad: "Dor (não comunica)" };
   const rotuloCurto = e => { const m = /\(([^)]+)\)\s*$/.exec(nomeCurto(e)); return m ? m[1] : rotuloEscala(e); };
   const origem = t => ({ p1: "Avaliação", p2: "Clínica neurológica", p3: "Enfermagem" })[t.parte] || "Patologia";
   // Escalas ligadas a cada tema (botões no cabeçalho do tema)
@@ -104,8 +106,6 @@
   const ALERTAS = typeof ALERTAS_FD !== "undefined" && Array.isArray(ALERTAS_FD) ? ALERTAS_FD.filter(a => a && a.texto) : [];
   const REF_T = typeof REFERENCIAS !== "undefined" && REFERENCIAS ? REFERENCIAS : {};
   const DATA_REVISAO = typeof REVISAO_CONTEUDO !== "undefined" ? REVISAO_CONTEUDO : "";
-  // A tabela de vigilância (estrutura.js) entra como 1.ª secção quando o tema não tem a sua: desloca os índices
-  const deslocVig = t => !(t.seccoes || []).some(s => /^Vigilância: o que/.test(s.t)) && VIGIL_T[t.id] && VIGIL_T[t.id].length ? 1 : 0;
   const alertasDoFarmaco = id => ALERTAS.filter(a => (a.farmacos || []).includes(id));
   const alertasDoTema = id => ALERTAS.filter(a => (a.temas || []).includes(id));
   // Data de revisão: «A rever» passados 24 meses
@@ -196,7 +196,22 @@
   // Partes por ordem de apresentação: a secção A–Z primeiro (acesso rápido às patologias)
   const PARTES_ORDEM = PARTES.slice().sort((a, b) => (a.id === "p4" ? -1 : 0) - (b.id === "p4" ? -1 : 0));
   const temasDaParte = id => id === "p4" ? entradasAZ().flatMap(e => e.tipo === "grupo" ? e.temas : [e.t]) : TEMAS.filter(t => t.parte === id);
-  const ORDEM_TEMAS = PARTES_ORDEM.flatMap(p => temasDaParte(p.id));
+  // ── Caderno: separadores das áreas (separadores.js é opcional; sem ele a app usa as partes) ──
+  const SEPS = (typeof SEPARADORES !== "undefined" && Array.isArray(SEPARADORES) ? SEPARADORES : [])
+    .filter(s => s && s.id && s.titulo).map(s => ({ ...s, temas: (s.temas || []).filter(temaPorId) }));
+  const sepPorId = id => SEPS.find(s => s.id === id);
+  const sepDoTema = id => SEPS.find(s => s.temas.includes(id));
+  const rotaSep = s => "#" + (s.rota || "area-" + s.id);
+  // Áreas (com cérebro) e índices remissivos (fim do caderno)
+  const AREAS = SEPS.filter(s => s.tipo !== "indice");
+  const INDICES = SEPS.filter(s => s.tipo === "indice");
+  const sepDaRota = r => SEPS.find(s => s.rota && s.rota === r);
+  const estiloSep = s => s ? ` style="--sep:${s.cor};--sep-e:${s.corEscuro || s.cor}"` : "";
+  // Ordem de leitura («Anterior»/«Seguinte»): a dos separadores, de cima para baixo; temas sem separador no fim
+  const ORDEM_PARTES = PARTES_ORDEM.flatMap(p => temasDaParte(p.id));
+  const ORDEM_TEMAS = SEPS.length
+    ? SEPS.flatMap(s => s.temas.map(temaPorId)).concat(ORDEM_PARTES.filter(t => !sepDoTema(t.id)))
+    : ORDEM_PARTES;
   // Terapêutica por tema: só temas existentes e fármacos existentes (ids desconhecidos são ignorados)
   const TERAP = (typeof TERAPEUTICA !== "undefined" && Array.isArray(TERAPEUTICA) ? TERAPEUTICA : [])
     .filter(x => x && temaPorId(x.tema))
@@ -239,8 +254,14 @@
   // Faixa do início: fora de #vista, para a pesquisa não ser destruída enquanto se escreve
   const heroi = document.createElement("header");
   heroi.className = "cab-pagina cab-inicio";
-  heroi.innerHTML = `<h1 tabindex="-1">Guia de Enfermagem em Neurologia</h1>
-    <p class="sub">Adulto · ${TEMAS.length} temas · ${ESCALAS.length} escalas</p><div class="lugar-pesquisa" id="lugarPesquisaInicio"></div>`;
+  // Contentor do cérebro interativo (cerebro.js monta-o com NeuroCerebro.montar; até lá, um marcador)
+  const alvoCerebro = id => `<div id="${id}" class="cerebro-alvo"><div class="cerebro-marcador">${ic("clinica")}<span>Cérebro interativo — em preparação</span></div></div>`;
+  // Capa do arquivo: etiqueta com o nome, pesquisa e, ao lado, o cérebro
+  heroi.innerHTML = `<div class="capa-grelha"><div class="capa-txt">
+      <div class="capa-etiqueta"><h1 tabindex="-1" class="capa-titulo">Neuro<span class="marca-enf">Enf</span></h1>
+      <p class="sub">Guia de Enfermagem em Neurologia · adulto</p></div>
+      <div class="lugar-pesquisa" id="lugarPesquisaInicio"></div></div>
+      ${alvoCerebro("cerebroCapa")}</div>`;
 
   // A pesquisa vive na faixa do início (enquanto está à vista), no menu lateral (computador) ou na barra de topo (telemóvel).
   // Ao descer a página fica sempre acessível: na barra de topo reduz-se a uma lupa, que volta a abrir o campo.
@@ -257,7 +278,7 @@
   let heroiVisivel = true;   // a pesquisa da faixa do início está à vista?
   let pesquisaAberta = false; // o utilizador abriu a pesquisa a partir da lupa
   function colocarPesquisa() {
-    const destino = (heroi.isConnected && heroiVisivel) ? $("#lugarPesquisaInicio") : telemovel.matches ? $("#lugarPesquisaTopo") : $("#lugarPesquisaLateral");
+    const destino = (heroi.isConnected && heroiVisivel) ? $("#lugarPesquisaInicio") : $("#lugarPesquisaLateral");
     if (formPesquisa.parentNode !== destino) {
       const tinhaFoco = document.activeElement === campoPesquisa;
       destino.appendChild(formPesquisa);
@@ -294,6 +315,8 @@
     pedidoLupa = requestAnimationFrame(() => { pedidoLupa = 0; atualizarLupa(); });
   }, { passive: true });
   botaoLupa.addEventListener("click", () => {
+    // Telemóvel: a pesquisa está na gaveta do menu (aberta pelo botão NEURO)
+    if (telemovel.matches) { abrirMenu(true); setTimeout(() => campoPesquisa.focus({ preventScroll: true }), 60); return; }
     pesquisaAberta = true;
     atualizarLupa();
     campoPesquisa.focus({ preventScroll: true });
@@ -321,6 +344,16 @@
     if (FARM.length) h += item("#farmacos", "farmacos", ic("capsula"), "Guia farmacológico");
     h += item("#guidelines", "guidelines", ic("protocolo"), "Guidelines");
     if (LV.length) h += item("#listas", "listas", ic("verificar"), "Listas de verificação");
+    // Com o caderno, as áreas e os índices navegam-se pelos separadores. Só na gaveta do telemóvel/tablet
+    // aparece a lista dos separadores com o nome completo (no telemóvel os índices estão juntos em «ÍND»).
+    if (SEPS.length) {
+      const ligSep = s => { const [n, un] = contaSep(s);
+        return `<a href="${rotaSep(s)}" data-r="${esc(s.rota || "area-" + s.id)}" data-sep="${esc(s.id)}" class="area${s.tipo === "indice" ? " area-indice" : ""}"${estiloSep(s)}><span class="area-ponto" aria-hidden="true"></span><span class="rot">${esc(s.titulo)}</span>${n ? `<span class="cont">${n}<span class="so-leitor"> ${un}</span></span>` : ""}</a>`; };
+      h += `<div class="menu-areas"><h2 class="sec-menu"><span>Separadores</span></h2>${AREAS.map(ligSep).join("")}`;
+      if (INDICES.length) h += `<h2 class="sec-menu"><span>Índices</span></h2>${INDICES.map(ligSep).join("")}`;
+      nav.innerHTML = h + `</div>`;
+      return;
+    }
     const subMenu = (chave, titulo, n, corpo) =>
       `<details class="sub-menu" ${chave}><summary><span class="rot">${titulo}</span><span class="cont">${n}<span class="so-leitor"> ${n === 1 ? "doença" : "doenças"}</span></span>${ic("seta", "ic-sum")}</summary><div class="sub-itens">${corpo}</div></details>`;
     // Os Cuidados de enfermagem transversais estão no início; no menu não se repetem
@@ -361,6 +394,9 @@
     [...nav.querySelectorAll("a"), ...navInf.querySelectorAll("a")].forEach(a => {
       if (a.dataset.r === rota) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    // Num tema, a área a que pertence fica marcada na lista de separadores do menu
+    const st = rota.startsWith("tema-") ? sepDoTema(rota.slice(5)) : null;
+    if (st) { const a = nav.querySelector(`a.area[data-sep="${st.id}"]`); if (a) a.setAttribute("aria-current", "true"); }
     // No computador, garantir que a parte do tema atual está aberta (as outras ficam como estão)
     const g = grupoAtual();
     if (g && !telemovel.matches && g.dataset.parte !== "p4") g.open = true;
@@ -407,58 +443,192 @@
     alvos[j].focus();
   }
 
+  // ── Caderno: separadores à direita da folha ──
+  const abas = $("#abas"), folha = $("#folha"), folhaCab = $("#folhaCab");
+  // Telemóvel: sombra no fundo do carril quando há separadores escondidos abaixo
+  const verMaisAbas = () => abas.classList.toggle("ha-mais", abas.scrollHeight - abas.clientHeight - abas.scrollTop > 4);
+  abas.addEventListener("scroll", verMaisAbas, { passive: true });
+  window.addEventListener("resize", verMaisAbas);
+  function desenharAbas() {
+    if (!SEPS.length) { abas.hidden = true; return; }
+    const aba = s => {
+      const [n, un] = contaSep(s), nome = `${s.titulo}${n ? `, ${n} ${un}` : ""}`;
+      return `<li class="li-${esc(s.id)}"><a class="aba aba-${esc(s.id)}${s.tipo === "indice" ? " aba-indice" : ""}" href="${rotaSep(s)}" data-sep="${esc(s.id)}"${estiloSep(s)} aria-label="${esc(nome)}" title="${esc(s.titulo)}">`
+        + `<span class="aba-curto" aria-hidden="true">${esc(s.curto || s.titulo.slice(0, 3))}</span><span class="aba-nome" aria-hidden="true">${esc(s.titulo)}</span>`
+        + `${n ? `<span class="aba-cont" aria-hidden="true">${n}</span>` : ""}</a></li>`;
+    };
+    let h = `<ul class="abas-areas">${AREAS.map(aba).join("")}</ul>`;
+    // Índices remissivos: três separadores neutros (tablet e computador) ou um só «ÍND» (telemóvel)
+    if (INDICES.length) h += `<p class="abas-rotulo" id="abasRotulo" aria-hidden="true">Índices</p><ul class="abas-indices" aria-label="Índices remissivos">${INDICES.map(aba).join("")}`
+      + `<li class="li-indices-grupo"><a class="aba aba-indice aba-indices-grupo" href="#indices" data-sep="indices"${estiloSep(INDICES[0])} aria-label="Índices: Patologias A–Z, Glossário e Guia farmacológico" title="Índices">`
+      + `<span class="aba-curto" aria-hidden="true">ÍND</span><span class="aba-nome" aria-hidden="true">Índices</span></a></li></ul>`;
+    abas.innerHTML = h;
+  }
+  // Marca o separador da página atual, pinta a folha com a sua cor e escreve o cabeçalho da folha.
+  // Ao mudar de separador, a folha «vira» (animação curta; desligada com prefers-reduced-motion).
+  let sepAnterior;
+  function marcarCaderno(rota, r = rota) {
+    const tema = rota.startsWith("tema-") ? rota.slice(5) : "";
+    const grupoInd = rota === "indices" && INDICES.length;
+    const s = tema ? sepDoTema(tema) : rota.startsWith("area-") ? sepPorId(rota.slice(5)) : grupoInd ? INDICES[0] : sepDaRota(rota) || null;
+    const indice = !!s && (s.tipo === "indice");
+    // Página própria do separador → "page"; página dentro dele (tema, ficha, termo) → "true"
+    const atual = s && ("#" + r === rotaSep(s) || (grupoInd && r === "indices")) ? "page" : "true";
+    abas.querySelectorAll("a.aba").forEach(a => {
+      const marcar = s && (grupoInd ? a.dataset.sep === "indices" : a.dataset.sep === s.id || (indice && a.dataset.sep === "indices"));
+      if (marcar) a.setAttribute("aria-current", a.dataset.sep === "indices" && !grupoInd ? "true" : atual); else a.removeAttribute("aria-current");
+    });
+    folha.classList.toggle("com-sep", !!s);
+    folha.classList.toggle("indice", indice);
+    folha.classList.toggle("capa", rota === "inicio");
+    if (s) { folha.style.setProperty("--sep", s.cor); folha.style.setProperty("--sep-e", s.corEscuro || s.cor); }
+    else { folha.style.removeProperty("--sep"); folha.style.removeProperty("--sep-e"); }
+    // Cor da área também na barra de topo (estilo «app bar» da área ativa)
+    const raizEst = document.documentElement.style;
+    if (s && !indice) { raizEst.setProperty("--area", s.cor); raizEst.setProperty("--area-e", s.corEscuro || s.cor); }
+    else { raizEst.removeProperty("--area"); raizEst.removeProperty("--area-e"); }
+    // Cabeçalho da folha: área (ligação ao índice do separador) e posição no caderno
+    if (indice) {
+      // Índice remissivo: cabeçalho neutro; numa ficha ou num termo, ligação de volta ao índice
+      const nome = grupoInd ? "Índices" : s.titulo;
+      folhaCab.innerHTML = `<span class="folha-cab-area">Índice remissivo</span>${atual === "page" ? `<span class="folha-cab-pag">${esc(nome)}</span>`
+        : `<a class="folha-cab-pag folha-cab-lig" href="${rotaSep(s)}">${esc(nome)}<span class="so-leitor"> — abrir o índice</span></a>`}`;
+      folhaCab.hidden = false;
+    } else if (s) {
+      const i = AREAS.indexOf(s), p = tema ? s.temas.indexOf(tema) + 1 : 0;
+      folhaCab.innerHTML = tema
+        ? `<a class="folha-cab-area" href="${rotaSep(s)}">${esc(s.titulo)}<span class="so-leitor"> — índice da área</span></a><span class="folha-cab-pag">Tema ${p} de ${s.temas.length}</span>`
+        : `<span class="folha-cab-area">Separador ${i + 1} de ${AREAS.length}</span>${s.temas.length ? `<span class="folha-cab-pag">Índice</span>` : ""}`;
+      folhaCab.hidden = false;
+    } else { folhaCab.hidden = true; folhaCab.innerHTML = ""; }
+    // Telemóvel: o título da área/página e a pílula de posição vão para a barra de topo (como nas maquetas)
+    {
+      const tt = $("#topoTitulo"), tp = $("#topoPag");
+      if (tt) {
+        const h1 = vista.querySelector("h1");
+        if (!indice && !s && rota === "inicio") tt.innerHTML = 'NEURO<span class="marca-enf">ENF</span>';
+        else tt.textContent = indice ? "Índices" : s ? s.titulo : (h1 ? h1.textContent.trim() : "NEUROENF");
+        const pag = folhaCab.hidden ? "" : (folhaCab.querySelector(".folha-cab-pag") || {}).textContent || "";
+        tp.textContent = pag; tp.hidden = !pag;
+      }
+      const barra = $("#barraAcao");
+      if (barra) {
+        // Via Verde só onde faz sentido (AVC agudo isquémico); hemorragia, TVC, PRES, etc. ficam com «Deterioração aguda»
+        const temaAtual = (rota.match(/^tema-(.+)$/) || [])[1];
+        const avc = s && s.id === "avc" && (!temaAtual || ["avc", "avc-isquemico", "trombectomia", "territorios-arteriais"].includes(temaAtual));
+        barra.innerHTML = avc
+          ? `<span class="barra-acao-txt"><span class="barra-acao-ponto" aria-hidden="true"></span>Suspeita de AVC? Registar a hora de início</span><a class="barra-acao-btn" href="#lista-lv-pre-trombolise">${ic("relogio")}Via Verde AVC</a>`
+          : `<span class="barra-acao-txt"><span class="barra-acao-ponto" aria-hidden="true"></span>Doente piorou de repente?</span><a class="barra-acao-btn" href="#lista-lv-deterioracao">${ic("alarme")}Deterioração aguda</a>`;
+      }
+    }
+    const id = indice ? "indices" : s ? s.id : (rota === "inicio" ? "#capa" : "");
+    if (sepAnterior !== undefined && id !== sepAnterior) {
+      const ordem = x => x === "indices" ? SEPS.length : SEPS.findIndex(y => y.id === x);
+      const atras = ordem(id) < ordem(sepAnterior);
+      folha.classList.remove("virar", "virar-tras"); void folha.offsetWidth;
+      folha.classList.add(atras ? "virar-tras" : "virar");
+    }
+    sepAnterior = id;
+  }
+  folha.addEventListener("animationend", ev => { if (ev.target === folha) folha.classList.remove("virar", "virar-tras"); });
+
   // ── Vistas ──
-  const linha = (href, titulo, sub, { icone = "", extra = "", cls = "", attrs = "" } = {}) =>
+  const linha =(href, titulo, sub, { icone = "", extra = "", cls = "", attrs = "" } = {}) =>
     `<a class="linha${cls ? " " + cls : ""}" href="${href}"${attrs}>${icone}<span class="linha-txt"><span class="linha-tit">${titulo}</span>${sub ? `<span class="linha-sub">${sub}</span>` : ""}</span>${extra}${ic("seta", "ic-seta")}</a>`;
 
   function vistaInicio() {
     document.title = "NeuroEnf — Guia de Enfermagem em Neurologia";
-    const existeTema = id => TEMAS.some(t => t.id === id);
     const temasAlarme = TEMAS.filter(t => t.parte !== "p4" && temAlarme(t)).length;
+    // Acesso rápido: os dois alarmes primeiro (a toda a largura no telemóvel), depois quatro mosaicos
     let h = `<section class="bloco bloco-rapido" aria-labelledby="t-rapido">
         <h2 class="etiqueta" id="t-rapido">Acesso rápido</h2>
         <div class="lista lista-rapida">`;
-    // AVC em destaque: uma entrada recolhida que abre a lista dos temas do grupo AVC
-    const AVC_RAPIDO = [["avc", "Via Verde AVC e visão geral", "Reconhecer, fase aguda, complicações, alta"], ["avc-isquemico", "AVC isquémico", "Trombólise, perfusão cerebral, edema"], ["avc-hemorragico", "AVC hemorrágico e HSA", "TA, reversão da anticoagulação, vasospasmo"], ["trombectomia", "Trombectomia", "Punção, penso, perfusão do membro, perdas hemáticas"], ["territorios-arteriais", "Territórios arteriais e síndromes", "Esquemas e localização"]].filter(([id]) => existeTema(id)).sort((a, b) => ordemPT(a[1], b[1]));
-    if (AVC_RAPIDO.length) {
-      h += `<details class="linha-grupo grupo-avc"><summary class="linha">${ic("clinica", "ic-linha")}<span class="linha-txt"><span class="linha-tit">AVC</span><span class="linha-sub">Isquémico · hemorrágico · trombectomia · territórios — toque para ver</span></span>${ic("seta", "ic-seta")}</summary><div class="sub-lista">`
-        + AVC_RAPIDO.map(([id, tit, sub]) => linha(`#tema-${id}`, tit, sub, { cls: "linha-subitem" })).join("")
-        + (ESCALAS.some(e => e.id === "nihss") ? linha("#escalas-nihss", "Escala NIHSS", "Gravidade do AVC", { cls: "linha-subitem" }) : "")
-        + `</div></details>`;
-    }
     if (listaPorId("lv-deterioracao")) h += linha("#lista-lv-deterioracao", "Deterioração neurológica aguda", "O que fazer já, passo a passo", { icone: ic("alarme", "ic-linha ic-alerta"), cls: "linha-alarme linha-deterioracao" });
     h += linha("#alarmes", "Sinais de alarme", `${temasAlarme} temas`, { icone: ic("alarme", "ic-linha ic-alerta"), cls: "linha-alarme" });
     const rapidos = [];
-    // Uma só entrada para as escalas: ao tocar, abre a lista de todas as escalas disponíveis
-    if (ESCALAS.length) {
-      const nomeEsc = e => { const [tit, ...resto] = e.nome.split(" — "); const sub = resto.join(" — "); return [tit, sub ? sub[0].toUpperCase() + sub.slice(1) : ""]; };
-      h += (`<details class="linha-grupo grupo-escalas"><summary class="linha">${ic("escalas", "ic-linha")}<span class="linha-txt"><span class="linha-tit">Escalas e avaliação</span><span class="linha-sub">${ESCALAS.length} ${ESCALAS.length === 1 ? "escala" : "escalas"} · toque para ver</span></span>${ic("seta", "ic-seta")}</summary><div class="sub-lista">`
-        + ESCALAS.map(e => { const [tit, sub] = nomeEsc(e); return linha(`#escalas-${esc(e.id)}`, esc(tit), esc(sub), { cls: "linha-subitem" }); }).join("")
-        + `</div></details>`);
-    }
-    // Mosaicos: fármacos, estado de mal, urgências, guidelines
-    if (FARM.length) rapidos.push(linha("#farmacos", "Guia farmacológico", `${FARM.length} ${FARM.length === 1 ? "fármaco" : "fármacos"}${TERAP.length ? ` · ${TERAP.length} ${TERAP.length === 1 ? "tema" : "temas"}` : ""}`, { icone: ic("capsula", "ic-linha"), cls: "linha-farmacos" }));
-    // «Estado de mal» abre a epilepsia já na secção de alarme
-    const epi = TEMAS.find(t => t.id === "epilepsia");
-    const kMal0 = epi ? (epi.seccoes || []).findIndex(s => s.alarme) : -1, kMal = kMal0 < 0 ? -1 : kMal0 + deslocVig(epi);
-    [["epilepsia", "onda", "Estado de mal", "Epilepsia · sinais de alarme", kMal], ["urgencias", "sirene", "Urgências neurológicas", "", -1]].forEach(([id, i, txt, sub, k]) => {
-      if (existeTema(id)) rapidos.push(linha(`#tema-${id}`, txt, sub, { icone: ic(i, "ic-linha"), attrs: k >= 0 ? ` data-seccao="${k}"` : "" }));
-    });
+    if (ESCALAS.length) rapidos.push(linha("#escalas", "Escalas", `${ESCALAS.length} ${ESCALAS.length === 1 ? "escala" : "escalas"}`, { icone: ic("escalas", "ic-linha"), cls: "linha-escalas" }));
+    if (FARM.length) rapidos.push(linha("#farmacos", "Fármacos", `${FARM.length} ${FARM.length === 1 ? "fármaco" : "fármacos"}`, { icone: ic("capsula", "ic-linha"), cls: "linha-farmacos" }));
     rapidos.push(linha("#guidelines", "Guidelines", "Nacionais e internacionais", { icone: ic("protocolo", "ic-linha"), cls: "linha-protocolos" }));
+    if (LV.length) rapidos.push(linha("#listas", "Listas", "Listas de verificação", { icone: ic("verificar", "ic-linha"), cls: "linha-listas" }));
     h += `<div class="lista-grelha">${rapidos.join("")}</div></div>
       <p class="nota-aviso">${ic("info")}<span>Apoio à prática: não substitui os protocolos do serviço nem a prescrição médica.</span></p></section>`;
-    // As Patologias A–Z e a Clínica neurológica estão só no menu lateral (evita repetir a lista no início)
-    PARTES_ORDEM.forEach(p => {
-      const temas = temasDaParte(p.id);
-      if (!temas.length || p.id === "p4" || p.id === "p2") return;
-      h += `<section class="bloco" aria-labelledby="t-${esc(p.id)}">
-        <h2 class="titulo-parte" id="t-${esc(p.id)}">${esc(p.nome)}<span class="cont">${temas.length}<span class="so-leitor"> temas</span></span></h2>
-        <div class="lista lista-temas">`;
-      temas.forEach(t => { h += linha(`#tema-${esc(t.id)}`, esc(t.titulo), origem(t)); });
-      h += `</div></section>`;
-    });
+    // Índice do caderno: um separador por linha, com pontos até ao número de temas
+    if (SEPS.length) {
+      h += `<section class="bloco" aria-labelledby="t-indice"><h2 class="etiqueta" id="t-indice">Índice</h2><ol class="sumario sumario-capa">`;
+      h += AREAS.map(s => `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${s.temas.length ? `${s.temas.length}<span class="so-leitor"> ${s.temas.length === 1 ? "tema" : "temas"}</span>` : `<span class="so-leitor">abrir</span>`}</span>${ic("seta", "ic-seta")}</a></li>`).join("");
+      h += `</ol>`;
+      if (INDICES.length) h += `<h3 class="etiqueta etiqueta-indices">Índices remissivos</h3><ol class="sumario sumario-capa sumario-indices">${INDICES.map(s => { const [n, un] = contaSep(s);
+        return `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${n}<span class="so-leitor"> ${un}</span></span>${ic("seta", "ic-seta")}</a></li>`; }).join("")}</ol>`;
+      h += `</section>`;
+    }
     h += `<p class="rodape">Conteúdo original escrito para a equipa de enfermagem, com base em ${LIVRO}. Inclui ainda cuidados de enfermagem transversais e patologias específicas.</p>`;
     return h;
+  }
+
+  // Número de entradas de um separador: temas numa área; doenças, termos ou fármacos num índice
+  const contaSep = s => s.rota === "patologias" ? [temasDaParte("p4").length, "temas"] : s.rota === "glossario" ? [GLOSS.length, "termos"]
+    : s.rota === "farmacos" ? [FARM.length, "fármacos"] : [s.temas.length, s.temas.length === 1 ? "tema" : "temas"];
+
+  // Índice (k) da primeira secção de alarme, tal como vistaTema numera as secções
+  // (a tabela de vigilância, quando é acrescentada, entra em primeiro lugar)
+  const deslocVig = t => !(t.seccoes || []).some(s => /^Vigilância: o que/.test(s.t)) && VIGIL_T[t.id] && VIGIL_T[t.id].length ? 1 : 0;
+  const kAlarme = t => { const k = (t.seccoes || []).findIndex(s => s.alarme); return k < 0 ? -1 : k + deslocVig(t); };
+
+  // ── Página de um separador: atalhos da área (alarmes, escalas, guidelines) e índice dos temas ──
+  function vistaArea(id) {
+    const s = sepPorId(id);
+    if (!s || s.rota) return null;
+    document.title = `${s.titulo} — NeuroEnf`;
+    const temas = s.temas.map(temaPorId);
+    const comAl = temas.filter(temAlarme);
+    const escs = [...new Set(temas.flatMap(t => ESCALAS_DO_TEMA[t.id] || []))].map(x => ESCALAS.find(e => e.id === x)).filter(Boolean);
+    const gls = [...new Map(temas.flatMap(t => glDoTema(t.id)).map(x => [x.url, x])).values()].sort((a, b) => (b.ano || 0) - (a.ano || 0));
+    let h = `<header class="cab-pagina cab-area"><h1 tabindex="-1">${esc(s.titulo)}</h1>
+      <p class="sub">${temas.length} ${temas.length === 1 ? "tema" : "temas"}${comAl.length ? ` · ${comAl.length} com sinais de alarme` : ""}</p></header>`;
+    if (comAl.length) {
+      h += `<details class="cartao alarme cartao-recolhido atalho-alarmes"><summary>${ic("alarme", "ic-tipo")}<span class="rec-tit">Sinais de alarme</span><span class="rec-cont">${comAl.length}<span class="so-leitor"> temas</span></span>${ic("seta", "ic-seta")}</summary>
+        <div class="rec-corpo"><ul class="lista-atalhos">${comAl.map(t => { const k = kAlarme(t);
+          return `<li><a href="#tema-${esc(t.id)}"${k >= 0 ? ` data-seccao="${k}"` : ""}><span>${esc(t.titulo)}</span>${ic("seta", "ic-seta")}</a></li>`; }).join("")}</ul></div></details>`;
+    }
+    if (escs.length || gls.length) {
+      h += `<div class="atalhos-area">`;
+      if (escs.length) h += `<div class="escalas-tema" role="group" aria-label="Escalas desta área">${escs.map(e =>
+        `<a class="btn-sec" href="#escalas-${esc(e.id)}">${ic("escalas")}<span><span class="so-leitor">Escala </span>${esc(rotuloCurto(e))}</span></a>`).join("")}</div>`;
+      h += `</div>`;
+      if (gls.length) h += grupoGL("Guidelines desta área", gls.map(x => linhaGL(x, false)).join(""), gls.length);
+    }
+    h += `<section class="bloco bloco-sumario" aria-labelledby="t-sum"><h2 class="etiqueta" id="t-sum">Índice</h2><ol class="sumario">`;
+    h += temas.map((t, i) => { const subs = subtemasDe(t);
+      return `<li><a class="sumario-item" href="#tema-${esc(t.id)}"><span class="sumario-txt"><span class="sumario-tit">${esc(t.titulo)}</span>${subs.length ? `<span class="sumario-sub">${subs.length} ${subs.length === 1 ? "doença incluída" : "doenças incluídas"}</span>` : ""}</span><span class="pontos" aria-hidden="true"></span><span class="sumario-num"><span class="so-leitor">página </span>${i + 1}</span>${ic("seta", "ic-seta")}</a></li>`; }).join("");
+    return h + `</ol></section>`;
+  }
+
+  // ── Índices remissivos (no telemóvel, o separador «ÍND» abre esta página) ──
+  const IC_INDICE = { patologias: "patologias", glossario: "livro", farmacos: "capsula" };
+  const SUB_INDICE = { patologias: "Doenças por ordem alfabética", glossario: "Termos de semiologia e enfermagem", farmacos: "Por doença ou de A a Z" };
+  function vistaIndices() {
+    document.title = "Índices — NeuroEnf";
+    return `<header class="cab-pagina"><h1 tabindex="-1">Índices</h1><p class="sub">Índice remissivo do caderno</p></header>
+      <div class="lista lista-indices">${INDICES.map(s => { const [n, un] = contaSep(s);
+        return linha(rotaSep(s), esc(s.titulo), `${esc(SUB_INDICE[s.rota] || "")}${n ? ` · ${n} ${un}` : ""}`, { icone: ic(IC_INDICE[s.rota] || "livro", "ic-linha"), cls: "linha-indice" }); }).join("")}</div>`;
+  }
+
+  // ── Separador «Cérebro» ──
+  function vistaCerebro() {
+    document.title = "Cérebro — NeuroEnf";
+    return `<header class="cab-pagina"><h1 tabindex="-1">Cérebro</h1>
+      <p class="sub">Regiões do cérebro e temas relacionados.</p></header>${alvoCerebro("cerebroPagina")}
+      <p class="rodape">Para a localização das lesões, ver também <a href="#tema-topografia">Topografia</a> e <a href="#tema-territorios-arteriais">Territórios arteriais</a>.</p>`;
+  }
+  // Monta o cérebro interativo (cerebro.js) nos contentores à vista; sem cerebro.js fica o marcador
+  function montarCerebro() {
+    if (typeof NeuroCerebro === "undefined" || !NeuroCerebro || typeof NeuroCerebro.montar !== "function") return;
+    document.querySelectorAll(".cerebro-alvo").forEach(el => {
+      if (el.dataset.montado) return;
+      el.dataset.montado = "1";
+      try { NeuroCerebro.montar(el, { dados: typeof CEREBRO_DADOS !== "undefined" ? CEREBRO_DADOS : undefined, modo: el.id === "cerebroCapa" ? "capa" : "pagina", sobreEscuro: el.id === "cerebroCapa" ? true : undefined, aoAbrirTema: id => irPara("#tema-" + id), nomeTema: id => (temaPorId(id) || {}).titulo || id }); }
+      catch (e) { delete el.dataset.montado; console.warn("Cérebro interativo:", e); }
+    });
   }
 
   // ── Referências «…» a outros temas ou secções: passam a botão que leva diretamente lá ──
@@ -605,7 +775,7 @@
       const mudou = d.atualizado !== GL.atualizado || JSON.stringify(d.itens) !== JSON.stringify(GL.itens);
       if (d.atualizado >= GL.atualizado) { GL = d; try { localStorage.setItem(CHAVE_GL, JSON.stringify(d)); } catch (e) { /* sem espaço */ } }
       const r = location.hash.replace(/^#/, "");
-      if (mudou && (r === "guidelines" || r.startsWith("tema-"))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+      if (mudou && (r === "guidelines" || r.startsWith("tema-") || r.startsWith("area-"))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
       else { const e = document.querySelector(".gl-estado"); if (e) { e.className = "gl-estado gl-estado-atualizada"; e.innerHTML = `${ic("visto")}<span>Lista atualizada agora</span>`; } }
     }).catch(() => { glEstado = "sem-rede"; });
   }
@@ -910,19 +1080,15 @@
         <div class="cab-tema-linha">
           <div class="cab-tema-txt">
             <h1 tabindex="-1">${esc(t.titulo)}</h1>
-            <p class="meta">${t.parte === "p4" ? "Patologia específica" : esc(nomeParte(t.parte))} · ${todas.length} ${todas.length === 1 ? "secção" : "secções"}</p>
+            <p class="meta">${sepDoTema(t.id) ? esc(sepDoTema(t.id).titulo) : t.parte === "p4" ? "Patologia específica" : esc(nomeParte(t.parte))} · ${todas.length} ${todas.length === 1 ? "secção" : "secções"}</p>
             ${REF_T[t.id] || revisaoTema(t) ? `<p class="meta meta-revisao">${REF_T[t.id] && REF_T[t.id] !== "—" ? `Referência: ${esc(REF_T[t.id])} · ` : ""}${revisaoTema(t) ? `Revisto em ${esc(mesAnoPT(revisaoTema(t)))}` : ""}${temaARever(t) ? ` ${ETQ_REVER}` : ""}</p>` : ""}
           </div>
           <button type="button" class="btn-sec btn-imprimir" data-acao="imprimir">${ic("imprimir")}<span>Imprimir</span></button>
         </div>
-        ${escTema.length || terTema ? `<div class="botoes-tema">${escTema.length ? `<div class="escalas-tema" role="group" aria-label="Escalas deste tema">${escTema.map(e =>
-          `<a class="btn-sec" href="#escalas-${esc(e.id)}">${ic("escalas")}<span><span class="so-leitor">Escala </span>${esc(rotuloCurto(e))}</span></a>`).join("")}</div>` : ""}${terTema
-          ? `<a class="btn-sec btn-terap" href="#terapeutica-${esc(t.id)}">${ic("capsula")}<span>Terapêutica</span></a>` : ""}</div>` : ""}
+        ${escTema.length || terTema ? `<div class="botoes-tema">${escTema.length ? `<span class="etiqueta etiqueta-escalas">Escalas rápidas</span><div class="escalas-tema" role="group" aria-label="Escalas deste tema">${escTema.map(e =>
+          `<a class="btn-sec" href="#escalas-${esc(e.id)}">${ic("escalas")}<span class="btn-tile-txt"><span><span class="so-leitor">Escala </span>${esc(rotuloCurto(e))}</span>${SUB_ESCALA[e.id] ? `<small>${esc(SUB_ESCALA[e.id])}</small>` : ""}</span></a>`).join("")}</div>` : ""}${terTema
+          ? `<a class="btn-sec btn-terap" href="#terapeutica-${esc(t.id)}">${ic("capsula")}<span>Terapêutica e farmacologia</span></a>` : ""}</div>` : ""}
         <p class="resumo">${textoComRefs(t.resumo, t)}</p>
-        ${grupo ? `<nav class="grupo-tema" aria-label="Doenças do grupo ${esc(grupo.titulo)}"><span class="etiqueta">Grupo ${esc(grupo.titulo)}</span><ul>${grupo.temas.map(temaPorId).filter(Boolean).sort((a, b) => ordemPT(a.titulo, b.titulo)).map(x =>
-          `<li><a href="#tema-${esc(x.id)}"${x.id === t.id ? ` aria-current="page"` : ""}>${esc(x.titulo)}</a></li>`).join("")}</ul></nav>` : ""}
-        ${subs.length ? `<nav class="grupo-tema" aria-label="Doenças incluídas neste tema"><span class="etiqueta">Inclui</span><ul>${subs.map(s => { const a = alvoSubtema(t, s);
-          return `<li><a href="${a.href}"${a.k >= 0 ? ` data-seccao="${a.k}"` : ""}>${esc(s.nome)}${s.tema ? `<span class="so-leitor"> (tema próprio)</span>` : ""}</a></li>`; }).join("")}</ul></nav>` : ""}
       </header>`;
     // Alarmes primeiro, depois precauções, depois as restantes (os índices k mantêm-se)
     const ordem = ordenarSeccoes(todas);
@@ -934,6 +1100,11 @@
         ${(tr.alarmes || []).length ? `<div class="em30-col em30-alarmes"><p class="etiqueta">${ic("alarme")}Alarmes</p><ul>${tr.alarmes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${kAl >= 0 ? `<a class="em30-ver" href="#tema-${esc(t.id)}" data-seccao="${kAl}">Ver o que fazer em cada alarme${ic("seta", "ic-ref")}</a>` : ""}</div>` : ""}
       </div></section>`;
     }
+    // Lista do grupo depois do «Em 30 segundos», para os alarmes ficarem mais perto do topo
+    h += `${grupo ? `<nav class="grupo-tema" aria-label="Doenças do grupo ${esc(grupo.titulo)}"><span class="etiqueta">Grupo ${esc(grupo.titulo)}</span><ul>${grupo.temas.map(temaPorId).filter(Boolean).sort((a, b) => ordemPT(a.titulo, b.titulo)).map(x =>
+          `<li><a href="#tema-${esc(x.id)}"${x.id === t.id ? ` aria-current="page"` : ""}>${esc(x.titulo)}</a></li>`).join("")}</ul></nav>` : ""}
+        ${subs.length ? `<nav class="grupo-tema" aria-label="Doenças incluídas neste tema"><span class="etiqueta">Inclui</span><ul>${subs.map(s => { const a = alvoSubtema(t, s);
+          return `<li><a href="${a.href}"${a.k >= 0 ? ` data-seccao="${a.k}"` : ""}>${esc(s.nome)}${s.tema ? `<span class="so-leitor"> (tema próprio)</span>` : ""}</a></li>`; }).join("")}</ul></nav>` : ""}`;
     const recolher = temaRecolhivel(todas);
     if (recolher) {
       h += `<div class="barra-seccoes"><span class="etiqueta">${todas.length} secções</span><button type="button" class="btn-sec btn-abrir-tudo" data-acao="abrir-tudo" aria-pressed="false">${ic("baixo")}<span>Abrir tudo</span></button></div>`;
@@ -1543,10 +1714,13 @@
   // Guarda a posição e os grupos abertos (details) da página que se vai deixar
   const guardarPagina = () => { posicoes[navAtual] = window.scrollY; abertos[navAtual] = [...vista.querySelectorAll("details")].map((d, i) => d.open ? i : -1).filter(i => i >= 0); };
   let congelado = false; // entre o clique numa ligação e o fim do desenho, não regista posições
+  // Índice de onde se abriu a página (ex.: um tema aberto a partir das Patologias A–Z volta ao A–Z)
+  let origemPendente = null;
   function registarEntrada() {
     let st = history.state;
     const nova = !(st && typeof st.nav === "number");
-    if (nova) { st = { nav: navAtual + 1 }; try { history.replaceState(st, "", location.href); } catch (e) { /* sem histórico */ } }
+    if (nova) { st = { nav: navAtual + 1 }; if (origemPendente) st.pai = origemPendente; try { history.replaceState(st, "", location.href); } catch (e) { /* sem histórico */ } }
+    origemPendente = null;
     navAtual = st.nav;
     return nova;
   }
@@ -1565,6 +1739,7 @@
   const paiDaRota = r => r.startsWith("terapeutica-") ? `#tema-${r.slice(12)}`
     : r.startsWith("farmaco-") || r === "farmacos-az" ? "#farmacos"
     : r.startsWith("glossario-") ? "#glossario" : r.startsWith("lista-") ? "#listas"
+    : r.startsWith("tema-") && sepDoTema(r.slice(5)) ? `#area-${sepDoTema(r.slice(5)).id}`
     : r.startsWith("tema-") && (temaPorId(r.slice(5)) || {}).parte === "p4" ? "#patologias" : "#inicio";
   const nomeRota = h => {
     const r = h.replace(/^#/, "");
@@ -1574,7 +1749,11 @@
     if (r === "glossario") return "Glossário";
     if (r === "listas") return "Listas de verificação";
     if (r === "patologias") return NOME_CURTO_PARTE.p4 || "Patologias A–Z";
+    if (r === "farmacos-az") return "Guia farmacológico";
     if (r.startsWith("tema-")) { const t = TEMAS.find(x => x.id === r.slice(5)); return t ? t.titulo : "Início"; }
+    if (r.startsWith("area-")) { const s = sepPorId(r.slice(5)); return s ? s.titulo : "Início"; }
+    if (r === "indices") return "Índices";
+    if (r === "cerebro") return "Cérebro";
     return "Início";
   };
 
@@ -1594,7 +1773,7 @@
   function render() {
     aviso.classList.remove("visivel");
     const nova = registarEntrada();
-    if (pesquisaAtual.trim()) { vista.innerHTML = vistaPesquisa(pesquisaAtual) + ASSINATURA; marcarMenu(""); abrirMenu(false); window.scrollTo(0, 0); return; }
+    if (pesquisaAtual.trim()) { vista.innerHTML = vistaPesquisa(pesquisaAtual) + ASSINATURA; marcarMenu(""); marcarCaderno(""); abrirMenu(false); window.scrollTo(0, 0); return; }
     const r = decodeURIComponent(location.hash.replace(/^#/, "")) || "inicio";
     let rotaMenu = "inicio", html = null;
     if (r.startsWith("tema-")) { html = vistaTema(r.slice(5)); rotaMenu = r; }
@@ -1608,14 +1787,19 @@
     else if (r === "patologias") { html = vistaPatologias(); rotaMenu = "patologias"; }
     else if (r === "listas") { html = vistaListas(); rotaMenu = "listas"; }
     else if (r.startsWith("lista-")) { html = vistaLista(r.slice(6)); rotaMenu = "listas"; }
+    else if (r.startsWith("area-")) { html = vistaArea(r.slice(5)); rotaMenu = r; }
+    else if (r === "cerebro" && sepPorId("cerebro")) { html = vistaCerebro(); rotaMenu = "cerebro"; }
+    else if (r === "indices" && INDICES.length) { html = vistaIndices(); rotaMenu = "indices"; }
     if (html === null) { html = vistaInicio(); rotaMenu = "inicio"; }
     // Faixa do início (com a pesquisa) só no início
-    if (rotaMenu === "inicio") { if (!heroi.isConnected) { main.prepend(heroi); heroiVisivel = true; pesquisaAberta = false; } } else heroi.remove();
+    if (rotaMenu === "inicio") { if (!heroi.isConnected) { folha.prepend(heroi); heroiVisivel = true; pesquisaAberta = false; } } else heroi.remove();
     document.body.classList.toggle("no-inicio", rotaMenu === "inicio");
+    document.body.classList.toggle("rota-escala", /^escalas-/.test(r));
     colocarPesquisa();
     vista.innerHTML = html + ASSINATURA;
+    marcarCaderno(rotaMenu, r);
     // Seta «Voltar» em todas as páginas (exceto no início): volta à página anterior; sem anterior, à página «mãe»
-    paiAtual = paiDaRota(r);
+    paiAtual = (history.state && history.state.pai) || paiDaRota(r);
     document.body.classList.toggle("com-voltar", rotaMenu !== "inicio");
     if (rotaMenu !== "inicio") {
       const anterior = podeVoltar() ? titulos[navAtual - 1] : null;
@@ -1633,6 +1817,7 @@
     }
     { const h1 = vista.querySelector("h1"); titulos[navAtual] = rotaMenu === "inicio" ? "Início" : (h1 ? h1.textContent.trim() : document.title.replace(/ — NeuroEnf$/, "")); }
     if (typeof NeuroMarcha !== "undefined") NeuroMarcha.montar(main);
+    montarCerebro();
     marcarMenu(rotaMenu);
     abrirMenu(false);
     if (seccaoPendente !== null) {
@@ -1687,6 +1872,10 @@
     guardarPagina(); congelado = true;
     ev.preventDefault();
     if (a.dataset.seccao !== undefined) seccaoPendente = a.dataset.seccao;
+    // A partir de um índice remissivo, o «Voltar» do destino regressa a esse índice
+    { const daqui = decodeURIComponent(location.hash.replace(/^#/, "")), destino = a.getAttribute("href");
+      const indiceAqui = daqui === "patologias" ? "#patologias" : daqui === "glossario" ? "#glossario" : daqui === "farmacos" || daqui === "farmacos-az" ? "#" + daqui : null;
+      if (indiceAqui && destino !== indiceAqui && !pesquisaAtual.trim()) origemPendente = indiceAqui; }
     irPara(a.getAttribute("href"));
   }
   main.addEventListener("click", tratarClique);
@@ -1694,6 +1883,16 @@
   window.addEventListener("beforeprint", () => vista.querySelectorAll("details:not([open])").forEach(d => { d.open = true; d.dataset.fechadoImpr = "1"; }));
   window.addEventListener("afterprint", () => vista.querySelectorAll("details[data-fechado-impr]").forEach(d => { d.open = false; delete d.dataset.fechadoImpr; }));
   nav.addEventListener("click", tratarClique);
+  abas.addEventListener("click", tratarClique);
+  // Separadores: setas para cima/baixo (e Início/Fim) passam de um separador para outro
+  abas.addEventListener("keydown", ev => {
+    const lista = [...abas.querySelectorAll("a.aba")], i = lista.indexOf(document.activeElement);
+    if (i < 0) return;
+    const j = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: lista.length - 1 }[ev.key];
+    if (j === undefined) return;
+    ev.preventDefault();
+    lista[(j + lista.length) % lista.length].focus();
+  });
   document.querySelectorAll(".marca").forEach(m => m.addEventListener("click", ev => { ev.preventDefault(); irPara("#inicio"); }));
 
   // Saltar para o conteúdo (sem mudar o #hash)
@@ -1767,5 +1966,8 @@
 
   colocarPesquisa();
   desenharMenu();
+  desenharAbas(); requestAnimationFrame(verMaisAbas);
   render();
+  // cerebro.js pode carregar depois da app: montar quando estiver disponível
+  window.addEventListener("load", montarCerebro);
 })();

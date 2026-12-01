@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0B1A30" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A1628" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#8A475D" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17131A" media="(prefers-color-scheme: dark)">
   <title>NeuroEnf — Guia de Enfermagem em Neurologia</title>
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="caderno.css">
+  <link rel="stylesheet" href="cerebro.css">
+  <link rel="stylesheet" href="ui-pantone.css">
   <link rel="stylesheet" href="instalar.css">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -24,7 +27,10 @@
   <header class="topo">
     <button class="botao-menu" id="botaoMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"></button>
     <a class="marca marca-topo" href="#inicio" aria-label="NeuroEnf — ir para o início"></a>
+    <span class="topo-titulo" id="topoTitulo"></span>
     <div class="lugar-pesquisa" id="lugarPesquisaTopo"></div>
+    <span class="topo-pag" id="topoPag" hidden></span>
+    <button type="button" class="topo-neuro" id="botaoMenuInf" aria-expanded="false" aria-controls="menu" aria-label="NEURO: menu">NEURO</button>
   </header>
 
   <div class="corpo">
@@ -45,17 +51,20 @@
     </aside>
     <div class="veu" id="veu" hidden></div>
 
-    <main id="conteudo" tabindex="-1"><div id="vista"></div></main>
+    <main id="conteudo" tabindex="-1">
+      <!-- Caderno: a folha (conteúdo) e, à direita, os separadores das áreas -->
+      <div class="caderno" id="caderno">
+        <div class="folha" id="folha">
+          <div class="folha-cab" id="folhaCab" hidden></div>
+          <div id="vista"></div>
+        </div>
+        <nav class="abas" id="abas" aria-label="Separadores das áreas"></nav>
+      </div>
+    </main>
   </div>
 
   <!-- Barra de navegação inferior (só no telemóvel) -->
-  <nav class="nav-inferior" id="navInferior" aria-label="Navegação principal">
-    <a href="#inicio" data-r="inicio" data-ic="inicio"><span class="rot">Início</span></a>
-    <a href="#alarmes" data-r="alarmes" data-ic="alarme"><span class="rot">Alarmes</span></a>
-    <a href="#farmacos" data-r="farmacos" data-ic="capsula"><span class="rot">Fármacos</span></a>
-    <a href="#escalas" data-r="escalas" data-ic="escalas"><span class="rot">Escalas</span></a>
-    <button type="button" id="botaoMenuInf" data-ic="menu" aria-expanded="false" aria-controls="menu"><span class="rot">Menu</span></button>
-  </nav>
+  <footer class="nav-inferior barra-acao" id="navInferior"><div class="barra-acao-int" id="barraAcao"></div></footer>
 
   <div class="aviso-estado" id="avisoEstado" role="status" aria-live="polite"></div>
   <script src="conteudo.js"></script>
@@ -67,6 +76,9 @@
   <script src="listas.js"></script>
   <script src="cipe.js"></script>
   <script src="estrutura.js"></script>
+  <script src="separadores.js"></script>
+  <script src="cerebro-dados.js"></script>
+  <script src="cerebro.js"></script>
   <script src="app.js"></script>
   <script src="instalar.js"></script>
 </body>

@@ -1,5 +1,28 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 38 — 01/12/2026
+- **Novo aspeto: caderno com separadores.** As 13 áreas clínicas, o Cérebro e os índices aparecem como separadores
+  à direita, por ordem, a começar no AVC; cada área tem a sua cor (paleta Pantone: Hawthorn Rose, Very Peri,
+  Granite Green, Burnished Lilac, Muted Clay, Dried Moss, Elderberry). Nova página por área (`#area-<id>`).
+- **Índices no fim, como num livro:** Patologias A–Z, Glossário e Guia farmacológico (`#indices`; no telemóvel, «ÍND»).
+- **Cérebro interativo** na capa e em página própria (`#cerebro`): vistas lateral, medial e profundas, hemisfério
+  esquerdo/direito e territórios arteriais (ACA, ACM, ACP, vertebrobasilar). Desenho com relevo realista (giros,
+  sulcos, fissura de Sylvius, folhas do cerebelo). Cada região mostra função, o que a lesão provoca, território,
+  o que vigiar e os temas ligados.
+- **Telemóvel:** barra de topo na cor da área com voltar, título, «TEMA x DE y», lupa e botão NEURO (menu). A barra
+  de navegação de baixo passou a barra de ação: no AVC, «Janela de reperfusão < 4,5 h» + «Via Verde AVC»;
+  nas outras áreas, «Doente piorou de repente?» + «Deterioração aguda».
+- Títulos de secção em maiúsculas e numerados; escalas rápidas em mosaicos com subtítulo; lista do grupo com o
+  tema aberto marcado «Ativo».
+- **Logótipo novo** NEUROENF (ícones da app, separador do browser e menu); «ENF» em destaque verde-menta na capa.
+- Página inicial sem a linha com o número de temas, áreas e escalas.
+- Revisão de usabilidade aplicada: a barra «Via Verde AVC» só aparece no AVC isquémico (e não na hemorragia, TVC, PRES…);
+  «Em 30 segundos» passa para antes da lista do grupo (alarmes mais perto do topo); tablet com a mesma barra de topo
+  e barra de ação do telemóvel; sem barra de ação nas escalas; separadores de 44 px com siglas mais claras (MEDU,
+  SIST, AVAL) e nomes completos no computador; Guia farmacológico de volta à Consulta rápida; no cérebro, o painel
+  deixa o desenho à vista; alvos de toque de 44 px na barra de topo.
+- Ficheiros novos: `separadores.js`, `cerebro.js`, `cerebro-dados.js`, `cerebro.css`, `caderno.css`, `ui-pantone.css`.
+
 ## Versão 37 — 30/11/2026
 - Corrigido: na página «Sinais de alarme», «Abrir o tema» e o mosaico «Estado de mal» do início abriam a secção anterior
   ao alarme (em 58 temas), por causa do quadro de vigilância acrescentado no topo. Agora abrem a secção de alarme certa.

@@ -16,6 +16,9 @@ ou duplo clique no `index.html` no Explorador do Windows.
 - `estrutura.js` — «Em 30 segundos», quadros de vigilância, alertas doença–fármaco e referências por tema
 - `imagens/` — diagrama IDDSI (CC BY-SA 4.0, © IDDSI; não modificar, manter a atribuição)
 - `app.js` — navegação, pesquisa, índice dos temas, página de alarmes, escalas e guia farmacológico
+- `separadores.js` — separadores do caderno (áreas, ordem, cores e temas de cada área; Cérebro; índices)
+- `cerebro.js`, `cerebro.css`, `cerebro-dados.js` — cérebro interativo (desenho SVG original e texto clínico de cada região)
+- `caderno.css`, `ui-pantone.css` — aspeto de caderno e paleta Pantone (carregados depois de `estilos.css`)
 - `manifest.webmanifest`, `sw.js`, `instalar.js`, `instalar.css`, `icons/` — app instalável no telemóvel (PWA) e funcionamento sem rede
 - `ALTERACOES.md` — registo do que mudou em cada versão (para revisão clínica)
 - `agentes/` — definições dos agentes de design, usabilidade, médico e enfermagem
