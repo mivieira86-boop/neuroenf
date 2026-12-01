@@ -29,7 +29,7 @@ const SEPARADORES = [
   { id: "avaliacao", titulo: "Avaliação", curto: "AVAL", cor: "#545A66", corEscuro: "#AAACB2",
     temas: ["fundamentos", "semiologia", "topografia", "exames", "imagem", "genetica", "especialidade"] },
   { id: "cuidados", titulo: "Cuidados de enfermagem", curto: "ENF", cor: "#00806A", corEscuro: "#80C0B4",
-    temas: ["disfagia", "linguagem", "seguranca", "eliminacao", "paliativos"] },
+    temas: ["disfagia", "linguagem", "seguranca", "eliminacao", "drenos", "paliativos"] },
   { id: "cerebro", titulo: "Cérebro", curto: "CÉR", cor: "#3A4E4A", corEscuro: "#9CA6A4", rota: "cerebro",
     temas: [] },
   // Índices remissivos, no fim do caderno (como num livro): separadores neutros, sem cor de área.

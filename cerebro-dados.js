@@ -223,7 +223,7 @@ const CEREBRO_DADOS = {
       lesao: "Hidrocefalia obstrutiva (tumor, hemorragia, edema cerebeloso) ou comunicante (hemorragia subaracnoideia, meningite), com hipertensão intracraniana. Hidrocefalia de pressão normal: alteração da marcha, incontinência urinária e declínio cognitivo.",
       territorio: "Plexos coroideus: artérias coroideias anterior (ACI) e posterior (ACP).",
       vigiar: "Sinais de HIC: cefaleia, vómitos, sonolência, descida do Glasgow, anisocoria, tríade de Cushing. Na drenagem ventricular externa: nível de referência, débito e aspeto do LCR, clampagem nas mobilizações e assepsia.",
-      temas: ["hic", "hpn", "avc-hemorragico", "tumores", "tce", "coma", "imagem", "exames"]
+      temas: ["hic", "hpn", "avc-hemorragico", "tumores", "tce", "coma", "imagem", "exames", "drenos"]
     }
   },
   territorios: {

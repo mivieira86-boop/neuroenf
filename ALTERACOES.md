@@ -1,5 +1,14 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 49 — 01/12/2026
+- **Tema novo «Drenos cerebrais e derivações de LCR»** (separador Cuidados de enfermagem): DVE, drenagem lombar
+  externa, drenos subdurais, subgaleais e epidurais, sensor de PIC e derivação ventrículo-peritoneal. Inclui sinais de
+  alarme, tabela dos tipos de dreno, ponto zero e altura, fecho para mobilizar e transportar, prevenção da infeção,
+  aspeto do LCR, teste de clampagem e remoção, segurança do doente, registos e ensinos. Com «Em 30 segundos», quadro de
+  vigilância, focos CIPE, referências e a lista de verificação «DVE: início do turno e após mobilizar».
+- Base: Sousa & Pedro (RIASE 2023), completada com os consensos da Neurocritical Care Society, SNACC e AANN; revisto
+  pelos agentes médico e de enfermagem. Ligado à hipertensão intracraniana e aos ventrículos no cérebro interativo.
+
 ## Versão 48 — 01/12/2026
 - Página inicial no telemóvel: a lupa da barra de topo só aparece depois de o campo de pesquisa do cabeçalho sair do
   ecrã (ao descer a página); nas outras páginas está sempre visível.

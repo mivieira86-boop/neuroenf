@@ -830,6 +830,18 @@ const TRINTA = {
    "Crise epilética prolongada em fim de vida",
    "Hemorragia maciça ou dispneia súbita grave"
   ]
+ },
+ "drenos": {
+  "prioridades": [
+   "Confirmar a prescrição de cada dreno no início do turno: aberto ou fechado, altura e unidade, limite de débito, cabeceira",
+   "Na DVE, ponto zero no tragus e câmara à altura prescrita, refeitos após cada mudança de posição",
+   "Fechar a DVE ou a drenagem lombar antes de mobilizar ou transportar e reabrir logo a seguir, com técnica assética em qualquer manipulação"
+  ],
+  "alarmes": [
+   "Queda da Glasgow, anisocoria nova ou cefaleia intensa com vómitos",
+   "DVE sem débito nem oscilação, ou débito acima do limite prescrito",
+   "Desconexão, saída do cateter, LCR turvo ou sangue vivo"
+  ]
  }
 };
 const VIGILANCIA = {
@@ -2775,6 +2787,43 @@ const VIGILANCIA = {
    "Após cada episódio",
    "Lesão por queda"
   ]
+ ],
+ "drenos": [
+  [
+   "Glasgow por componentes, pupilas e força",
+   "De hora a hora, ou conforme prescrição, e após cada fecho da drenagem",
+   "Descida de 2 pontos ou mais, anisocoria nova → neurocirurgião de imediato"
+  ],
+  [
+   "Débito de LCR",
+   "De hora a hora e total de 24 h",
+   "Acima do limite prescrito ou sem débito → rever o sistema → neurocirurgião"
+  ],
+  [
+   "Aspeto do LCR",
+   "De hora a hora",
+   "Sangue vivo de novo ou LCR turvo → neurocirurgião de imediato"
+  ],
+  [
+   "PIC e PPC (se houver transdutor)",
+   "Conforme prescrição, com a torneira fechada para a câmara",
+   "Fora dos limites prescritos → médico"
+  ],
+  [
+   "Local de inserção e penso",
+   "Pelo menos de 6 em 6 h e após cada mobilização",
+   "Penso molhado com líquido claro, rubor ou exsudado → neurocirurgião"
+  ],
+  [
+   "Temperatura, TA e FC",
+   "Conforme protocolo",
+   "Febre, ou bradicardia com hipertensão → médico de imediato"
+  ],
+  [
+   "Cefaleia, náuseas e dor",
+   "Em cada avaliação",
+   "Cefaleia nova ou a piorar → fechar segundo o protocolo → neurocirurgião"
+  ]
  ]
 };
 const ALERTAS_FD = [
@@ -3693,5 +3742,6 @@ const REFERENCIAS = {
  "sodio": "ESE/ESICM/ERA-EDTA 2014",
  "funcionais": "consensos",
  "disseccao-cervical": "ESO 2021",
- "paliativos": "EAPC/EAN 2016 (consenso)"
+ "paliativos": "EAPC/EAN 2016 (consenso)",
+ "drenos": "Sousa & Pedro 2023 (RIASE, scoping review DVE); Neurocritical Care Society 2016 (Fried et al.); SNACC 2017 (Lele et al.); AANN 2011 (Slazinski et al.)"
 };

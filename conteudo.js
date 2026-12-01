@@ -238,7 +238,7 @@ const TEMAS = [
       "Controlo da dor, agitação e crises convulsivas.",
       "Soros isotónicos; evitar soros hipotónicos (ex.: glicosado a 5% isolado), que agravam o edema cerebral. Se osmoterapia (manitol ou soro salino hipertónico): vigiar natremia, osmolalidade, diurese e balanço hídrico conforme prescrição.",
       "Agrupar cuidados com pausas; ambiente calmo.",
-      "Se monitorização de PIC/derivação ventricular externa: nivelamento do transdutor e altura da drenagem conforme prescrição; registar débito e aspeto do LCR; clampar durante mobilizações conforme protocolo."
+      "Se monitorização de PIC/derivação ventricular externa: nivelamento do transdutor e altura da drenagem conforme prescrição; registar débito e aspeto do LCR; fechar a drenagem durante mobilizações conforme protocolo. Ver «Drenos cerebrais e derivações de LCR»."
     ]},
     { t: "Sinais de alarme", alarme: true, itens: [
       "Queda da Glasgow, nova anisocoria ou pupila fixa → cabeceira a 30°, cabeça alinhada, via aérea e oxigénio, sinais vitais, registar a hora → chamar o médico de imediato; EEMI se Glasgow ≤ 8.",
@@ -1185,6 +1185,131 @@ const TEMAS = [
       "Retenção urinária nova com dor lombar, fraqueza dos membros inferiores ou anestesia em sela: suspeitar de compressão medular ou cauda equina → força, sensibilidade e resíduo vesical, esvaziar a bexiga conforme protocolo → comunicar ao médico de imediato (RM urgente).",
       "Distensão abdominal, vómitos, ausência de dejeções e gases: suspeitar de íleo (Guillain-Barré, disautonomia) ou oclusão → suspender a via oral, cabeceira elevada ou posição lateral, sinais vitais → comunicar ao médico (SNG em drenagem se prescrita).",
       "Febre com confusão e urina turva: suspeitar de urossepsis → sinais vitais completos, urina e hemoculturas conforme prescrição, verificar a algália → comunicar ao médico de imediato."
+    ]}
+  ]
+},
+{
+  id: "drenos", cap: null, parte: "p3", icone: "💧",
+  titulo: "Drenos cerebrais e derivações de LCR",
+  pags: null,
+  resumo: "Drenagem ventricular externa (DVE), drenagem lombar, drenos subdurais e pós-craniotomia, sensores de PIC e derivações internas. O enfermeiro garante que o sistema funciona, que não infeta e que o doente não sofre por drenar demais ou de menos.",
+  relacionados: ["hic", "avc-hemorragico", "tce", "hpn", "tumores", "meningites-encefalites"],
+  seccoes: [
+    { t: "Sinais de alarme", alarme: true, itens: [
+      "Cefaleia intensa, náuseas, vómitos ou queda da consciência com débito de LCR acima do limite horário prescrito (excesso de drenagem) → fechar a drenagem segundo o protocolo, confirmar a altura do sistema e da cabeceira, Glasgow e pupilas → neurocirurgião de imediato.",
+      "DVE sem débito, sem oscilação do LCR na câmara ou com onda de PIC plana, sobretudo com sinais de hipertensão intracraniana → verificar torneiras, dobras, clampes, ponto zero e altura; nunca aspirar nem lavar o cateter → neurocirurgião de imediato.",
+      "Queda da Glasgow, anisocoria nova, bradicardia com hipertensão → cabeceira a 30°, via aérea e oxigénio, confirmar se a DVE está aberta e a funcionar (se for drenagem lombar, fechar) → neurocirurgião de imediato; EEMI se Glasgow ≤ 8.",
+      "Desconexão ou rotura do sistema → fechar já a drenagem do lado do doente, proteger as pontas com compressa estéril, não reconectar → neurocirurgião de imediato.",
+      "Saída acidental do cateter → compressa estéril com pressão suave sobre o orifício, cabeceira a 30°, Glasgow e pupilas; guardar o cateter → neurocirurgião de imediato.",
+      "LCR que passa a sangue vivo ou fica turvo, febre, rigidez da nuca, rubor ou exsudado no local de inserção → Glasgow, sinais vitais; colheita de LCR só segundo o protocolo → comunicar de imediato ao neurocirurgião.",
+      "Drenagem lombar com cefaleia súbita, vómitos, sonolência ou alteração pupilar (risco de herniação por excesso de drenagem) → fechar a drenagem, deitar o doente em plano, Glasgow e pupilas → médico de imediato.",
+      "Penso molhado com líquido claro ou fuga de LCR à volta de um dreno ou de uma ferida → reforçar com penso estéril, não comprimir a ferida operatória, registar a hora → comunicar ao neurocirurgião."
+    ]},
+    { t: "O essencial", itens: [
+      "Cada dreno tem uma prescrição própria: aberto ou fechado, altura ou tipo de pressão, débito esperado e posição da cabeceira. Confirmar no início do turno e após cada mobilização.",
+      "Sistemas de LCR (DVE e drenagem lombar) são fechados e estéreis: manipular o mínimo, sempre com técnica assética, e o enfermeiro nunca aspira, lava nem injeta; fármacos intraventriculares só pelo médico, quando prescritos.",
+      "Na DVE, o débito depende da altura da câmara em relação ao ponto zero: subir a cama, baixar a cabeceira ou deslocar o suporte muda a drenagem e pode ser perigoso.",
+      "Fechar a DVE ou a drenagem lombar antes de mobilizar, sentar, levantar, transportar, aspirar ou mexer na altura da cama, e reabrir logo a seguir, segundo o protocolo.",
+      "Identificar a tubuladura como «DVE – não injetar». Antes de ligar qualquer seringa ou sistema EV, seguir a linha desde o doente até à origem.",
+      "Registar de hora a hora (ou conforme protocolo) o débito e o aspeto do LCR, e a PIC se houver transdutor.",
+      "Incluir o débito de LCR no balanço hídrico: um débito elevado pode causar hipovolemia e alterações do sódio.",
+      "A avaliação neurológica seriada (Glasgow por componentes, pupilas, força) é a principal forma de perceber se o dreno está a fazer bem ou mal."
+    ]},
+    { t: "Que drenos existem", tabela: {
+      cab: ["Dreno", "Onde fica e para quê", "Como funciona", "Atenção especial"],
+      lin: [
+        ["Drenagem ventricular externa (DVE)", "Cateter num ventrículo lateral. Hidrocefalia aguda, hemorragia intraventricular ou subaracnoideia, HIC. Pode medir a PIC", "Por gravidade, para uma câmara graduada com altura prescrita em relação ao ponto zero", "Ponto zero ao nível do tragus; fechar para mobilizar; risco de infeção (ventriculite)"],
+        ["Drenagem lombar externa", "Cateter no espaço subaracnoideo lombar. Fístula de LCR, teste na hidrocefalia de pressão normal, proteção medular em cirurgia da aorta", "Por gravidade, com altura ou volume por hora prescritos", "Ponto zero conforme protocolo (não é necessariamente o tragus); excesso de drenagem pode causar herniação; vigiar cefaleia, consciência, pupilas e as pernas"],
+        ["Dreno subdural", "No espaço subdural, após drenagem de hematoma subdural crónico", "Por gravidade, saco abaixo da cabeça, sem vácuo", "Posição da cabeceira e do saco conforme prescrição; costuma sair em 24 a 48 h"],
+        ["Dreno subgaleal ou epidural", "Debaixo do couro cabeludo ou sobre a dura-máter, após craniotomia", "Com vácuo ou por gravidade, conforme prescrição", "Líquido claro abundante pode ser LCR: comunicar; não alterar o vácuo sem indicação"],
+        ["Sensor de PIC intraparenquimatoso", "Fibra ótica no tecido cerebral. Só mede a PIC, não drena", "Ligado a um monitor próprio; zerado só antes da inserção: não se nivela ao tragus nem se recalibra; não dobrar a fibra ótica; antes de RM confirmar a compatibilidade", "Proteger o cabo de tração e dobras; registar PIC e PPC"],
+        ["Derivação ventrículo-peritoneal (interna)", "Cateter e válvula debaixo da pele, do ventrículo até ao abdómen. Hidrocefalia crónica", "Válvula, por vezes programável", "Sinais de mau funcionamento ou infeção; após RM confirmar a regulação da válvula programável"]
+      ],
+      nota: "Os nomes, alturas, tempos e circuitos variam entre serviços: seguir sempre a prescrição e o protocolo local."
+    }},
+    { t: "DVE: montar e manter o sistema", itens: [
+      "Ponto zero: alinhar o zero da régua e o transdutor com o tragus (referência do forâmen de Monro), com nível de bolha ou laser. Repetir após qualquer mudança da cabeceira ou da posição da cabeça.",
+      "Confirmar a unidade da altura prescrita (cmH2O ou mmHg) e usar a escala certa da régua. Não converter de cabeça: na dúvida, perguntar.",
+      "Câmara à altura prescrita (em cmH2O ou mmHg) acima do ponto zero. Se o zero da régua ficar abaixo do tragus, o doente drena mais e a PIC lida fica falsamente alta. Se ficar acima, drena menos e a PIC fica falsamente baixa.",
+      "Confirmar a posição de todas as torneiras e clampes, que o filtro de ar da câmara e do saco está seco e que a tubuladura não tem dobras nem tração. Fixar o sistema à cabeceira com o suporte próprio.",
+      "Observar a oscilação do LCR na tubuladura e o gotejamento na câmara: confirmam que o cateter está permeável.",
+      "Esvaziar a câmara para o saco segundo o protocolo e trocar o saco quando estiver a 2/3 a 3/4, com técnica assética e drenagem fechada durante a manobra.",
+      "Medir a PIC com a torneira fechada para a câmara (aberta entre o doente e o transdutor). Esperar alguns minutos, até a onda estabilizar, e só depois registar. Vigiar o doente enquanto está fechada e reabrir conforme prescrição.",
+      "Cabeceira na posição prescrita (geralmente 15° a 30°), cabeça alinhada, sem flexão extrema da anca. Manter o ambiente calmo e agrupar cuidados."
+    ]},
+    { t: "Mobilizar e transportar com dreno de LCR", itens: [
+      "Antes de mobilizar, posicionar, aspirar secreções ou mexer na cama: fechar a drenagem. Depois de reposicionar: refazer o ponto zero, confirmar a altura e reabrir.",
+      "Fechar só o tempo necessário e vigiar Glasgow, pupilas, PIC e sintomas enquanto estiver fechada. Se o doente piorar, reabrir e chamar o médico.",
+      "No transporte: confirmar com o médico se a drenagem vai fechada ou aberta, levar o sistema pendurado na vertical num suporte, nunca pousado na cama nem no colo, e manter a monitorização.",
+      "À chegada: reavaliar o doente, refazer o ponto zero, reabrir conforme prescrição e confirmar o funcionamento e o penso.",
+      "O levante precoce pode fazer-se, e é desejável, quando a prescrição o permite e o doente tolerou a drenagem fechada. Primeiro levante com o enfermeiro de reabilitação, vigiando a tolerância."
+    ]},
+    { t: "Prevenir a infeção", itens: [
+      "Higiene das mãos e técnica assética em qualquer manipulação. Limitar ao mínimo a abertura do sistema.",
+      "Penso no local de inserção segundo o protocolo: observar pelo menos de 6 em 6 horas e após cada mobilização se está seco e íntegro; refazer se húmido ou descolado, com técnica assética e antissético de base alcoólica conforme protocolo.",
+      "Colheita de LCR só quando clinicamente indicada e prescrita, nunca por rotina, pela porta proximal do sistema e com técnica assética. Nunca colher do saco nem da câmara.",
+      "Manter o cabelo à volta do cateter limpo e afastado. Não molhar o penso na higiene.",
+      "Sinais de infeção a vigiar: febre, LCR turvo, rigidez da nuca, agravamento neurológico, rubor ou exsudado no local."
+    ]},
+    { t: "Observar o LCR", tabela: {
+      cab: ["Aspeto", "O que pode significar", "O que fazer"],
+      lin: [
+        ["Claro e incolor", "Normal", "Registar débito e aspeto"],
+        ["Rosado ou hemático, a clarear com os dias", "Sangue de hemorragia prévia a ser drenado", "Registar e vigiar a evolução"],
+        ["Hemático vivo de novo, ou a escurecer", "Nova hemorragia", "Avaliação neurológica e comunicar de imediato"],
+        ["Amarelado (xantocrómico)", "Sangue antigo degradado", "Registar"],
+        ["Turvo, com partículas ou fibrina", "Possível infeção", "Sinais vitais, Glasgow e comunicar de imediato"]
+      ],
+      nota: "Registar o débito de cada período e o total de 24 h. Uma mudança brusca de débito obriga a rever o sistema e a cabeceira; se não houver causa, chamar o médico."
+    }},
+    { t: "Drenagem lombar externa", itens: [
+      "Drena da coluna lombar: o excesso de drenagem desce o cérebro e pode causar herniação, hematoma subdural ou pneumencéfalo. A herniação é o risco mais grave.",
+      "Manter a altura ou o volume por hora prescritos e a posição do doente indicada (muitas vezes deitado). Fechar antes de mudar de posição, segundo o protocolo.",
+      "Vigiar cefaleia, náuseas, sonolência, pupilas e Glasgow, e a sensibilidade e força das pernas (dor radicular, formigueiros).",
+      "Na proteção medular de cirurgia da aorta, vigiar também a força dos membros inferiores e os alvos de TA prescritos: fraqueza nova das pernas → não fechar a drenagem por iniciativa própria, avaliar a força e a TA → anestesista ou cirurgião vascular de imediato.",
+      "Penso no local lombar seco e íntegro; atenção a fugas de LCR à volta do cateter."
+    ]},
+    { t: "Drenos subdurais e pós-craniotomia", itens: [
+      "Dreno subdural: drenagem passiva, saco abaixo do nível da cabeça na altura prescrita, sem vácuo. Posição da cabeceira e levante conforme prescrição neurocirúrgica.",
+      "Registar débito e aspeto: o líquido de hematoma crónico vai clareando. Se aparecer sangue vivo ou o doente piorar, comunicar de imediato.",
+      "Dreno subgaleal ou epidural: confirmar se é com vácuo ou por gravidade. Débito sanguinolento abundante ou líquido claro (possível LCR) comunica-se de imediato.",
+      "Nunca clampar, puxar ou mudar o tipo de drenagem sem indicação. Fixar bem para evitar tração nas mobilizações.",
+      "Após a remoção: penso estéril, vigiar fuga de LCR pela ferida, cefaleia e o estado neurológico."
+    ]},
+    { t: "Derivação ventrículo-peritoneal (interna)", itens: [
+      "Sinais de mau funcionamento: cefaleia, vómitos, sonolência, confusão, alteração da marcha ou regresso dos sintomas iniciais. Comunicar no próprio turno; se houver sonolência ou queda da Glasgow → neurocirurgião de imediato.",
+      "Sinais de infeção: febre, rubor, dor ou exsudado no trajeto da derivação, dor ou distensão abdominal.",
+      "Válvula programável: após RM ou exposição a ímanes, confirmar com a neurocirurgia se a regulação se manteve.",
+      "Não pressionar o reservatório da válvula sem indicação médica."
+    ]},
+    { t: "Remoção e teste de clampagem", itens: [
+      "Antes de retirar uma DVE costuma fazer-se um teste com a drenagem fechada ou subida: vigiar Glasgow, pupilas, PIC, cefaleia e vómitos conforme prescrição.",
+      "Se surgirem sinais de hipertensão intracraniana durante o teste: reabrir segundo o protocolo e chamar o neurocirurgião.",
+      "Depois da remoção: vigiar o penso para fuga de LCR, o estado neurológico e a temperatura. A ponta do cateter só vai para análise se for pedida."
+    ]},
+    { t: "Medicação pelo cateter", itens: [
+      "Só o médico administra fármacos pelo cateter ventricular ou lombar, com técnica assética e conforme prescrição.",
+      "Fechar a drenagem pelo tempo prescrito e registar a hora de fecho e de reabertura. Vigiar Glasgow, pupilas e PIC enquanto estiver fechada."
+    ]},
+    { t: "Segurança e conforto do doente drenado", itens: [
+      "Rastrear agitação e delirium com o instrumento do serviço: o doente confuso pode arrancar o cateter. Medidas não farmacológicas primeiro; contenção física só como último recurso, segundo o protocolo e com registo.",
+      "Avaliar a dor com a escala do serviço e o risco de queda antes do levante.",
+      "Mobilidade limitada: avaliar o risco de úlcera por pressão e vigiar a região occipital e os pavilhões auriculares.",
+      "Evitar esforços que sobem a PIC: prevenir a obstipação e a tosse forçada, conforme prescrição.",
+      "Campainha ao alcance e o doente instruído a chamar antes de se mexer."
+    ]},
+    { t: "Registos", itens: [
+      "Hora, motivo e duração de cada fecho e reabertura da drenagem.",
+      "Altura prescrita e ponto zero verificados, com a hora.",
+      "Débito por hora e total de 24 h; aspeto do LCR; PIC e PPC se houver transdutor.",
+      "Estado do penso e do local de inserção.",
+      "Glasgow por componentes, pupilas e força, comparados com a avaliação anterior.",
+      "A quem se comunicou cada alteração e a que horas."
+    ]},
+    { t: "Ensino ao doente e à família", itens: [
+      "Não mexer no sistema, nos tubos, na altura da cama nem na cabeceira; chamar sempre o enfermeiro antes de se sentar ou levantar.",
+      "Avisar logo se tiver dor de cabeça, náuseas, alterações da visão ou o penso molhado.",
+      "Com derivação ventrículo-peritoneal: conhecer os sinais de mau funcionamento e de infeção e levar a informação da válvula a qualquer exame ou consulta."
     ]}
   ]
 },

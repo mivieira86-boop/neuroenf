@@ -1059,5 +1059,24 @@ const CIPE = {
    "Preferências do doente e da família (local de cuidados, apoio espiritual)",
    "Informação dada à família: o quê e por quem"
   ]
+ },
+ "drenos": {
+  "focos": [
+   "Risco de infeção",
+   "Perfusão tecidular cerebral comprometida",
+   "Risco de queda",
+   "Risco de úlcera por pressão",
+   "Confusão",
+   "Dor",
+   "Conhecimento do prestador de cuidados"
+  ],
+  "registar": [
+   "Tipo de dreno, prescrição (aberto ou fechado, altura e unidade, limite de débito) e cabeceira, confirmadas no início do turno",
+   "Ponto zero e altura verificados, com a hora",
+   "Cada fecho e reabertura da drenagem: hora, motivo e duração",
+   "Débito por hora e total de 24 h, aspeto do LCR, PIC e PPC se houver transdutor",
+   "Penso e local de inserção",
+   "Glasgow por componentes, pupilas e força, e a quem foi comunicada cada alteração, com a hora"
+  ]
  }
 };

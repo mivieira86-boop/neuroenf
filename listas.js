@@ -133,5 +133,19 @@ const LISTAS = [
   "Carta de alta de enfermagem para o centro de saúde; serviço social; RNCCI quando indicado.",
   "Cuidador: avaliar sobrecarga; informar sobre o Estatuto do Cuidador Informal e o descanso do cuidador.",
   "Condução e regresso ao trabalho só com autorização médica; contacto do serviço para dúvidas."
+]},
+{ id: "lv-dve", titulo: "DVE: início do turno e após mobilizar", tema: "drenos", resumo: "Verificação rápida do sistema de drenagem ventricular externa.", itens: [
+  "Ler a prescrição: aberta ou fechada, altura e unidade, limite de débito, cabeceira.",
+  "Seguir a linha desde o doente até ao saco: identificada «DVE – não injetar», sem nenhuma ligação EV.",
+  "Cabeceira no ângulo prescrito, cabeça alinhada.",
+  "Zero da régua alinhado com o tragus, com nível.",
+  "Câmara à altura prescrita, na escala certa, com o suporte fixo.",
+  "Torneiras e clampes na posição prescrita.",
+  "LCR a oscilar na tubuladura ou a gotejar na câmara.",
+  "Filtros secos, sem dobras nem tração; saco abaixo de 2/3.",
+  "Penso seco e íntegro, sem fuga de LCR.",
+  "Glasgow, pupilas e força comparados com a avaliação anterior.",
+  "Campainha ao alcance; risco de o doente arrancar o cateter avaliado.",
+  "Registar a verificação e a hora de reabertura."
 ]}
 ];
