@@ -211,7 +211,8 @@
 
 /* Modo capa */
 .nc--capa .nc-palco { padding: 8px 8px 4px; }
-.nc--capa .nc-svg { max-height: 300px; }
+.nc--capa .nc-svg { max-height: 220px; }
+@media (max-width: 760px) { .nc--capa .nc-svg { max-height: 165px; } .nc--capa .nc-palco { padding: 4px 4px 2px; } }
 .nc-capa-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 10px; }
 .nc-capa-txt { flex: 1 1 230px; min-width: 0; margin: 0; font-size: 14px; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; color: var(--nc-sec); }
 .nc-capa-linha .nc-btn { flex: 0 0 auto; }

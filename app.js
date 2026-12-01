@@ -554,11 +554,12 @@
       <p class="nota-aviso">${ic("info")}<span>Apoio à prática: não substitui os protocolos do serviço nem a prescrição médica.</span></p></section>`;
     // Índice do caderno: um separador por linha, com pontos até ao número de temas
     if (SEPS.length) {
-      h += `<section class="bloco" aria-labelledby="t-indice"><h2 class="etiqueta" id="t-indice">Índice</h2><ol class="sumario sumario-capa">`;
+      // Recolhidos por omissão, para a capa não obrigar a tanto deslizar
+      h += `<section class="bloco bloco-indices-capa" aria-label="Índices"><details class="cartao cartao-recolhido indice-capa"><summary>${ic("livro", "ic-tipo")}<span class="rec-tit">Índice</span><span class="rec-cont">${AREAS.length}<span class="so-leitor"> separadores</span></span>${ic("seta", "ic-seta")}</summary><div class="rec-corpo"><ol class="sumario sumario-capa">`;
       h += AREAS.map(s => `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${s.temas.length ? `${s.temas.length}<span class="so-leitor"> ${s.temas.length === 1 ? "tema" : "temas"}</span>` : `<span class="so-leitor">abrir</span>`}</span>${ic("seta", "ic-seta")}</a></li>`).join("");
-      h += `</ol>`;
-      if (INDICES.length) h += `<h3 class="etiqueta etiqueta-indices">Índices remissivos</h3><ol class="sumario sumario-capa sumario-indices">${INDICES.map(s => { const [n, un] = contaSep(s);
-        return `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${n}<span class="so-leitor"> ${un}</span></span>${ic("seta", "ic-seta")}</a></li>`; }).join("")}</ol>`;
+      h += `</ol></div></details>`;
+      if (INDICES.length) h += `<details class="cartao cartao-recolhido indice-capa"><summary>${ic("patologias", "ic-tipo")}<span class="rec-tit">Índice remissivo</span><span class="rec-cont">${INDICES.length}<span class="so-leitor"> índices</span></span>${ic("seta", "ic-seta")}</summary><div class="rec-corpo"><ol class="sumario sumario-capa sumario-indices">${INDICES.map(s => { const [n, un] = contaSep(s);
+        return `<li><a class="sumario-item" href="${rotaSep(s)}"${estiloSep(s)}><span class="sumario-marca" aria-hidden="true"></span><span class="sumario-txt"><span class="sumario-tit">${esc(s.titulo)}</span></span><span class="pontos" aria-hidden="true"></span><span class="sumario-num">${n}<span class="so-leitor"> ${un}</span></span>${ic("seta", "ic-seta")}</a></li>`; }).join("")}</ol></div></details>`;
       h += `</section>`;
     }
     h += `<p class="rodape">Conteúdo original escrito para a equipa de enfermagem, com base em ${LIVRO}. Inclui ainda cuidados de enfermagem transversais e patologias específicas.</p>`;

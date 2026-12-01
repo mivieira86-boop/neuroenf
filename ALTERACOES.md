@@ -1,5 +1,9 @@
 # Registo de alterações — NeuroEnf
 
+## Versão 42 — 01/12/2026
+- **Página inicial mais curta** (no telemóvel, de cerca de 2800 para 1900 px de altura): o cérebro da capa é mais
+  pequeno e o «Índice» e o «Índice remissivo» aparecem recolhidos; abrem com um toque.
+
 ## Versão 41 — 01/12/2026
 - **Logótipo novo NeuroEnf** (meio cérebro, cruz, lâmpada de enfermagem e traçado): ícones da app, separador do
   browser e menu. Os ícones usam só o símbolo, para serem legíveis em tamanho pequeno; ficheiros

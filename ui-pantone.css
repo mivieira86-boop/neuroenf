@@ -449,3 +449,9 @@ details.seccao-rec.alarme[id^="sec-"], details.seccao-rec.precaucao[id^="sec-"] 
 }
 /* Computador: com a faixa da área visível, a ligação «← Área» no tema é repetida */
 @media (min-width: 961px) { .folha-cab:not([hidden]) ~ #vista .cab-tema .voltar, .folha-cab:not([hidden]) + #vista a.voltar { display: none; } }
+
+/* Capa: índices recolhidos (abrem com um toque) */
+.bloco-indices-capa { display: grid; gap: 10px; }
+.indice-capa .rec-corpo { padding-top: 4px; }
+.indice-capa > summary .ic-tipo { background: color-mix(in srgb, var(--peri) 14%, transparent) !important; color: var(--peri-texto, #57589A) !important; }
+@media (prefers-color-scheme: dark) { .indice-capa > summary .ic-tipo { color: #C1C1FF !important; } }
